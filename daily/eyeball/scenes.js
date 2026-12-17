@@ -153,6 +153,9 @@ const playfulScenes = (() => {
 
   function feedback(task, guess) {
     const rating = score(task, guess);
+    if (task.kind === "practice") {
+      return rating.points >= 90 ? "找得很准，准备好了就开始吧。" : "绿色是中点，橙色是你。可以再试一次。";
+    }
     if (task.kind === "cat") {
       if (rating.points >= 95) return "稳稳当当，猫很满意。";
       return task.center.x > guess.x ? "猫往右歪了，再往右一点就稳了。" : "猫往左歪了，再往左一点就稳了。";
@@ -405,7 +408,10 @@ const playfulScenes = (() => {
 
   function draw(context, task, result, elapsed, reducedMotion) {
     const progress = reducedMotion ? 1 : clamp(elapsed / 900, 0, 1);
-    if (task.kind === "hand") handScene(context, task, result, progress);
+    if (task.kind === "practice") {
+      line(context, task.ends, colors.outline, 2.5);
+      task.ends.forEach(p => ellipse(context, p.x, p.y, 4, 4, colors.outline));
+    } else if (task.kind === "hand") handScene(context, task, result, progress);
     else if (task.kind === "cat") catScene(context, task, result, progress);
     else sausageScene(context, task, result, progress);
 

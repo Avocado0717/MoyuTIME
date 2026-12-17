@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>目测一下 · 摸鱼 TIME</title>
-  <link rel="stylesheet" href="../../style.css?v=playful-1">
-  <script src="scenes.js?v=playful-1" defer></script>
-  <script src="../../game.js?v=playful-1" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=playful-2">
+  <script src="scenes.js?v=playful-2" defer></script>
+  <script src="../../game.js?v=playful-2" defer></script>
 </head>
 <body class="eyeball-page">
   <header class="site-header">
@@ -35,20 +35,20 @@
 
     <section class="game" aria-labelledby="task-title">
       <div class="game-heading">
-        <h2 id="task-title" class="task-title">试玩 · 猫猫站稳</h2>
+        <h2 id="task-title" class="task-title">试玩 · 找中点</h2>
         <div id="round-timer" class="round-timer" role="timer" aria-label="本题剩余时间" aria-live="off" hidden><strong id="time-left">5.0</strong><span>秒</span></div>
       </div>
-      <p id="task-description" class="task-description">在猫咪下面点一下，<mark>放个支点</mark>让它保持平衡。</p>
+      <p id="task-description" class="task-description">在线段上点出<mark>正中间</mark>。</p>
       <div id="board" class="board">
         <canvas id="diagram" aria-hidden="true"></canvas>
         <div id="time-track" class="time-track" aria-hidden="true" hidden><span id="time-fill"></span></div>
-        <button type="button" id="hit-area" class="hit-area" aria-label="在猫咪下方放置支点" aria-describedby="task-description keyboard-hint"></button>
+        <button type="button" id="hit-area" class="hit-area" aria-label="在线段上点出中点" aria-describedby="task-description keyboard-hint"></button>
       </div>
       <span id="keyboard-hint" class="visually-hidden">用方向键移动准星，按回车提交。按住 Shift 可加快移动。</span>
       <div class="game-footer">
         <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
         <div class="game-actions">
-          <button class="action action-soft" id="practice-reset" type="button" hidden>再试一题</button>
+          <button class="action action-soft" id="practice-reset" type="button" hidden>再试一次</button>
           <button class="action" id="start-daily" type="button" hidden>开始每日挑战 →</button>
           <button class="action" id="advance" type="button" hidden></button>
         </div>

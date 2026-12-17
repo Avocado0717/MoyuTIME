@@ -34,8 +34,12 @@ let tasks;
 let results;
 let active = 0;
 let mode = "practice";
-let practiceIndex = 1;
-let practiceTask;
+const practiceTask = {
+  kind: "practice",
+  target: point(0, 0),
+  size: 170,
+  ends: [point(-170, 0), point(170, 0)],
+};
 let practiceResult = null;
 let deadline = 0;
 let aim = point(0, 0);
@@ -105,8 +109,6 @@ function syncDay() {
   results = readResults();
   mode = "practice";
   deadline = 0;
-  practiceIndex = 1;
-  practiceTask = generateTasks(String(Date.now()))[practiceIndex];
   practiceResult = null;
   $("today").textContent = dateDisplayFormat.format(now);
   $("today").dateTime = key;
@@ -158,7 +160,6 @@ function updateTimer() {
 
 function render() {
   const practicing = mode === "practice";
-  const index = practicing ? practiceIndex : active;
   const result = practicing ? practiceResult : results[active];
   const done = results.filter(Boolean).length;
   const running = !practicing && !result;
@@ -180,14 +181,16 @@ function render() {
     }
   });
 
-  const [before, keyword, after] = taskDescriptions[index];
+  const [before, keyword, after] = practicing
+    ? ["在线段上点出", "正中间", "。"]
+    : taskDescriptions[active];
   const highlight = document.createElement("mark");
   highlight.textContent = keyword;
-  $("task-title").textContent = practicing ? "试玩 · " + taskTitles[practiceIndex] : taskTitles[active];
+  $("task-title").textContent = practicing ? "试玩 · 找中点" : taskTitles[active];
   $("task-description").replaceChildren(before, highlight, after);
   const task = practicing ? practiceTask : tasks[active];
   board.dataset.scene = task.kind;
-  hitArea.setAttribute("aria-label", task.kind === "cat" ? "在猫咪下方放置支点" : task.kind === "sausage" ? "在香肠上选择切分位置" : "点出两个指尖的中间");
+  hitArea.setAttribute("aria-label", practicing ? "在线段上点出中点" : task.kind === "cat" ? "在猫咪下方放置支点" : task.kind === "sausage" ? "在香肠上选择切分位置" : "点出两个指尖的中间");
   hitArea.hidden = Boolean(result);
   advance.hidden = practicing || !result;
   advance.textContent = done === 3 ? "查看总分 ↓" : "下一题 →";
@@ -202,7 +205,7 @@ function render() {
   if (result?.timedOut) {
     feedback.textContent = "时间到，本题记 0 分。绿色是答案。" + notice;
   } else if (result) {
-    const rating = score(index, result, task);
+    const rating = score(active, result, task);
     const points = document.createElement("strong");
     points.textContent = format(rating.points) + " 分";
     feedback.replaceChildren(points, playfulScenes.feedback(task, result) + notice);
@@ -292,7 +295,7 @@ function draw() {
     context.lineTo(aim.x, aim.y + 8);
     context.stroke();
   }
-  if (result && !reducedMotion && elapsed < 1200 && !document.hidden) {
+  if (result && task.kind !== "practice" && !reducedMotion && elapsed < 1200 && !document.hidden) {
     animationFrame = window.requestAnimationFrame(draw);
   }
 }
@@ -383,8 +386,6 @@ hitArea.addEventListener("keydown", (event) => {
 
 practiceReset.addEventListener("click", () => {
   if (syncDay() || mode !== "practice") return;
-  practiceIndex = (practiceIndex + 1) % 3;
-  practiceTask = generateTasks(String(Date.now()))[practiceIndex];
   practiceResult = null;
   selectTask(0, true);
 });
