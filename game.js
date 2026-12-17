@@ -2,9 +2,10 @@
 
 const zone = "Asia/Shanghai";
 const dateKeyFormat = new Intl.DateTimeFormat("sv-SE", { timeZone: zone });
-const dateDisplayFormat = new Intl.DateTimeFormat("zh-CN", {
-  timeZone: zone, month: "long", day: "numeric", weekday: "short",
-});
+const { text } = siteLanguage;
+const dateDisplays = ["zh-CN", "en-US"].map(locale => new Intl.DateTimeFormat(locale, {
+  timeZone: zone, month: "short", day: "numeric", weekday: "short",
+}));
 const $ = (id) => document.getElementById(id);
 const board = $("board");
 const canvas = $("diagram");
@@ -22,12 +23,30 @@ const choiceButtons = [...answerChoices.querySelectorAll("button")];
 const roundSeconds = 10;
 const roundLimit = roundSeconds * 1000;
 const taskButtons = [...document.querySelectorAll("[data-task]")];
-const taskTitles = taskButtons.map((button) => button.querySelector(".task-label").textContent);
-const taskDescriptions = [
-  ["点出两个橙色指尖的", "正中间", "，看看能不能夹到。"],
-  ["在猫咪下面点一下，", "放个支点", "让它保持平衡。"],
-  ["在香肠上点一下，给两只狗分成", "一样长的两份", "。"],
+const taskTitles = [
+  ["夹这里", "Pinch Point"],
+  ["猫猫站稳", "Balance the Cat"],
+  ["一人一半", "Fair Share"],
 ];
+const taskDescriptions = [
+  [
+    ["点出两个橙色指尖的", "正中间", "，看看能不能夹到。"],
+    ["Tap ", "halfway between", " the orange fingertips. Can you make the pinch?"],
+  ],
+  [
+    ["在猫咪下面点一下，", "放个支点", "让它保持平衡。"],
+    ["Tap under the cat to ", "place a support", " and keep it steady."],
+  ],
+  [
+    ["在香肠上点一下，给两只狗分成", "一样长的两份", "。"],
+    ["Tap the sausage to give both dogs ", "the same size piece", "."],
+  ],
+];
+const practiceDescription = [
+  ["在线段上点出", "正中间", "。"],
+  ["Tap the ", "midpoint", " of the line."],
+];
+const missedSausage = ["点在香肠上，选个下刀的位置。", "Tap the sausage where you want to cut."];
 
 const guessInk = "#a24b26";
 const point = (x, y) => ({ x, y });
@@ -47,7 +66,7 @@ let practiceResult = null;
 let deadline = 0;
 let aim = point(0, 0);
 let keyboardAiming = false;
-let notice = "";
+let notice = null;
 let view = { width: 0, height: 0, unit: 1 };
 let animationFrame = 0;
 let lastReveal;
@@ -81,7 +100,7 @@ function saveResults() {
   try {
     localStorage.setItem(storageKey(), JSON.stringify(results));
   } catch {
-    notice = "浏览器存储不可用，本页关闭后进度会消失。";
+    notice = ["浏览器存储不可用，本页关闭后进度会消失。", "Browser storage is unavailable. Your progress will disappear when you close this page."];
   }
 }
 
@@ -104,6 +123,11 @@ function stopClock(index) {
   }
 }
 
+function renderDate() {
+  $("today").textContent = text(...dateDisplays).format(new Date(day + "T00:00:00+08:00"));
+  $("today").dateTime = day;
+}
+
 function syncDay() {
   const now = new Date();
   const key = dateKeyFormat.format(now);
@@ -114,8 +138,7 @@ function syncDay() {
   mode = "practice";
   deadline = 0;
   practiceResult = null;
-  $("today").textContent = dateDisplayFormat.format(now);
-  $("today").dateTime = key;
+  renderDate();
   selectTask(0);
   return true;
 }
@@ -129,10 +152,10 @@ function format(number) {
 }
 
 function taskTitle(index) {
-  return tasks[index].title ?? taskTitles[index];
+  return text(...(tasks[index].title ?? taskTitles[index]));
 }
 
-function selectTask(index, focus = false, message = "") {
+function selectTask(index, focus = false, message = null) {
   active = index;
   aim = point(0, 0);
   keyboardAiming = false;
@@ -145,7 +168,7 @@ function selectTask(index, focus = false, message = "") {
   }
 }
 
-function startRound(index, message = "") {
+function startRound(index, message = null) {
   const saved = readRound();
   const latestDeadline = Date.now() + roundLimit;
   deadline = saved?.index === index ? Math.min(saved.deadline, latestDeadline) : latestDeadline;
@@ -183,7 +206,7 @@ function render() {
   const progress = $("progress-count");
   taskList.hidden = practicing;
   progress.textContent = done + " / 3";
-  progress.setAttribute("aria-label", "已完成 " + done + " 题，共 3 题");
+  progress.setAttribute("aria-label", text(`已完成 ${done} 题，共 3 题`, `${done} of 3 puzzles complete`));
   taskButtons.forEach((button, taskIndex) => {
     const title = taskTitle(taskIndex);
     button.querySelector(".task-label").textContent = title;
@@ -194,25 +217,26 @@ function render() {
     button.disabled = practicing || running || !completed;
     button.querySelector(".task-status").textContent = timedOut ? "−" : completed ? "✓" : "";
     if (completed) {
-      button.setAttribute("aria-label", title + (timedOut ? "，超时，0 分" : "，已完成"));
+      const status = timedOut ? text("，超时，0 分", ", time’s up, 0 points") : text("，已完成", ", complete");
+      button.setAttribute("aria-label", title + status);
     } else {
       button.removeAttribute("aria-label");
     }
   });
 
   const task = practicing ? practiceTask : tasks[active];
-  const [before, keyword, after] = practicing
-    ? ["在线段上点出", "正中间", "。"]
-    : task.description ?? taskDescriptions[active];
+  const [before, keyword, after] = text(...(practicing ? practiceDescription : task.description ?? taskDescriptions[active]));
   const highlight = document.createElement("mark");
   highlight.textContent = keyword;
-  $("task-title").textContent = practicing ? "试玩 · 找中点" : taskTitle(active);
-  $("task-description").replaceChildren(before, highlight, after, task.choiceAreas ? " 直接点图中的选项。" : "");
+  $("task-title").textContent = practicing ? text("试玩 · 找中点", "Warm-up · Find the Middle") : taskTitle(active);
+  const choiceHint = task.choiceAreas ? text(" 直接点图中的选项。", " Tap an answer on the board.") : "";
+  $("task-description").replaceChildren(before, highlight, after, choiceHint);
   board.dataset.scene = task.kind;
-  hitArea.setAttribute("aria-label", practicing ? "在线段上点出中点"
-    : task.kind === "weekly" ? "在图中选择答案"
-      : task.kind === "cat" ? "在猫咪下方放置支点"
-        : task.kind === "sausage" ? "在香肠上选择切分位置" : "点出两个指尖的中间");
+  hitArea.setAttribute("aria-label", practicing ? text("在线段上点出中点", "Pick the midpoint of the line")
+    : task.kind === "weekly" ? text("在图中选择答案", "Choose a point on the board")
+      : task.kind === "cat" ? text("在猫咪下方放置支点", "Place a support under the cat")
+        : task.kind === "sausage" ? text("在香肠上选择切分位置", "Pick where to cut the sausage")
+          : text("点出两个指尖的中间", "Pick the midpoint between the fingertips"));
   hitArea.hidden = Boolean(result) || Boolean(task.choices);
   answerChoices.hidden = !task.choices;
   const choicesOnBoard = Boolean(task.choiceAreas);
@@ -228,31 +252,42 @@ function render() {
       button.disabled = Boolean(result) || roundElapsed() < (task.answerAfter ?? 0);
       button.toggleAttribute("data-answer", Boolean(result) && correct);
       button.toggleAttribute("data-picked", picked);
-      button.setAttribute("aria-label", choice.label + (result && correct ? "，正确答案" : "") + (picked ? "，你的选择" : ""));
+      const answerLabel = result && correct ? text("，正确答案", ", correct answer") : "";
+      const pickedLabel = picked ? text("，你的选择", ", your pick") : "";
+      button.setAttribute("aria-label", choice.label + answerLabel + pickedLabel);
     });
     spotlightScenes.positionChoices(choiceButtons, task.choiceAreas, view);
   }
   advance.hidden = practicing || !result;
-  advance.textContent = done === 3 ? "查看总分 ↓" : "下一题 →";
+  advance.textContent = done === 3 ? text("查看总分 ↓", "See Total ↓") : text("下一题 →", "Next Puzzle →");
   practiceReset.hidden = !practicing || !result;
   startDaily.hidden = !practicing || !result;
-  startDaily.textContent = done === 3 ? "查看今日成绩 →" : done > 0 ? "继续每日挑战 →" : "开始每日挑战 →";
+  startDaily.textContent = done === 3 ? text("查看今日成绩 →", "See Today’s Score →")
+    : done > 0 ? text("继续每日挑战 →", "Keep Going →")
+      : text("开始每日挑战 →", "Start the Daily →");
   roundTimer.hidden = !running;
   timeTrack.hidden = !running;
   summary.hidden = practicing || done < 3;
 
   const feedback = $("feedback");
+  const noticeText = notice ? text(...notice) : "";
+  const joinCopy = (...messages) => messages.filter(Boolean).join(text("", " "));
   if (result?.timedOut) {
-    feedback.textContent = "时间到，本题记 0 分。" + (task.choices ? "" : "绿色是答案。") + (task.answerHint ?? "") + notice;
+    feedback.textContent = joinCopy(
+      text("时间到，本题记 0 分。", "Time’s up. Zero points for this one."),
+      task.choices ? "" : text("绿色是答案。", "The green dot marks the answer."),
+      task.answerHint ? text(...task.answerHint) : "",
+      noticeText,
+    );
   } else if (result) {
     const rating = score(active, result, task);
     const points = document.createElement("strong");
-    points.textContent = format(rating.points) + " 分";
-    feedback.replaceChildren(points, playfulScenes.feedback(task, result) + notice);
+    points.textContent = format(rating.points) + text(" 分", " pts");
+    feedback.replaceChildren(points, joinCopy(playfulScenes.feedback(task, result), noticeText));
   } else {
-    feedback.textContent = notice || (practicing
-      ? "试玩不限时，完成后开始每日挑战。"
-      : "每题 " + roundSeconds + " 秒，超时自动进入下一题。");
+    feedback.textContent = noticeText || (practicing
+      ? text("试玩不限时，完成后开始每日挑战。", "No rush on the warm-up. Take your best guess to unlock the daily.")
+      : text(`每题 ${roundSeconds} 秒，超时自动进入下一题。`, `${roundSeconds} seconds per puzzle. When time’s up, we move on.`));
   }
 
   if (!practicing && done === 3) renderSummary();
@@ -265,7 +300,7 @@ function renderSummary() {
     const item = document.createElement("div");
     const label = document.createElement("span");
     const rating = document.createElement("strong");
-    label.textContent = taskTitle(index) + (results[index].timedOut ? " · 超时" : "");
+    label.textContent = taskTitle(index) + (results[index].timedOut ? text(" · 超时", " · Time’s up") : "");
     rating.textContent = format(value / 10);
     item.append(label, rating);
     return item;
@@ -280,7 +315,7 @@ function finishRound(result) {
   const index = active;
   const latest = readResults();
   results = results.map((saved, taskIndex) => latest[taskIndex] ?? saved);
-  notice = "";
+  notice = null;
   if (!results[index]) {
     results[index] = result;
     saveResults();
@@ -290,7 +325,10 @@ function finishRound(result) {
   if (result.timedOut && results[index].timedOut) {
     const next = results.indexOf(null);
     if (next !== -1) {
-      startRound(next, "上一题超时，记 0 分。这题还有 " + roundSeconds + " 秒。");
+      startRound(next, [
+        `上一题超时，记 0 分。这题还有 ${roundSeconds} 秒。`,
+        `Time ran out on the last one. You’ve got ${roundSeconds} seconds for this puzzle.`,
+      ]);
       return;
     }
   }
@@ -360,12 +398,12 @@ function submit(guess) {
     if (practiceResult) return;
     const prepared = playfulScenes.prepareGuess(practiceTask, guess);
     if (!prepared) {
-      notice = "点在香肠上，选个下刀的位置。";
+      notice = missedSausage;
       render();
       return;
     }
     practiceResult = prepared;
-    notice = "";
+    notice = null;
     render();
     startDaily.focus({ preventScroll: true });
     return;
@@ -380,7 +418,7 @@ function submit(guess) {
   if (roundElapsed() < (task.answerAfter ?? 0)) return;
   const prepared = playfulScenes.prepareGuess(task, guess);
   if (!prepared) {
-    notice = task.choices ? "请选择一个选项。" : "点在香肠上，选个下刀的位置。";
+    notice = task.choices ? ["请选择一个选项。", "Pick one of the answers."] : missedSausage;
     render();
     return;
   }
@@ -490,5 +528,9 @@ document.addEventListener("visibilitychange", () => {
 });
 window.setInterval(updateTimer, 100);
 
+siteLanguage.onChange(() => {
+  renderDate();
+  render();
+});
 syncDay();
 new ResizeObserver(resize).observe(board);

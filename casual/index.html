@@ -3,26 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="随时玩个小游戏放松一下，包括大飞猪、画个圆和来一口。">
-  <title>放松一下 · 摸鱼 TIME</title>
+  <meta name="description" data-en-content="Fly a pig, draw a circle, or take a breather. Quick games for when you’ve got a minute." content="随时玩个小游戏放松一下，包括大飞猪、画个圆和来一口。">
+  <title data-en="Quick Games · Break Time">放松一下 · 摸鱼 TIME</title>
   <link rel="stylesheet" href="../style.css">
+  <script src="../language.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="catalog-shell header-inner">
-      <a class="brand site-brand" href="../" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span>摸鱼 <span lang="en">TIME</span></span></a>
-      <nav class="site-nav" aria-label="游戏分类">
-        <a href="../daily/">每日挑战</a>
-        <a href="./" aria-current="page">放松一下</a>
-      </nav>
+      <a class="brand site-brand" href="../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
+      <div class="header-actions">
+        <nav class="site-nav" data-en-aria-label="Game categories" aria-label="游戏分类">
+          <a href="../daily/" data-en="Daily">每日挑战</a>
+          <a href="./" aria-current="page" data-en="Quick Games">放松一下</a>
+        </nav>
+        <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+      </div>
     </div>
   </header>
 
   <main class="catalog-shell catalog">
-    <nav class="breadcrumb" aria-label="当前位置"><a href="../">首页</a><span aria-hidden="true">/</span><span aria-current="page">放松一下</span></nav>
+    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" aria-label="当前位置"><a href="../" data-en="Home">首页</a><span aria-hidden="true">/</span><span aria-current="page" data-en="Quick Games">放松一下</span></nav>
     <section class="catalog-intro" aria-labelledby="page-title">
-      <h1 id="page-title">放松一下</h1>
-      <p>随便玩玩，想重来就重来。</p>
+      <h1 id="page-title" data-en="Quick Games">放松一下</h1>
+      <p data-en="Play a little. Go again whenever you like.">随便玩玩，想重来就重来。</p>
     </section>
 
     <div class="card-grid">
@@ -32,8 +36,8 @@
         </div>
         <div class="card-body">
           <div>
-            <h2>大飞猪</h2>
-            <p>选飞天猪或小乌龟，挑战无尽云门。</p>
+            <h2 data-en="When Pigs Fly">大飞猪</h2>
+            <p data-en="Pick a pig or a turtle and flap your way through the clouds.">选飞天猪或小乌龟，挑战无尽云门。</p>
           </div>
           <span class="card-arrow" aria-hidden="true">→</span>
         </div>
@@ -45,8 +49,8 @@
         </div>
         <div class="card-body">
           <div>
-            <h2>画个圆</h2>
-            <p>一笔画完，看看你画得有多圆。</p>
+            <h2 data-en="Draw a Circle">画个圆</h2>
+            <p data-en="Draw a circle in one stroke and see how close you get.">一笔画完，看看你画得有多圆。</p>
           </div>
           <span class="card-arrow" aria-hidden="true">↗</span>
         </div>
@@ -58,13 +62,16 @@
         </div>
         <div class="card-body">
           <div>
-            <h2>来一口</h2>
-            <p>歇一小会儿</p>
+            <h2 data-en="Smoke Break">来一口</h2>
+            <p data-en="Take a breather.">歇一小会儿</p>
           </div>
           <span class="card-arrow" aria-hidden="true">→</span>
         </div>
       </a>
     </div>
   </main>
+  <footer class="site-contact">
+    <a href="mailto:yangyifei.guo@gmail.com">yangyifei.guo@gmail.com</a>
+  </footer>
 </body>
 </html>

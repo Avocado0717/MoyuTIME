@@ -4,29 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>目测一下 · 摸鱼 TIME</title>
-  <link rel="stylesheet" href="../../style.css?v=weekly-7">
-  <script src="scenes.js?v=weekly-4" defer></script>
-  <script src="spotlight.js?v=scenes-1" defer></script>
-  <script src="weekly.js?v=scenes-1" defer></script>
-  <script src="../../game.js?v=weekly-7" defer></script>
+  <title data-en="Eyeball It · Break Time">目测一下 · 摸鱼 TIME</title>
+  <link rel="stylesheet" href="../../style.css?v=language-1">
+  <script src="../../language.js" defer></script>
+  <script src="scenes.js?v=language-1" defer></script>
+  <script src="spotlight.js?v=language-1" defer></script>
+  <script src="weekly.js?v=language-1" defer></script>
+  <script src="../../game.js?v=language-1" defer></script>
 </head>
 <body class="eyeball-page">
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand site-brand" href="../../" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span>摸鱼 <span lang="en">TIME</span></span></a>
-      <time id="today" class="today"></time>
+      <a class="brand site-brand" href="../../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
+      <div class="header-actions">
+        <time id="today" class="today"></time>
+        <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+      </div>
     </div>
   </header>
 
   <main class="shell game-page">
-    <nav class="breadcrumb" aria-label="当前位置"><a href="../../">首页</a><span aria-hidden="true">/</span><a href="../">每日挑战</a></nav>
+    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" aria-label="当前位置"><a href="../../" data-en="Home">首页</a><span aria-hidden="true">/</span><a href="../" data-en="Daily">每日挑战</a></nav>
     <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">目测一下</h1>
-      <p>先试一题。每日三题，每题 10 秒。</p>
+      <h1 id="page-title" data-en="Eyeball It">目测一下</h1>
+      <p data-en="Warm up first. Then it’s three puzzles, ten seconds each.">先试一题。每日三题，每题 10 秒。</p>
     </section>
 
-    <nav id="task-list" class="task-list" aria-label="今日三题" hidden>
+    <nav id="task-list" class="task-list" data-en-aria-label="Today’s three puzzles" aria-label="今日三题" hidden>
       <div class="tasks">
         <button class="task" type="button" data-task="0"><span class="task-label">夹这里</span><span class="task-status" aria-hidden="true"></span></button>
         <button class="task" type="button" data-task="1"><span class="task-label">猫猫站稳</span><span class="task-status" aria-hidden="true"></span></button>
@@ -38,7 +42,7 @@
     <section class="game" aria-labelledby="task-title">
       <div class="game-heading">
         <h2 id="task-title" class="task-title">试玩 · 找中点</h2>
-        <div id="round-timer" class="round-timer" role="timer" aria-label="本题剩余时间" aria-live="off" hidden><strong id="time-left">10.0</strong><span>秒</span></div>
+        <div id="round-timer" class="round-timer" role="timer" data-en-aria-label="Time left for this puzzle" aria-label="本题剩余时间" aria-live="off" hidden><strong id="time-left">10.0</strong><span data-en="sec">秒</span></div>
       </div>
       <p id="task-description" class="task-description">在线段上点出<mark>正中间</mark>。</p>
       <div id="board" class="board">
@@ -46,8 +50,8 @@
         <div id="time-track" class="time-track" aria-hidden="true" hidden><span id="time-fill"></span></div>
         <button type="button" id="hit-area" class="hit-area" aria-label="在线段上点出中点" aria-describedby="task-description keyboard-hint"></button>
       </div>
-      <span id="keyboard-hint" class="visually-hidden">用方向键移动准星，按回车提交。按住 Shift 可加快移动。</span>
-      <div id="answer-choices" class="answer-choices" role="group" aria-label="答题选项" tabindex="-1" hidden>
+      <span id="keyboard-hint" class="visually-hidden" data-en="Move the crosshair with the arrow keys and press Enter to lock in your guess. Hold Shift to move faster.">用方向键移动准星，按回车提交。按住 Shift 可加快移动。</span>
+      <div id="answer-choices" class="answer-choices" role="group" data-en-aria-label="Answer choices" aria-label="答题选项" tabindex="-1" hidden>
         <button class="action action-soft" type="button"></button>
         <button class="action action-soft" type="button"></button>
         <button class="action action-soft" type="button"></button>
@@ -56,7 +60,7 @@
       <div class="game-footer">
         <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
         <div class="game-actions">
-          <button class="action action-soft" id="practice-reset" type="button" hidden>再试一次</button>
+          <button class="action action-soft" id="practice-reset" type="button" hidden data-en="Try Again">再试一次</button>
           <button class="action" id="start-daily" type="button" hidden>开始每日挑战 →</button>
           <button class="action" id="advance" type="button" hidden></button>
         </div>
@@ -65,17 +69,20 @@
 
     <section id="summary" class="summary" aria-labelledby="summary-title" hidden>
       <div class="summary-copy">
-        <h2 id="summary-title" tabindex="-1">今日三题已完成</h2>
-        <p>明天还有三道新题。</p>
+        <h2 id="summary-title" tabindex="-1" data-en="That’s a Wrap for Today">今日三题已完成</h2>
+        <p data-en="Three fresh puzzles tomorrow.">明天还有三道新题。</p>
       </div>
       <div id="summary-scores" class="summary-scores"></div>
-      <div class="summary-total"><span>今日总分</span><strong id="total-score"></strong></div>
+      <div class="summary-total"><span data-en="Today’s Score">今日总分</span><strong id="total-score"></strong></div>
     </section>
 
     <footer class="site-footer">
-      <span>每日 00:00 更新（北京时间）</span>
-      <a href="https://woodgears.ca/eyeball/" target="_blank" rel="noopener noreferrer">玩法灵感 · The Eyeballing Game</a>
+      <span data-en="New puzzles at midnight Beijing time (UTC+8)">每日 00:00 更新（北京时间）</span>
+      <a href="https://woodgears.ca/eyeball/" target="_blank" rel="noopener noreferrer" data-en="Inspired by The Eyeballing Game">玩法灵感 · The Eyeballing Game</a>
     </footer>
   </main>
+  <footer class="site-contact">
+    <a href="mailto:yangyifei.guo@gmail.com">yangyifei.guo@gmail.com</a>
+  </footer>
 </body>
 </html>

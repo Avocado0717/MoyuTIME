@@ -18,7 +18,13 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+}
 button, a { -webkit-tap-highlight-color: transparent; }
 button { color: inherit; font: inherit; }
 a { color: inherit; }
@@ -27,8 +33,23 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
 .shell { width: min(100% - 40px, 760px); margin-inline: auto; }
 .site-header { border-bottom: 1px solid var(--rule); }
 .header-inner { min-height: 56px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.language-toggle {
+  min-height: 36px;
+  min-width: 44px;
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 30px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.language-toggle:hover { color: var(--accent-ink); background: var(--accent-tint); }
 .brand { font-size: 14px; font-weight: 700; text-decoration: none; }
-.today { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.today { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .intro { padding: 39px 0 23px; }
 .intro h1 { margin: 0; font-size: clamp(40px, 6.5vw, 60px); line-height: 1.1; letter-spacing: -.06em; font-weight: 760; }
@@ -36,7 +57,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
 .intro p { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
 
 .task-list { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); }
-.tasks { display: flex; align-items: center; gap: 2px; }
+.tasks { display: flex; align-items: center; gap: 2px; min-width: 0; }
 .task {
   position: relative;
   display: inline-flex;
@@ -50,9 +71,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
   background: transparent;
   color: var(--muted);
   font-size: 14px;
-  white-space: nowrap;
   cursor: pointer;
 }
+.task-label { min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
 .task:hover { background: #f6f5f7; color: var(--ink); }
 .task[aria-current="step"] { color: var(--ink); background: var(--accent-tint); font-weight: 700; }
 .task[aria-current="step"]::after {
@@ -134,7 +155,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
 .summary-copy { flex: 1 0 180px; }
 .summary h2 { margin: 0; font-size: 18px; }
 .summary p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
-.summary-scores { display: flex; gap: 13px; }
+.summary-scores { display: flex; flex-wrap: wrap; gap: 10px 13px; min-width: 0; }
 .summary-scores > div, .summary-total { display: grid; gap: 5px; color: var(--muted); font-size: 11px; }
 .summary-scores strong, .summary-total strong { font: 700 14px/1.1 var(--mono); color: var(--ink); }
 .summary-total { padding-left: 13px; border-left: 1px solid var(--rule); }
@@ -143,6 +164,20 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
 .site-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 7px 15px; color: var(--muted); font-size: 11px; border-top: 1px solid var(--rule); padding: 12px 0 20px; }
 .summary:not([hidden]) + .site-footer { margin-top: 12px; }
 .site-footer a { text-decoration-color: #938a9c; text-underline-offset: 2px; }
+.site-contact {
+  margin-top: auto;
+  padding: 10px clamp(16px, 3vw, 28px) calc(80px + env(safe-area-inset-bottom, 0px));
+  color: var(--muted);
+  text-align: right;
+  font-size: 13px;
+}
+.site-contact a {
+  display: inline-block;
+  padding-block: 6px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.site-contact a:hover { color: var(--accent-ink); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 500px) {
@@ -164,7 +199,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
 .catalog-shell { width: min(100% - 48px, 1000px); margin-inline: auto; }
 .catalog-shell.header-inner { min-height: 65px; }
 .site-brand { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
-.site-brand [lang="en"] { letter-spacing: -.025em; }
 .brand-symbol {
   position: relative;
   width: 29px;
@@ -193,12 +227,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
 .catalog-intro p { margin: 14px 0 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
 .home-intro { padding: clamp(34px, 5vw, 62px) 0 clamp(27px, 4vw, 42px); }
 .home-intro h1 { font-size: clamp(38px, 6vw, 64px); }
-.home-intro h1 span {
+.home-intro h1 .hero-highlight {
   position: relative;
   white-space: nowrap;
   isolation: isolate;
 }
-.home-intro h1 span::after {
+.home-intro h1 .hero-highlight::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -441,6 +475,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
   position: relative;
   z-index: 3;
 }
+.smoke-page .site-contact { position: relative; z-index: 5; }
 .smoke-clocks {
   position: absolute;
   top: 14px;
@@ -529,6 +564,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
   .catalog-shell.header-inner { min-height: 54px; }
   .site-nav { gap: 0; font-size: 12px; }
   .site-nav a { padding-inline: 8px; }
+  .header-actions { gap: 6px; }
   .card-grid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
   .catalog-card { grid-template-columns: 58px minmax(0, 1fr); gap: 10px; }
   .card-art > * { scale: .34; }
@@ -540,6 +576,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
 @media (max-width: 360px) {
   .catalog-shell.header-inner { gap: 4px; }
   .site-brand { gap: 6px; }
+  .language-toggle { min-width: 40px; padding-inline: 6px; }
   .site-nav a { padding-inline: 5px; }
   .home-intro h1 { font-size: clamp(29px, 10.5vw, 38px); }
 }

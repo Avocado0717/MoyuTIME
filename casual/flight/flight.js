@@ -328,6 +328,22 @@
     if (impact) paintImpact(impact);
   }
 
+  function renderMenuCopy() {
+    const { text } = siteLanguage;
+    if (state === 'paused') {
+      title.textContent = text('飞行暂停', 'Flight Paused');
+      startLabel.textContent = text('继续飞行', 'Keep Flying');
+    } else if (state === 'over') {
+      title.textContent = text('本次飞行结束', 'End of the Flight');
+      startLabel.textContent = text('再飞一次', 'Fly Again');
+      const record = score > startingBest ? text(' · 新纪录', ' · New best!') : '';
+      result.textContent = text(`飞过 ${score} 道云门`, `${score} ${score === 1 ? 'gate' : 'gates'} cleared`) + record;
+    } else if (state === 'ready') {
+      title.textContent = text('准备起飞', 'Ready for Takeoff?');
+      startLabel.textContent = text('开始飞行', 'Take Off');
+    }
+  }
+
   function showState(nextState, focus = true) {
     state = nextState;
     board.dataset.state = state;
@@ -341,13 +357,7 @@
     result.hidden = !over;
     retryHint.hidden = !over;
 
-    if (paused || over) {
-      title.textContent = paused ? '飞行暂停' : '本次飞行结束';
-      startLabel.textContent = paused ? '继续飞行' : '再飞一次';
-    }
-    if (over) {
-      result.textContent = `飞过 ${score} 道云门${score > startingBest ? ' · 新纪录' : ''}`;
-    }
+    renderMenuCopy();
     if (focus) (playing ? surface : startButton).focus({ preventScroll: true });
   }
 
@@ -475,6 +485,8 @@
   });
 
   bestDisplay.textContent = best;
+  siteLanguage.onChange(renderMenuCopy);
+  renderMenuCopy();
   new ResizeObserver(resize).observe(canvas);
   resize();
 })();

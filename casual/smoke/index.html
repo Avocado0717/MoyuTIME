@@ -3,26 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="来一口是摸鱼 TIME 的抽烟模拟小游戏。歇一小会儿。">
-  <title>来一口 · 摸鱼 TIME</title>
-  <link rel="stylesheet" href="../../style.css?v=smoke-touch-1">
-  <script src="smoke.js?v=smoke-touch-1" defer></script>
+  <meta name="description" data-en-content="A virtual smoke break for when you need a minute." content="来一口是摸鱼 TIME 的抽烟模拟小游戏。歇一小会儿。">
+  <title data-en="Smoke Break · Break Time">来一口 · 摸鱼 TIME</title>
+  <link rel="stylesheet" href="../../style.css?v=language-1">
+  <script src="../../language.js" defer></script>
+  <script src="smoke.js?v=language-1" defer></script>
 </head>
 <body class="smoke-page">
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand site-brand" href="../../" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span>摸鱼 <span lang="en">TIME</span></span></a>
+      <a class="brand site-brand" href="../../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
+      <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
     </div>
   </header>
 
   <main class="shell game-page">
-    <nav class="breadcrumb" aria-label="当前位置"><a href="../../">首页</a><span aria-hidden="true">/</span><a href="../">放松一下</a></nav>
+    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" aria-label="当前位置"><a href="../../" data-en="Home">首页</a><span aria-hidden="true">/</span><a href="../" data-en="Quick Games">放松一下</a></nav>
     <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">来一口</h1>
-      <p class="task-description">歇一小会儿</p>
+      <h1 id="page-title" data-en="Smoke Break">来一口</h1>
+      <p class="task-description" data-en="Take a breather.">歇一小会儿</p>
     </section>
 
-    <section aria-label="来一口游戏">
+    <section data-en-aria-label="Smoke Break game" aria-label="来一口游戏">
       <div class="board smoke-board">
         <canvas id="smoke-canvas" aria-hidden="true"></canvas>
         <div class="smoke-clocks">
@@ -33,7 +35,7 @@
             </span>
           </div>
         </div>
-        <span id="smoke-help" class="visually-hidden">松手吐烟。也可以用空格键。</span>
+        <span id="smoke-help" class="visually-hidden" data-en="Release to exhale. You can use the Space bar, too.">松手吐烟。也可以用空格键。</span>
         <button id="smoke-control" class="smoke-control" type="button" aria-label="按住吸一口" aria-describedby="smoke-help">
           <span id="smoke-label" aria-hidden="true">按住吸一口</span>
         </button>
@@ -41,12 +43,15 @@
       <div class="game-footer">
         <div id="smoke-status" class="feedback" role="status"></div>
         <div class="smoke-actions">
-          <button id="add-cigarette" class="action" type="button">加一根</button>
-          <button id="replace-cigarette" class="action smoke-reset" type="button">换一支</button>
+          <button id="add-cigarette" class="action" type="button" data-en="Light Another">加一根</button>
+          <button id="replace-cigarette" class="action smoke-reset" type="button" data-en="Start Fresh">换一支</button>
         </div>
       </div>
     </section>
   </main>
+  <footer class="site-contact">
+    <a href="mailto:yangyifei.guo@gmail.com">yangyifei.guo@gmail.com</a>
+  </footer>
   <canvas id="page-smoke" aria-hidden="true"></canvas>
   <div id="page-smoke-blur" aria-hidden="true"></div>
 </body>

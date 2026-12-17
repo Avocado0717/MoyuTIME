@@ -28,6 +28,7 @@ let deadlines = [Date.now() + burnDuration];
 let shownSeconds = 60;
 let shownCount = 1;
 let hold = null;
+let statusCopy = null;
 let smoke = [];
 let nextEmberSmoke = 0;
 let lastExhale = null;
@@ -348,12 +349,17 @@ function remainingTime(deadline, now) {
   return Math.max(0, Math.min(burnDuration, deadline - now - extraBurnTime(now)));
 }
 
+function renderClockCopy() {
+  const { text } = siteLanguage;
+  smokeCount.textContent = text(shownCount + " 根", shownCount + " lit");
+  clockLabel.textContent = shownCount > 1 ? text("下根燃尽", "Next to burn out") : text("剩余", "Time left");
+}
+
 function showTime(timeLeft, count) {
   if (count !== shownCount) {
     shownCount = count;
     smokeCount.hidden = count < 2;
-    smokeCount.textContent = count + " 根";
-    clockLabel.textContent = count > 1 ? "下根燃尽" : "剩余";
+    renderClockCopy();
   }
   const seconds = Math.ceil(timeLeft / 1000);
   if (seconds === shownSeconds) return;
@@ -365,10 +371,21 @@ function hasLitCigarette(now) {
   return deadlines.some((deadline) => remainingTime(deadline, now) > 0);
 }
 
+function renderControlCopy() {
+  const { text } = siteLanguage;
+  let instruction;
+  if (control.getAttribute("aria-disabled") === "true") instruction = text("已燃尽", "Burnt out");
+  else if (hold) instruction = text("松手吐烟", "Release to exhale");
+  else instruction = text("按住吸一口", "Hold to take a puff");
+  label.textContent = instruction;
+  control.setAttribute("aria-label", instruction);
+  status.textContent = statusCopy ? text(...statusCopy) : "";
+}
+
 function showBurnout() {
   control.setAttribute("aria-disabled", "true");
-  label.textContent = "已燃尽";
-  status.textContent = "已燃尽，可以加一根。";
+  statusCopy = ["已燃尽，可以加一根。", "It’s gone out. Light another if you like."];
+  renderControlCopy();
 }
 
 function arrangeBundle(times) {
@@ -494,8 +511,8 @@ function begin(source) {
   if (hold || !hasLitCigarette(now)) return false;
   hold = { source, start: now, deadlines: [...deadlines] };
   control.dataset.holding = "";
-  label.textContent = "松手吐烟";
-  status.textContent = "吸气中";
+  statusCopy = ["吸气中", "Inhaling…"];
+  renderControlCopy();
   requestDraw();
   return true;
 }
@@ -523,8 +540,8 @@ function finish(source, exhale = true, now = Date.now()) {
   if (!hasLitCigarette(now)) {
     showBurnout();
   } else {
-    label.textContent = "按住吸一口";
-    status.textContent = exhale ? "已吐烟。" : "";
+    statusCopy = exhale ? ["已吐烟。", "And breathe out."] : null;
+    renderControlCopy();
   }
   requestDraw();
 }
@@ -559,8 +576,8 @@ window.addEventListener("blur", () => finish(hold?.source, false));
 
 function enableInhale(message) {
   control.removeAttribute("aria-disabled");
-  label.textContent = "按住吸一口";
-  status.textContent = message;
+  statusCopy = message;
+  renderControlCopy();
   requestDraw();
 }
 
@@ -569,7 +586,7 @@ add.addEventListener("click", () => {
   const now = Date.now();
   deadlines = deadlines.filter((deadline) => deadline > now);
   deadlines.push(now + burnDuration);
-  enableInhale("已点上一根。");
+  enableInhale(["已点上一根。", "Another one lit."]);
 });
 
 reset.addEventListener("click", () => {
@@ -578,9 +595,16 @@ reset.addEventListener("click", () => {
   deadlines.shift();
   deadlines = deadlines.filter((deadline) => deadline > now);
   deadlines.push(now + burnDuration);
-  enableInhale("已换上一支。");
+  enableInhale(["已换上一支。", "Fresh one lit."]);
 });
 
+function renderSmokeCopy() {
+  renderControlCopy();
+  renderClockCopy();
+}
+
+siteLanguage.onChange(renderSmokeCopy);
+renderSmokeCopy();
 const resizeObserver = new ResizeObserver(resize);
 resizeObserver.observe(canvas);
 resizeObserver.observe(smokeCanvas);

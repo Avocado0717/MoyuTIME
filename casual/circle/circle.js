@@ -10,6 +10,7 @@ const clear = document.getElementById("clear-circle");
 let view = { width: 0, height: 0, unit: 1, ratio: 1 };
 let points = [];
 let pointer = null;
+let lastScore;
 
 function draw() {
   const { width, height, unit, ratio } = view;
@@ -104,13 +105,27 @@ function measureRoundness(path) {
   return 100 * Math.max(0, 1 - radialError * 2 - gap * 0.18 - turnError * 0.45);
 }
 
+function showResult() {
+  const { text } = siteLanguage;
+  if (lastScore === undefined) {
+    result.textContent = "";
+  } else if (lastScore === null) {
+    result.textContent = text("画大一点，再试一笔。", "A little bigger. Give it another spin.");
+  } else {
+    const value = document.createElement("strong");
+    value.textContent = lastScore.toFixed(1) + "%";
+    result.replaceChildren(value, text("圆度", "roundness"));
+  }
+}
+
 function clearDrawing() {
   if (pointer !== null && canvas.hasPointerCapture(pointer)) canvas.releasePointerCapture(pointer);
   pointer = null;
   points = [];
   prompt.hidden = false;
   clear.disabled = true;
-  result.textContent = "";
+  lastScore = undefined;
+  showResult();
   draw();
 }
 
@@ -121,7 +136,8 @@ canvas.addEventListener("pointerdown", (event) => {
   points = [];
   prompt.hidden = true;
   clear.disabled = false;
-  result.textContent = "";
+  lastScore = undefined;
+  showResult();
   addPoint(event);
   draw();
 });
@@ -138,19 +154,13 @@ canvas.addEventListener("pointerup", (event) => {
   addPoint(event);
   draw();
 
-  const score = measureRoundness(points);
-  if (score === null) {
-    result.textContent = "画大一点，再试一笔。";
-    return;
-  }
-
-  const value = document.createElement("strong");
-  value.textContent = score.toFixed(1) + "%";
-  result.replaceChildren(value, "圆度");
+  lastScore = measureRoundness(points);
+  showResult();
 });
 
 canvas.addEventListener("lostpointercapture", (event) => {
   if (event.pointerId === pointer) clearDrawing();
 });
 clear.addEventListener("click", clearDrawing);
+siteLanguage.onChange(showResult);
 new ResizeObserver(resize).observe(board);

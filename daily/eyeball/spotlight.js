@@ -2,8 +2,10 @@
 
 const spotlightScenes = (() => {
   const { line, ellipse, label, path } = playfulScenes;
+  const { text } = siteLanguage;
   const point = (x, y) => ({ x, y });
   const letters = ["A", "B", "C", "D"];
+  const ordinals = ["first", "second", "third", "fourth"];
   const ink = "#273440";
   const muted = "#687888";
   const teal = "#296d72";
@@ -48,12 +50,17 @@ const spotlightScenes = (() => {
     };
   }
 
-  function lights(title, subject, order, queried, drawFixture, action = "亮起", preparationMs = 0) {
+  function lights(title, [subject, englishSubject], order, queried, drawFixture, [action, englishAction] = ["亮起", "light up"], preparationMs = 0) {
     const beatMs = 550;
     const duration = preparationMs + beatMs * order.length;
     const correct = order[queried - 1];
-    return question(title, "灯光", ["看" + subject + "依次" + action + "。哪个", "第 " + queried + " 个" + action, "？"],
-      letters[correct] + " 第 " + queried + " 个" + action + "。", correct, (context, result, elapsed) => {
+    const ordinal = ordinals[queried - 1];
+    const prompt = [
+      [`看${subject}依次${action}。哪个`, `第 ${queried} 个${action}`, "？"],
+      [`Watch the ${englishSubject} ${englishAction} one at a time. Which was `, ordinal, "?"],
+    ];
+    const hint = [`${letters[correct]} 第 ${queried} 个${action}。`, `${letters[correct]} was ${ordinal}.`];
+    return question(title, "灯光", prompt, hint, correct, (context, result, elapsed) => {
         const beat = Math.floor((elapsed - preparationMs) / beatMs);
         const lit = result ? correct : order[beat];
         columns.forEach((x, index) => {
@@ -63,7 +70,7 @@ const spotlightScenes = (() => {
           context.restore();
           label(context, letters[index], x, 93, ink, 22);
         });
-        if (!result && beat < 0) label(context, "准备观察", 0, -91, ink, 22);
+        if (!result && beat < 0) label(context, text("准备观察", "Get ready"), 0, -91, ink, 22);
         else order.forEach((_, index) => ellipse(context, (index - (order.length - 1) / 2) * 25, -104, 5, 5,
           index <= beat && !result ? orange : muted));
       }, { animateFor: duration, answerAfter: duration, areas: columnAreas(14, 192) });
@@ -111,8 +118,12 @@ const spotlightScenes = (() => {
     const duration = preparationMs + beatMs * order.length;
     const colors = ["#da9659", "#adbccb", "#d8b8dc", "#ddc983"];
 
-    return question("猫咪深夜合唱团", "节奏", ["四只猫轮流嗷呜。哪只", "嗷呜次数最多", "？"],
-      "从 A 到 D 分别嗷呜了 " + counts.join("、") + " 次。", correct, (context, result, elapsed, reducedMotion) => {
+    const prompt = [
+      ["四只猫轮流嗷呜。哪只", "嗷呜次数最多", "？"],
+      ["Four cats take turns singing. Which cat ", "meows the most", "?"],
+    ];
+    const hint = [`从 A 到 D 分别嗷呜了 ${counts.join("、")} 次。`, `From A to D, they meowed ${counts.join(", ")} times.`];
+    return question(["猫咪深夜合唱团", "The Midnight Meow Choir"], "节奏", prompt, hint, correct, (context, result, elapsed, reducedMotion) => {
         const beat = Math.floor((elapsed - preparationMs) / beatMs);
         const singing = (elapsed - preparationMs) % beatMs < beatMs - 75 ? order[beat] : undefined;
         const observing = elapsed >= preparationMs && elapsed < duration;
@@ -124,12 +135,15 @@ const spotlightScenes = (() => {
           context.translate(x, active && !reducedMotion ? 14 : 20);
           drawSinger(context, colors[index], active);
           context.restore();
-          if (active) label(context, "嗷呜！", x, -34, ink, 21);
-          label(context, result ? letters[index] + " · " + counts[index] + " 次" : letters[index],
+          if (active) label(context, text("嗷呜！", "Meow!"), x, -34, ink, 21);
+          label(context, result ? letters[index] + " · " + counts[index] + text(" 次", "") : letters[index],
             x, 74, result && index === correct ? green : ink, 20);
         }
-        if (!result) label(context, elapsed < preparationMs ? "准备观察" : observing ? "演出中" : "选一只猫",
-          0, -77, ink, 22);
+        if (!result) {
+          const message = elapsed < preparationMs ? text("准备观察", "Get ready")
+            : observing ? text("演出中", "Showtime!") : text("选一只猫", "Pick a cat");
+          label(context, message, 0, -77, ink, 22);
+        }
       }, { animateFor: duration, answerAfter: duration, areas: columnAreas(16, 142) });
   }
 
@@ -149,18 +163,22 @@ const spotlightScenes = (() => {
     ellipse(context, 0, 6, singing ? 7 : 3, singing ? 8 : 2, ink);
   }
 
-  function count(title, subject, positions, labels, drawItem, choicesOnBoard = false) {
+  function count(title, [subject, englishSubject], positions, labels, drawItem, choicesOnBoard = false) {
     const preparationMs = 1000;
     const displayMs = 1500;
     const answerAfter = preparationMs + displayMs;
     const correct = labels.indexOf(positions.length);
-    return question(title, "生物", [subject + "只出现一会儿。估一眼", "有几个", "？"],
-      "一共有 " + positions.length + " 个。", correct, (context, result, elapsed) => {
+    const prompt = [
+      [subject + "只出现一会儿。估一眼", "有几个", "？"],
+      [`The ${englishSubject} only appear for a moment. `, "How many", " did you spot?"],
+    ];
+    const hint = [`一共有 ${positions.length} 个。`, `There were ${positions.length} in all.`];
+    return question(title, "生物", prompt, hint, correct, (context, result, elapsed) => {
         card(context, -235, -113, 470, 220, choicesOnBoard ? "#efe2d0" : "#dce8df",
           choicesOnBoard ? "#ccb394" : "#a9c3b8");
         const preparing = elapsed < preparationMs;
         if (!result && (preparing || elapsed >= answerAfter)) {
-          label(context, preparing ? "准备观察" : "刚才看到了几个？", 0, 7, ink, 25);
+          label(context, preparing ? text("准备观察", "Get ready") : text("刚才看到了几个？", "How many did you spot?"), 0, 7, ink, 25);
         } else {
           positions.forEach(([x, y, facing], index) => {
             context.save();
@@ -210,11 +228,15 @@ const spotlightScenes = (() => {
     line(context, [point(0, 6), point(4, 7), point(7, 5)], ink, 1.5);
   }
 
-  function race(title, subject, starts, speeds, drawRacer) {
+  function race(title, [subject, englishSubject], starts, speeds, drawRacer) {
     const duration = 2600;
     const correct = speeds.indexOf(Math.max(...speeds));
-    return question(title, "竞速", [subject + "起点不同。看同样的时间里，", "谁跑得最快", "？"],
-      letters[correct] + " 在同样的时间里走得最远。", correct, (context, result, elapsed, reducedMotion) => {
+    const prompt = [
+      [subject + "起点不同。看同样的时间里，", "谁跑得最快", "？"],
+      [`The ${englishSubject} start in different spots. `, "Which moves fastest", "?"],
+    ];
+    const hint = [`${letters[correct]} 在同样的时间里走得最远。`, `${letters[correct]} traveled farthest in the same amount of time.`];
+    return question(title, "竞速", prompt, hint, correct, (context, result, elapsed, reducedMotion) => {
         const progress = result || reducedMotion ? 1 : Math.min(1, elapsed / duration);
         speeds.forEach((speed, index) => {
           const y = laneCenters[index];
@@ -267,14 +289,18 @@ const spotlightScenes = (() => {
     line(context, [point(3, 4), point(15, 4), point(20, 10)], ink, 3);
   }
 
-  function shades(title, subject, values, correct, surrounds, wings = false) {
+  function shades(title, [subject, englishSubject], values, correct, surrounds, wings = false) {
     const gray = value => "rgb(" + [value, value, value].join(",") + ")";
-    return question(title, "视觉", ["看" + subject + "中央的小圆，哪一个和", "样本一样亮", "？"],
-      letters[correct] + " 的小圆和样本亮度相同。", correct, (context, result) => {
+    const prompt = [
+      ["看" + subject + "中央的小圆，哪一个和", "样本一样亮", "？"],
+      [`Look at the small circle in each ${englishSubject}. Which one `, "matches the sample", "?"],
+    ];
+    const hint = [`${letters[correct]} 的小圆和样本亮度相同。`, `The small circle in ${letters[correct]} is the same shade as the sample.`];
+    return question(title, "视觉", prompt, hint, correct, (context, result) => {
         const target = gray(values[correct]);
         ellipse(context, 0, -84, 35, 35, gray(123));
         ellipse(context, 0, -84, 17, 17, target);
-        label(context, "样本", 0, -36, ink, 18);
+        label(context, text("样本", "Sample"), 0, -36, ink, 18);
         columns.forEach((x, index) => {
           const surround = gray(result ? 123 : surrounds[index]);
           if (wings) {
@@ -304,12 +330,16 @@ const spotlightScenes = (() => {
     context.restore();
   }
 
-  function artifact(title, subject, cells, correct, turn) {
+  function artifact(title, [subject, englishSubject], cells, correct, turn) {
     const shifted = [...cells.slice(0, -1), [2, 0]];
     const candidates = [{ cells, facing: -1, turns: 1 }, { cells: shifted, facing: 1, turns: 0 }, { cells, facing: -1, turns: 3 }];
     candidates.splice(correct, 0, { cells, facing: 1, turns: turn });
-    return question(title, "考古", ["哪枚" + subject + "只要", "旋转", "就能和样本完全重合？"],
-      "把 " + letters[correct] + " 转正就能重合。", correct, (context, result) => {
+    const prompt = [
+      ["哪枚" + subject + "只要", "旋转", "就能和样本完全重合？"],
+      [`Which ${englishSubject} would match the sample if you `, "rotated it", "?"],
+    ];
+    const hint = [`把 ${letters[correct]} 转正就能重合。`, `Rotate ${letters[correct]} and it lines right up.`];
+    return question(title, "考古", prompt, hint, correct, (context, result) => {
         drawTile(context, 0, -73, cells, 22, 1, 0, ink);
         columns.forEach((x, index) => {
           const shape = candidates[index];
@@ -320,7 +350,7 @@ const spotlightScenes = (() => {
       }, { areas: columnAreas(48, 142) });
   }
 
-  function route(title, subject, order, entry, bend, drawDiner) {
+  function route(title, [subject, englishSubject], order, entry, bend, drawDiner) {
     const correct = order[entry];
     const positions = [-86, -29, 29, 86];
     function wire(context, index, color, width) {
@@ -336,9 +366,16 @@ const spotlightScenes = (() => {
       context.lineWidth = width;
       context.stroke();
     }
-    const prompt = drawDiner ? ["顺着亮点连着的那根面条找，", "哪个外星人吃到了", "？"]
-      : ["顺着亮点接出的线走，看看" + subject + "通向", "哪个出口", "。"];
-    const hint = drawDiner ? letters[correct] + " 吃到了这根面条。" : "亮点接出的线通到 " + letters[correct] + "。";
+    const prompt = drawDiner ? [
+      ["顺着亮点连着的那根面条找，", "哪个外星人吃到了", "？"],
+      ["Follow the noodle from the glowing dot. ", "Which alien gets it", "?"],
+    ] : [
+      ["顺着亮点接出的线走，看看" + subject + "通向", "哪个出口", "。"],
+      [`Follow the ${englishSubject} from the glowing dot. `, "Where does it come out", "?"],
+    ];
+    const hint = drawDiner
+      ? [`${letters[correct]} 吃到了这根面条。`, `${letters[correct]} gets the noodle.`]
+      : [`亮点接出的线通到 ${letters[correct]}。`, `The line from the glowing dot leads to ${letters[correct]}.`];
     return question(title, "寻路", prompt, hint, correct, (context, result) => {
         positions.forEach((_, index) => wire(context, index, drawDiner ? "#a8733c" : teal, 3));
         if (result) wire(context, entry, green, 7);
@@ -360,13 +397,18 @@ const spotlightScenes = (() => {
     ellipse(context, x - 15, y + 1, 4, 4, ink);
   }
 
-  function volume(title, subject, widths, levels, color, drawFloat) {
+  function volume(title, [subject, englishSubject], widths, levels, color, drawFloat) {
     const amounts = widths.map((width, index) => width * levels[index]);
     const correct = amounts.indexOf(Math.max(...amounts));
-    const prompt = drawFloat ? ["四个方浴缸前后一样深。哪只鸭子的", "洗澡水最多", "？"]
-      : ["四个方盒一样深，哪盒装的" + subject, "最多", "？"];
-    return question(title, "实验", prompt,
-      letters[correct] + " 的液面下方占的面积最大。", correct, (context, result) => {
+    const prompt = drawFloat ? [
+      ["四个方浴缸前后一样深。哪只鸭子的", "洗澡水最多", "？"],
+      ["All the tubs are the same depth front to back. Which duck has ", "the most bathwater", "?"],
+    ] : [
+      ["四个方盒一样深，哪盒装的" + subject, "最多", "？"],
+      ["The containers are the same depth front to back. Which holds ", "the most " + englishSubject, "?"],
+    ];
+    const hint = [`${letters[correct]} 的液面下方占的面积最大。`, `${letters[correct]} has the biggest filled area.`];
+    return question(title, "实验", prompt, hint, correct, (context, result) => {
         columns.forEach((x, index) => {
           const width = widths[index];
           const level = levels[index];
@@ -397,50 +439,50 @@ const spotlightScenes = (() => {
 
   const groups = [
     [
-      lights("夜班窗灯", "窗灯", [2, 0, 3, 1], 2, windowLight),
-      lights("灯会暗号", "灯笼", [1, 3, 2, 0], 3, lantern),
-      lights("跑道信号", "信号灯", [3, 1, 0, 2], 2, runway),
+      lights(["夜班窗灯", "Lights on the Night Shift"], ["窗灯", "windows"], [2, 0, 3, 1], 2, windowLight),
+      lights(["灯会暗号", "Lantern Lineup"], ["灯笼", "lanterns"], [1, 3, 2, 0], 3, lantern),
+      lights(["跑道信号", "Runway Lights"], ["信号灯", "runway lights"], [3, 1, 0, 2], 2, runway),
     ],
     [
-      count("鱼群一闪", "鱼群", pond, [12, 14, 15, 18], fish),
-      count("草地萤火", "萤火虫", grove.slice(1), [9, 11, 12, 15], firefly),
-      count("雨后蘑菇", "蘑菇", grove.filter((_, index) => index !== 2 && index !== 8), [8, 9, 10, 12], mushroom),
+      count(["鱼群一闪", "Blink and You’ll Miss the Fish"], ["鱼群", "fish"], pond, [12, 14, 15, 18], fish),
+      count(["草地萤火", "Firefly Flash Count"], ["萤火虫", "fireflies"], grove.slice(1), [9, 11, 12, 15], firefly),
+      count(["雨后蘑菇", "Mushroom Rush"], ["蘑菇", "mushrooms"], grove.filter((_, index) => index !== 2 && index !== 8), [8, 9, 10, 12], mushroom),
     ],
     [
-      race("玩具车赛", "小车", [-130, -189, -95, -153], [167, 229, 122, 209], car),
-      race("火箭抢跑", "火箭", [-185, -108, -163, -184], [238, 188, 205, 225], rocket),
-      race("甲虫冲刺", "甲虫", [-130, -189, -105, -177], [151, 215, 128, 232], beetle),
+      race(["玩具车赛", "Toy Car Grand Prix"], ["小车", "toy cars"], [-130, -189, -95, -153], [167, 229, 122, 209], car),
+      race(["火箭抢跑", "Rocket Race"], ["火箭", "rockets"], [-185, -108, -163, -184], [238, 188, 205, 225], rocket),
+      race(["甲虫冲刺", "Beetle Dash"], ["甲虫", "beetles"], [-130, -189, -105, -177], [151, 215, 128, 232], beetle),
     ],
     [
-      shades("暗房显影", "底片", [119, 154, 137, 165], 1, [78, 207, 62, 128]),
-      shades("蛾翼伪装", "飞蛾", [164, 132, 149, 112], 2, [204, 67, 191, 88], true),
-      shades("灯下鉴色", "色板", [139, 118, 156, 173], 0, [191, 67, 175, 216]),
+      shades(["暗房显影", "Darkroom Double Take"], ["底片", "negative"], [119, 154, 137, 165], 1, [78, 207, 62, 128]),
+      shades(["蛾翼伪装", "Moth Masquerade"], ["飞蛾", "moth"], [164, 132, 149, 112], 2, [204, 67, 191, 88], true),
+      shades(["灯下鉴色", "A Shade of Doubt"], ["色板", "swatch"], [139, 118, 156, 173], 0, [191, 67, 175, 216]),
     ],
     [
-      artifact("遗迹拼印", "印章", [[0, 0], [0, 1], [1, 1], [2, 1], [2, 2], [1, 2]], 3, 1),
-      artifact("失物钥匙", "钥形", [[0, 0], [0, 1], [2, 1], [0, 2], [1, 2], [2, 2]], 1, 2),
-      artifact("像素出土", "陶片", [[1, 0], [1, 1], [2, 1], [0, 2], [1, 2], [2, 2]], 0, 3),
+      artifact(["遗迹拼印", "Stamp of Approval"], ["印章", "stamp"], [[0, 0], [0, 1], [1, 1], [2, 1], [2, 2], [1, 2]], 3, 1),
+      artifact(["失物钥匙", "Lost and Found"], ["钥形", "key"], [[0, 0], [0, 1], [2, 1], [0, 2], [1, 2], [2, 2]], 1, 2),
+      artifact(["像素出土", "Pixel Dig"], ["陶片", "shard"], [[1, 0], [1, 1], [2, 1], [0, 2], [1, 2], [2, 2]], 0, 3),
     ],
     [
-      route("谁按门铃", "门铃线", [2, 0, 3, 1], 2, -12),
-      route("矿洞岔路", "矿道", [3, 2, 0, 1], 3, 12),
-      route("交换机谜线", "信号线", [1, 3, 0, 2], 1, -14),
+      route(["谁按门铃", "Who Rang the Bell?"], ["门铃线", "doorbell wire"], [2, 0, 3, 1], 2, -12),
+      route(["矿洞岔路", "Down the Mine"], ["矿道", "marked tunnel"], [3, 2, 0, 1], 3, 12),
+      route(["交换机谜线", "Crossed Wires"], ["信号线", "signal wire"], [1, 3, 0, 2], 1, -14),
     ],
     [
-      volume("分装汽水", "汽水", [80, 68, 52, 89], [78, 110, 126, 75], "#e5aa66"),
-      volume("谁墨水多", "墨水", [55, 88, 58, 72], [125, 77, 113, 106], "#8eaac7"),
-      volume("果汁摊位", "果汁", [84, 53, 93, 70], [86, 118, 70, 94], "#db987b"),
+      volume(["分装汽水", "Soda Shop"], ["汽水", "soda"], [80, 68, 52, 89], [78, 110, 126, 75], "#e5aa66"),
+      volume(["谁墨水多", "Ink Check"], ["墨水", "ink"], [55, 88, 58, 72], [125, 77, 113, 106], "#8eaac7"),
+      volume(["果汁摊位", "Juice Stand"], ["果汁", "juice"], [84, 53, 93, 70], [86, 118, 70, 94], "#db987b"),
     ],
   ];
 
   const choir = catChoir([2, 0, 3, 1, 0, 1, 3, 2, 1, 0, 3, 1, 0, 1]);
   const alternateScenes = new Map([
     [groups[0][1], choir],
-    [groups[0][0], lights("鬼屋也要排班", "幽灵房客", [1, 3, 0, 2], 3, ghostDoor, "探头", 850)],
-    [groups[1][1], count("土豆部门全员会", "前来开会的土豆", [...pond, [-20, 19, 1]], [14, 15, 16, 17], potato, true)],
-    [groups[2][1], race("办公椅带着老板逃跑", "办公椅", [-96, -184, -160, -110], [168, 235, 218, 175], officeChair)],
-    [groups[5][0], route("外星人嗦面现场", "", [2, 0, 3, 1], 1, -12, alienDiner)],
-    [groups[6][1], volume("橡皮鸭洗澡大赛", "洗澡水", [79, 68, 53, 89], [97, 117, 141, 84], "#9acadd", bathDuck)],
+    [groups[0][0], lights(["鬼屋也要排班", "The Haunted House Night Shift"], ["幽灵房客", "ghosts"], [1, 3, 0, 2], 3, ghostDoor, ["探头", "peek out"], 850)],
+    [groups[1][1], count(["土豆部门全员会", "All-Spuds Meeting"], ["前来开会的土豆", "potatoes"], [...pond, [-20, 19, 1]], [14, 15, 16, 17], potato, true)],
+    [groups[2][1], race(["办公椅带着老板逃跑", "Office Chair Grand Prix"], ["办公椅", "office chairs"], [-96, -184, -160, -110], [168, 235, 218, 175], officeChair)],
+    [groups[5][0], route(["外星人嗦面现场", "Close Encounters of the Noodle Kind"], ["", ""], [2, 0, 3, 1], 1, -12, alienDiner)],
+    [groups[6][1], volume(["橡皮鸭洗澡大赛", "Rubber Duck Bath-Off"], ["洗澡水", "bathwater"], [79, 68, 53, 89], [97, 117, 141, 84], "#9acadd", bathDuck)],
   ].map(([original, alternate], index) => [original, { alternate, phase: index % 2 }]));
 
   function sceneForDay(task, day, cycle) {

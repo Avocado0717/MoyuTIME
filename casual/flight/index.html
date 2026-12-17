@@ -3,41 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="选飞天猪或小乌龟，拍一下就飞高一点，挑战每局都不同的无尽云门。">
-  <title>大飞猪 · 摸鱼 TIME</title>
+  <meta name="description" data-en-content="Pick a pig or a turtle and flap through an endless run of cloud gates. Every flight is different." content="选飞天猪或小乌龟，拍一下就飞高一点，挑战每局都不同的无尽云门。">
+  <title data-en="When Pigs Fly · Break Time">大飞猪 · 摸鱼 TIME</title>
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="flight.css">
+  <script src="../../language.js" defer></script>
   <script src="flight.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="catalog-shell header-inner">
-      <a class="brand site-brand" href="../../" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span>摸鱼 <span lang="en">TIME</span></span></a>
-      <nav class="site-nav" aria-label="游戏分类">
-        <a href="../../daily/">每日挑战</a>
-        <a href="../">放松一下</a>
-      </nav>
+      <a class="brand site-brand" href="../../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
+      <div class="header-actions">
+        <nav class="site-nav" data-en-aria-label="Game categories" aria-label="游戏分类">
+          <a href="../../daily/" data-en="Daily">每日挑战</a>
+          <a href="../" data-en="Quick Games">放松一下</a>
+        </nav>
+        <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+      </div>
     </div>
   </header>
 
   <main class="shell game-page flight-page">
-    <nav class="breadcrumb" aria-label="当前位置"><a href="../../">首页</a><span aria-hidden="true">/</span><a href="../">放松一下</a><span aria-hidden="true">/</span><span aria-current="page">大飞猪</span></nav>
+    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" aria-label="当前位置"><a href="../../" data-en="Home">首页</a><span aria-hidden="true">/</span><a href="../" data-en="Quick Games">放松一下</a><span aria-hidden="true">/</span><span aria-current="page" data-en="When Pigs Fly">大飞猪</span></nav>
     <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">大飞猪</h1>
-      <p>穿过随机出现的云门，看看你能飞多远。</p>
+      <h1 id="page-title" data-en="When Pigs Fly">大飞猪</h1>
+      <p data-en="Flap through the cloud gates. How far can you get?">穿过随机出现的云门，看看你能飞多远。</p>
     </section>
 
-    <section aria-label="大飞猪游戏">
+    <section data-en-aria-label="When Pigs Fly game" aria-label="大飞猪游戏">
       <div class="board flight-board" id="flight-board">
         <canvas id="flight-canvas" aria-hidden="true"></canvas>
-        <button class="hit-area flight-control" id="flight-control" type="button" aria-label="向上飞" aria-describedby="flight-help" hidden></button>
+        <button class="hit-area flight-control" id="flight-control" type="button" data-en-aria-label="Flap upward" aria-label="向上飞" aria-describedby="flight-help" hidden></button>
 
         <div class="flight-hud">
           <div class="flight-scores">
-            <div class="flight-score"><span>得分</span><strong id="flight-score">0</strong></div>
-            <div class="flight-score"><span>最佳</span><strong id="flight-best">0</strong></div>
+            <div class="flight-score"><span data-en="Score">得分</span><strong id="flight-score">0</strong></div>
+            <div class="flight-score"><span data-en="Best">最佳</span><strong id="flight-best">0</strong></div>
           </div>
-          <button class="flight-pause" id="flight-pause" type="button" aria-label="暂停" hidden><span aria-hidden="true"></span></button>
+          <button class="flight-pause" id="flight-pause" type="button" data-en-aria-label="Pause" aria-label="暂停" hidden><span aria-hidden="true"></span></button>
         </div>
 
         <div class="flight-menu" id="flight-menu">
@@ -45,28 +49,31 @@
           <p class="flight-result" id="flight-result" hidden></p>
 
           <fieldset class="flight-avatars" id="flight-avatars">
-            <legend>选择角色</legend>
+            <legend data-en="Pick your pilot">选择角色</legend>
             <label class="flight-avatar">
               <input class="visually-hidden" name="flight-avatar" type="radio" value="pig" checked>
-              <span class="flight-avatar-tile"><img src="pig.webp" alt="" width="164" height="164">飞天猪</span>
+              <span class="flight-avatar-tile"><img src="pig.webp" alt="" width="164" height="164"><span data-en="Flying Pig">飞天猪</span></span>
             </label>
             <label class="flight-avatar">
               <input class="visually-hidden" name="flight-avatar" type="radio" value="turtle">
-              <span class="flight-avatar-tile"><img src="turtle.webp" alt="" width="169" height="144">小乌龟</span>
+              <span class="flight-avatar-tile"><img src="turtle.webp" alt="" width="169" height="144"><span data-en="Turbo Turtle">小乌龟</span></span>
             </label>
           </fieldset>
 
           <button class="action flight-start" id="flight-start" type="button" aria-describedby="flight-menu-title flight-result"><span class="flight-play-icon" aria-hidden="true"></span><span id="flight-start-label">开始飞行</span></button>
-          <p class="flight-retry-hint" id="flight-retry-hint" hidden>点击画面或按空格也能重开</p>
+          <p class="flight-retry-hint" id="flight-retry-hint" hidden data-en="Tap the board or press Space to go again.">点击画面或按空格也能重开</p>
           <noscript><p>请启用 JavaScript 后开始游戏。</p></noscript>
         </div>
       </div>
 
       <div class="flight-footer">
-        <p id="flight-help">点击画面，或按 <kbd>空格</kbd> / <kbd>↑</kbd> 向上飞</p>
-        <p>每穿过一道云门得 1 分</p>
+        <p id="flight-help"><span data-en="Tap the board or press ">点击画面，或按 </span><kbd data-en="Space">空格</kbd> / <kbd>↑</kbd><span data-en=" to flap."> 向上飞</span></p>
+        <p data-en="One point for every gate you clear.">每穿过一道云门得 1 分</p>
       </div>
     </section>
   </main>
+  <footer class="site-contact">
+    <a href="mailto:yangyifei.guo@gmail.com">yangyifei.guo@gmail.com</a>
+  </footer>
 </body>
 </html>

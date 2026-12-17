@@ -1,6 +1,7 @@
 "use strict";
 
 const playfulScenes = (() => {
+  const { text } = siteLanguage;
   const colors = {
     outline: "#533b32", skin: "#f1b58e", skinLight: "#ffd6b7",
     orange: "#df7151", green: "#3e795c", muted: "#9d8b7c",
@@ -158,20 +159,28 @@ const playfulScenes = (() => {
 
   function feedback(task, guess) {
     const rating = score(task, guess);
-    if (task.choices) return (rating.points === 100 ? "答对了！" : "") + task.answerHint;
-    if (task.answerHint) return (rating.points >= 95 ? "目测得很准！" : "绿色是答案。") + task.answerHint;
+    if (task.choices) return (rating.points === 100 ? text("答对了！", "You got it! ") : "") + text(...task.answerHint);
+    if (task.answerHint) {
+      const verdict = rating.points >= 95 ? text("目测得很准！", "Good eye! ") : text("绿色是答案。", "The green dot marks the answer. ");
+      return verdict + text(...task.answerHint);
+    }
     if (task.kind === "practice") {
-      return rating.points >= 90 ? "找得很准，准备好了就开始吧。" : "绿色是中点，橙色是你。可以再试一次。";
+      return rating.points >= 90 ? text("找得很准，准备好了就开始吧。", "Nice aim. Ready for the daily?")
+        : text("绿色是中点，橙色是你。可以再试一次。", "Green is the midpoint. Orange is your guess. Fancy another go?");
     }
     if (task.kind === "cat") {
-      if (rating.points >= 95) return "稳稳当当，猫很满意。";
-      return task.center.x > guess.x ? "猫往右歪了，再往右一点就稳了。" : "猫往左歪了，再往左一点就稳了。";
+      if (rating.points >= 95) return text("稳稳当当，猫很满意。", "Rock steady. The cat approves.");
+      return task.center.x > guess.x
+        ? text("猫往右歪了，再往右一点就稳了。", "Cat’s tipping right. Slide the support a little that way.")
+        : text("猫往左歪了，再往左一点就稳了。", "Cat’s tipping left. Slide the support a little that way.");
     }
     if (task.kind === "sausage") {
       const left = Math.round(nearestCut(task, guess).fraction * 100);
-      return (rating.points >= 95 ? "两只都很满意。" : "有一只觉得自己吃亏了。") + "左边 " + left + "% · 右边 " + (100 - left) + "%";
+      const verdict = rating.points >= 95 ? text("两只都很满意。", "Two happy pups. ") : text("有一只觉得自己吃亏了。", "One pup feels shortchanged. ");
+      return verdict + text(`左边 ${left}% · 右边 ${100 - left}%`, `Left ${left}% · Right ${100 - left}%`);
     }
-    return rating.points >= 90 ? "夹到了，手感不错！" : "差一点，指尖的中间在绿色那里。";
+    return rating.points >= 90 ? text("夹到了，手感不错！", "Got it in a pinch!")
+      : text("差一点，指尖的中间在绿色那里。", "Close! The green dot is halfway between the fingertips.");
   }
 
   function path(context, points) {
@@ -250,7 +259,7 @@ const playfulScenes = (() => {
       ellipse(context, task.upper.x, task.upper.y, 4, 4, colors.orange);
       ellipse(context, task.lower.x, task.lower.y, 4, 4, colors.orange);
     } else if (!result.timedOut && score(task, result).points >= 90) {
-      label(context, "夹到了！", 174, -68, colors.green, 17);
+      label(context, text("夹到了！", "Got it!"), 174, -68, colors.green, 17);
       for (let i = 0; i < 5; i++) {
         const angle = i / 5 * Math.PI * 2;
         const radius = 24 + progress * 15;
@@ -333,7 +342,10 @@ const playfulScenes = (() => {
       marker(context, task.center, colors.green);
     }
     context.restore();
-    if (answered) label(context, Math.abs(lean) < .045 ? "稳住了，喵。" : "喵？", 190, -93, Math.abs(lean) < .045 ? colors.green : colors.outline, 17);
+    if (answered) {
+      const steady = Math.abs(lean) < .045;
+      label(context, steady ? text("稳住了，喵。", "Purrfect.") : text("喵？", "Mrrp?"), 190, -93, steady ? colors.green : colors.outline, 17);
+    }
   }
 
   function dog(context, x, y, dark, happy) {
@@ -406,8 +418,10 @@ const playfulScenes = (() => {
     dog(context, -167, 108, false, !answered || fraction >= .48);
     dog(context, 167, 108, true, !answered || fraction <= .52);
     if (answered) {
-      label(context, fraction >= .48 ? "汪！" : "就这？", -167, 57, colors.outline, 15);
-      label(context, fraction <= .52 ? "汪！" : "就这？", 167, 57, colors.outline, 15);
+      const happy = text("汪！", "Woof!");
+      const hungry = text("就这？", "That’s it?");
+      label(context, fraction >= .48 ? happy : hungry, -167, 57, colors.outline, 15);
+      label(context, fraction <= .52 ? happy : hungry, 167, 57, colors.outline, 15);
       label(context, Math.round(fraction * 100) + "%", -71, 115, colors.orange, 17);
       label(context, Math.round((1 - fraction) * 100) + "%", 71, 115, colors.orange, 17);
     }
