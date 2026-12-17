@@ -464,6 +464,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
   padding-right: 7px;
 }
 .smoke-clock strong { color: #f3e7d8; font: 600 12px/1 var(--mono); }
+.smoke-page button,
+.smoke-page button * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.smoke-actions button { touch-action: manipulation; }
 .smoke-control {
   position: absolute;
   inset: 0;
@@ -477,8 +484,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
   background: transparent;
   cursor: pointer;
   touch-action: none;
-  user-select: none;
-  -webkit-touch-callout: none;
 }
 .smoke-control span {
   min-width: 108px;

@@ -530,11 +530,15 @@ function finish(source, exhale = true, now = Date.now()) {
 }
 
 control.addEventListener("pointerdown", (event) => {
-  if (event.button === 0 && begin(event.pointerId)) control.setPointerCapture(event.pointerId);
+  if (event.button !== 0 || !begin(event.pointerId)) return;
+  event.preventDefault();
+  control.setPointerCapture(event.pointerId);
 });
 control.addEventListener("pointerup", (event) => finish(event.pointerId));
 control.addEventListener("lostpointercapture", (event) => finish(event.pointerId, false));
-control.addEventListener("contextmenu", (event) => event.preventDefault());
+for (const button of [control, add, reset]) {
+  button.addEventListener("contextmenu", (event) => event.preventDefault());
+}
 
 const keys = new Set([" ", "Enter"]);
 control.addEventListener("keydown", (event) => {
