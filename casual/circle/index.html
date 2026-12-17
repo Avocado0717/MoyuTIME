@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用鼠标或手指一笔画个圆，看看有多圆。">
+  <title>画个圆 · 摸鱼 TIME</title>
+  <link rel="stylesheet" href="../../style.css">
+  <script src="circle.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand site-brand" href="../../" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span>摸鱼 <span lang="en">TIME</span></span></a>
+    </div>
+  </header>
+
+  <main class="shell game-page">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../../">首页</a><span aria-hidden="true">/</span><a href="../">放松一下</a></nav>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">画个圆</h1>
+      <p class="task-description" id="circle-help">用鼠标或手指<mark>一笔画个圆</mark>，松开就能看到圆度。</p>
+    </section>
+
+    <section aria-label="画圆游戏">
+      <div class="board circle-board" id="circle-board">
+        <p id="circle-prompt" class="board-prompt" aria-hidden="true">从任意位置起笔</p>
+        <canvas id="circle-canvas" aria-label="画圆画板" aria-describedby="circle-help"></canvas>
+      </div>
+      <div class="game-footer">
+        <div id="circle-result" class="feedback" role="status"></div>
+        <button id="clear-circle" type="button" class="action" disabled>清空画板</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="来一口是摸鱼 TIME 的抽烟模拟小游戏。歇一小会儿。">
+  <title>来一口 · 摸鱼 TIME</title>
+  <link rel="stylesheet" href="../../style.css?v=smoke-blur">
+  <script src="smoke.js?v=smoke-blur" defer></script>
+</head>
+<body class="smoke-page">
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand site-brand" href="../../" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span>摸鱼 <span lang="en">TIME</span></span></a>
+    </div>
+  </header>
+
+  <main class="shell game-page">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../../">首页</a><span aria-hidden="true">/</span><a href="../">放松一下</a></nav>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">来一口</h1>
+      <p class="task-description">歇一小会儿</p>
+    </section>
+
+    <section aria-label="来一口游戏">
+      <div class="board smoke-board">
+        <canvas id="smoke-canvas" aria-hidden="true"></canvas>
+        <div class="smoke-clocks">
+          <div class="smoke-clock">
+            <span id="smoke-count" hidden></span>
+            <span role="timer" aria-labelledby="smoke-clock-label">
+              <span id="smoke-clock-label">剩余</span> <strong id="smoke-time">1:00</strong>
+            </span>
+          </div>
+        </div>
+        <span id="smoke-help" class="visually-hidden">松手吐烟。也可以用空格键。</span>
+        <button id="smoke-control" class="smoke-control" type="button" aria-label="按住吸一口" aria-describedby="smoke-help">
+          <span id="smoke-label" aria-hidden="true">按住吸一口</span>
+        </button>
+      </div>
+      <div class="game-footer">
+        <div id="smoke-status" class="feedback" role="status"></div>
+        <div class="smoke-actions">
+          <button id="add-cigarette" class="action" type="button">加一根</button>
+          <button id="replace-cigarette" class="action smoke-reset" type="button">换一支</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <canvas id="page-smoke" aria-hidden="true"></canvas>
+  <div id="page-smoke-blur" aria-hidden="true"></div>
+</body>
+</html>
