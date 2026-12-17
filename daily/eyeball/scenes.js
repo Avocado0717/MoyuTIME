@@ -133,6 +133,10 @@ const playfulScenes = (() => {
   }
 
   function prepareGuess(task, guess) {
+    if (task.choices) {
+      return task.choices.find(choice => choice.x === guess.x && choice.y === guess.y) ?? null;
+    }
+    if (task.guessY !== undefined) return point(guess.x, task.guessY);
     if (task.kind === "cat") return point(guess.x, task.floorY);
     if (task.kind === "sausage") {
       const cut = nearestCut(task, guess);
@@ -145,7 +149,8 @@ const playfulScenes = (() => {
   function score(task, guess) {
     if (guess.timedOut) return { points: 0, error: 0 };
     let error;
-    if (task.kind === "sausage") error = Math.abs(nearestCut(task, guess).fraction - .5) * 200;
+    if (task.choices) error = task.scoreChoice(guess);
+    else if (task.kind === "sausage") error = Math.abs(nearestCut(task, guess).fraction - .5) * 200;
     else if (task.kind === "cat") error = Math.abs(guess.x - task.center.x) / task.size * 100;
     else error = Math.hypot(guess.x - task.target.x, guess.y - task.target.y) / task.size * 100;
     return { points: Math.max(0, 100 - error), error };
@@ -153,6 +158,8 @@ const playfulScenes = (() => {
 
   function feedback(task, guess) {
     const rating = score(task, guess);
+    if (task.choices) return (rating.points === 100 ? "答对了！" : "") + task.answerHint;
+    if (task.answerHint) return (rating.points >= 95 ? "目测得很准！" : "绿色是答案。") + task.answerHint;
     if (task.kind === "practice") {
       return rating.points >= 90 ? "找得很准，准备好了就开始吧。" : "绿色是中点，橙色是你。可以再试一次。";
     }
@@ -406,16 +413,17 @@ const playfulScenes = (() => {
     }
   }
 
-  function draw(context, task, result, elapsed, reducedMotion) {
+  function draw(context, task, result, elapsed, reducedMotion, roundElapsed = 0) {
     const progress = reducedMotion ? 1 : clamp(elapsed / 900, 0, 1);
     if (task.kind === "practice") {
       line(context, task.ends, colors.outline, 2.5);
       task.ends.forEach(p => ellipse(context, p.x, p.y, 4, 4, colors.outline));
     } else if (task.kind === "hand") handScene(context, task, result, progress);
     else if (task.kind === "cat") catScene(context, task, result, progress);
+    else if (task.kind === "weekly") task.drawScene(context, result, roundElapsed, reducedMotion);
     else sausageScene(context, task, result, progress);
 
-    if (result && task.kind !== "cat") {
+    if (result && task.kind !== "cat" && !task.choices) {
       if (!result.timedOut) {
         context.setLineDash([3, 5]);
         line(context, [task.target, result], colors.orange, 1.3);
@@ -427,5 +435,5 @@ const playfulScenes = (() => {
     if (result && task.kind === "cat" && !result.timedOut) marker(context, result, colors.orange);
   }
 
-  return { generateTasks, prepareGuess, score, feedback, draw };
+  return { generateTasks, prepareGuess, score, feedback, draw, path, line, ellipse, label };
 })();

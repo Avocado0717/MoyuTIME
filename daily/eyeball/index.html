@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>目测一下 · 摸鱼 TIME</title>
-  <link rel="stylesheet" href="../../style.css?v=playful-2">
-  <script src="scenes.js?v=playful-2" defer></script>
-  <script src="../../game.js?v=playful-2" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=weekly-7">
+  <script src="scenes.js?v=weekly-4" defer></script>
+  <script src="spotlight.js?v=scenes-1" defer></script>
+  <script src="weekly.js?v=scenes-1" defer></script>
+  <script src="../../game.js?v=weekly-7" defer></script>
 </head>
 <body class="eyeball-page">
   <header class="site-header">
@@ -21,7 +23,7 @@
     <nav class="breadcrumb" aria-label="当前位置"><a href="../../">首页</a><span aria-hidden="true">/</span><a href="../">每日挑战</a></nav>
     <section class="intro" aria-labelledby="page-title">
       <h1 id="page-title">目测一下</h1>
-      <p>先试一题。每日三题，每题 5 秒。</p>
+      <p>先试一题。每日三题，每题 10 秒。</p>
     </section>
 
     <nav id="task-list" class="task-list" aria-label="今日三题" hidden>
@@ -36,7 +38,7 @@
     <section class="game" aria-labelledby="task-title">
       <div class="game-heading">
         <h2 id="task-title" class="task-title">试玩 · 找中点</h2>
-        <div id="round-timer" class="round-timer" role="timer" aria-label="本题剩余时间" aria-live="off" hidden><strong id="time-left">5.0</strong><span>秒</span></div>
+        <div id="round-timer" class="round-timer" role="timer" aria-label="本题剩余时间" aria-live="off" hidden><strong id="time-left">10.0</strong><span>秒</span></div>
       </div>
       <p id="task-description" class="task-description">在线段上点出<mark>正中间</mark>。</p>
       <div id="board" class="board">
@@ -45,6 +47,12 @@
         <button type="button" id="hit-area" class="hit-area" aria-label="在线段上点出中点" aria-describedby="task-description keyboard-hint"></button>
       </div>
       <span id="keyboard-hint" class="visually-hidden">用方向键移动准星，按回车提交。按住 Shift 可加快移动。</span>
+      <div id="answer-choices" class="answer-choices" role="group" aria-label="答题选项" tabindex="-1" hidden>
+        <button class="action action-soft" type="button"></button>
+        <button class="action action-soft" type="button"></button>
+        <button class="action action-soft" type="button"></button>
+        <button class="action action-soft" type="button"></button>
+      </div>
       <div class="game-footer">
         <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
         <div class="game-actions">

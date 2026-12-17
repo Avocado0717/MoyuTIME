@@ -551,7 +551,30 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
 .eyeball-page .board[data-scene="hand"] { background: #fff3e9; }
 .eyeball-page .board[data-scene="cat"] { background: #f5f3e9; }
 .eyeball-page .board[data-scene="sausage"] { background: #fbf0e4; }
+.answer-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-block-start: 8px; }
+.answer-choices .action { min-height: 44px; padding-inline: 6px; }
+.answer-choices .action:disabled { cursor: default; }
+.answer-choices .action[data-answer] { outline: 2px solid #3e795c; outline-offset: -2px; background: #e4f1e7; }
+.answer-choices .action[data-picked]:not([data-answer]) { outline: 2px solid var(--accent-ink); outline-offset: -2px; }
+.answer-choices[data-on-board] { display: block; position: absolute; inset: 0; margin: 0; pointer-events: none; }
+.answer-choices[data-on-board] .action {
+  position: absolute;
+  left: var(--choice-x);
+  top: var(--choice-y);
+  width: var(--choice-width);
+  height: var(--choice-height);
+  transform: translate(-50%, -50%);
+  min-height: 0;
+  padding: 0;
+  border-radius: 9px;
+  background: transparent;
+  font-size: 0;
+  pointer-events: auto;
+}
+.answer-choices[data-on-board] .action[data-answer] { background: #3e795c18; }
+@media (hover: hover) {
+  .answer-choices[data-on-board] .action:hover:not(:disabled) { background: #a24b2618; }
+}
 @media (max-width: 500px) {
-  .eyeball-page .task { padding-inline: 8px; font-size: 13px; }
   .eyeball-page .board { height: 295px; }
 }
