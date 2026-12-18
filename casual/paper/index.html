@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" data-en-content="Crumple, aim, and toss. Take your best shot at the office wastebasket." content="揉个纸团，瞄准垃圾桶，来一场办公室投篮。">
+  <title data-en="Paper Toss · Break Time">纸团投篮 · 摸鱼 TIME</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="paper.css">
+  <script src="../../language.js" defer></script>
+  <script src="../../play-count.js" defer></script>
+  <script src="paper.js" type="module"></script>
+</head>
+<body data-game-id="paper">
+  <header class="site-header"><div class="shell header-inner"><a class="brand site-brand" href="../../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a><button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button></div></header>
+  <main class="shell game-page paper-page">
+    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" aria-label="当前位置"><a href="../../" data-en="Home">首页</a><span aria-hidden="true">/</span><a href="../" data-en="Quick Games">放松一下</a></nav>
+    <section class="paper-heading">
+      <div><p class="eyebrow" data-en="A LITTLE OFFICE GAME">OFFICE BREAK / 办公室小游戏</p><h1><span data-en="Paper Toss">纸团投篮</span><span>。</span></h1><p class="paper-description" data-en="Swipe a paper ball toward the bin and let it fly.">按住纸团向垃圾桶划动，松手投出。</p></div>
+      <div class="mode-switch" data-en-aria-label="Game mode" aria-label="游戏模式"><button type="button" data-mode="practice" class="active" aria-pressed="true" data-en="Practice">练习模式</button><button type="button" data-mode="timed" aria-pressed="false" data-en="Timed">计时模式</button><button type="button" data-mode="race" aria-pressed="false" data-en="Race">竞速模式</button></div>
+    </section>
+    <section class="paper-game" data-en-aria-label="Paper toss game" aria-label="纸团投篮游戏">
+      <div class="game-topline"><div class="game-label"><span class="live-dot"></span><span id="mode-label">自由练习</span></div><div class="game-stats"><div><span id="score-label" data-en="Scored">已投进</span><strong id="score">0</strong></div><div id="time-stat" hidden><span id="time-label">用时</span><strong id="time">00:00.0</strong></div></div><button class="restart" id="restart" type="button"><span data-en="Restart">重新开始</span> <span aria-hidden="true">↻</span></button></div>
+      <div class="scene-wrap"><canvas id="paper-canvas" data-en-aria-label="Swipe a paper ball toward the bin" aria-label="拖动纸团投向垃圾桶"></canvas><aside class="paper-leaderboard" id="paper-leaderboard" aria-labelledby="leaderboard-title" hidden>
+        <h2 id="leaderboard-title" data-en="Global top 3">在线总榜</h2>
+        <p class="leaderboard-personal"><span data-en="Best">个人最佳</span> <strong id="paper-best">—</strong></p>
+        <ol id="paper-ranks" class="leaderboard-list paper-ranks" role="list"></ol>
+        <p id="paper-sync" class="leaderboard-sync" role="status"></p>
+      </aside><div class="scene-hint" id="hint"><span data-en="Swipe toward the bin">按住纸团，朝垃圾桶划动</span> <span>↘</span></div><div class="result-card" id="result" hidden><span class="result-kicker">NICE SHOT!</span><h2 id="result-title">满满一筐！</h2><p id="result-label">你的用时</p><strong id="final-time"></strong><button id="again" type="button"><span data-en="Play again">再玩一次</span> ↗</button></div></div>
+      <div class="game-bottom"><span><i></i> <span id="batch-label" data-en="Sink every ball to get a fresh batch">这一批纸团全部投进后，会出现下一批</span></span><span class="bottom-right">PAPER TOSS CLUB <b>✳</b></span></div>
+    </section>
+    <div class="paper-notes"><p><span>01</span> <span data-en="A quicker swipe makes a stronger throw">划动越快，投掷力度越大</span></p><p><span>02</span> <span data-en="Missed? Pick it up and try again">没投进的纸团可以继续投</span></p><p><span>03</span> <span data-en="Score as many as you can in one minute, or race to 15. The clock starts on your first throw.">计时模式 1 分钟内尽量多投，竞速模式投进 15 个。首次投掷开始计时</span></p></div>
+  </main>
+  <footer class="site-contact"><span data-en="Partnerships:">合作邮箱：</span> <a href="mailto:yangyifei.guo@gmail.com">yangyifei.guo@gmail.com</a></footer>
+</body>
+</html>

@@ -18,7 +18,7 @@ function publicBoard(entries, id, bestScore) {
   };
 }
 
-async function updateBlob(store, key, initialValue, apply) {
+export async function updateBlob(store, key, initialValue, apply) {
   for (let attempt = 0; attempt < 8; attempt++) {
     const current = await store.getWithMetadata(key, { type: 'json' });
     const previous = current ? current.data : initialValue;

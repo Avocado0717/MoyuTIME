@@ -1,5 +1,31 @@
 [
   {
+    "id": "elevator",
+    "href": "casual/elevator/",
+    "title": {
+      "zh": "电梯按钮模拟器",
+      "en": "Elevator Simulator"
+    },
+    "description": {
+      "zh": "按亮一个楼层，看看门后藏着什么。",
+      "en": "Press a floor and discover a little world behind the doors."
+    },
+    "art": "elevator"
+  },
+  {
+    "id": "paper",
+    "href": "casual/paper/",
+    "title": {
+      "zh": "纸团投篮",
+      "en": "Paper Toss"
+    },
+    "description": {
+      "zh": "揉个纸团，瞄准垃圾桶，看看多久能投满一筐。",
+      "en": "Toss paper balls into the bin and see how fast you can fill it."
+    },
+    "art": "paper"
+  },
+  {
     "id": "flight",
     "href": "casual/flight/",
     "title": {
@@ -11,6 +37,19 @@
       "en": "Pick a pig or a turtle and flap your way through the clouds."
     },
     "art": "flight"
+  },
+  {
+    "id": "undercover",
+    "href": "daily/undercover/",
+    "title": {
+      "zh": "谁是卧底",
+      "en": "Who’s Undercover?"
+    },
+    "description": {
+      "zh": "听三轮发言，找出卧底，再猜好人的词。",
+      "en": "Hear the clues, spot the undercover player, and guess the shared word."
+    },
+    "art": "undercover"
   },
   {
     "id": "eyeball",
@@ -79,14 +118,14 @@
   },
   {
     "id": "bubble",
-    "href": "casual/bubble/",
+    "href": "daily/bubble/",
     "title": {
       "zh": "吹泡泡糖",
       "en": "Bubble Gum"
     },
     "description": {
-      "zh": "长按吹泡泡，赶在爆掉前松手。",
-      "en": "Hold to blow, then let go before it pops."
+      "zh": "试试今天用几颗糖能吹出最大的泡泡。",
+      "en": "Find the right amount of gum and blow today's biggest bubble."
     },
     "art": "bubble"
   }

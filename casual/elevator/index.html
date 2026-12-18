@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按亮一个楼层，等电梯叮一声。门后有咖啡馆、水族馆，甚至月球。一个放松的像素风电梯按钮模拟器。" data-en-content="Press a floor, watch it light up, and discover a little pixel world behind the elevator doors.">
+  <title data-en="Elevator Simulator · Break Time">电梯按钮模拟器 · 摸鱼 TIME</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="elevator.css">
+  <script src="../../language.js" defer></script>
+  <script src="../../play-count.js" defer></script>
+  <script src="scenes.js" defer></script>
+  <script src="elevator.js" defer></script>
+</head>
+<body class="elevator-page" data-game-id="elevator">
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand site-brand" href="../../" aria-label="摸鱼 TIME 首页" data-en-aria-label="Break Time home"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
+      <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+    </div>
+  </header>
+  <main class="shell game-page">
+    <nav class="breadcrumb" aria-label="当前位置" data-en-aria-label="Breadcrumb"><a href="../../" data-en="Home">首页</a><span aria-hidden="true">/</span><a href="../" data-en="Quick Games">放松一下</a></nav>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title" data-en="Elevator Simulator">电梯按钮模拟器</h1>
+      <p data-en="20 floors. 20 little worlds behind the doors.">20 个楼层，20 个门后的小世界。</p>
+    </section>
+    <section class="elevator-game" aria-label="像素电梯" data-en-aria-label="Pixel elevator">
+      <div class="elevator-stage">
+        <div class="stage-toolbar">
+          <span id="ride-status" role="status">想去几楼？</span>
+          <button id="sound-toggle" type="button" aria-pressed="true" aria-label="关闭音效" title="关闭音效"><span aria-hidden="true">♪</span></button>
+        </div>
+        <div class="elevator-assembly">
+          <div class="door-column">
+            <div class="floor-display" aria-label="当前楼层" data-en-aria-label="Current floor"><span id="direction" aria-hidden="true">—</span><strong id="floor-display">01</strong><span class="display-unit">F</span></div>
+            <div id="doorway" class="doorway" data-open="false">
+              <canvas id="scene" width="144" height="192" role="img" aria-label="一楼，绿植大厅"></canvas>
+              <div class="door door-left" aria-hidden="true"><span></span></div>
+              <div class="door door-right" aria-hidden="true"><span></span></div>
+              <div class="door-shade" aria-hidden="true"></div>
+            </div>
+            <div class="elevator-sill" aria-hidden="true"></div>
+          </div>
+          <div class="control-panel">
+            <div class="panel-speaker" aria-hidden="true"></div>
+            <div id="floor-buttons" class="floor-buttons" role="group" aria-label="选择楼层" data-en-aria-label="Choose a floor">
+              <button type="button" data-floor="18" aria-pressed="false" aria-label="19楼" data-en-aria-label="Floor 19">19</button>
+              <button type="button" data-floor="19" aria-pressed="false" aria-label="20楼" data-en-aria-label="Floor 20">20</button>
+              <button type="button" data-floor="16" aria-pressed="false" aria-label="17楼" data-en-aria-label="Floor 17">17</button>
+              <button type="button" data-floor="17" aria-pressed="false" aria-label="18楼" data-en-aria-label="Floor 18">18</button>
+              <button type="button" data-floor="14" aria-pressed="false" aria-label="15楼" data-en-aria-label="Floor 15">15</button>
+              <button type="button" data-floor="15" aria-pressed="false" aria-label="16楼" data-en-aria-label="Floor 16">16</button>
+              <button type="button" data-floor="12" aria-pressed="false" aria-label="13楼" data-en-aria-label="Floor 13">13</button>
+              <button type="button" data-floor="13" aria-pressed="false" aria-label="14楼" data-en-aria-label="Floor 14">14</button>
+              <button type="button" data-floor="10" aria-pressed="false" aria-label="11楼" data-en-aria-label="Floor 11">11</button>
+              <button type="button" data-floor="11" aria-pressed="false" aria-label="12楼" data-en-aria-label="Floor 12">12</button>
+              <button type="button" data-floor="8" aria-pressed="false" aria-label="9楼" data-en-aria-label="Floor 9">9</button>
+              <button type="button" data-floor="9" aria-pressed="false" aria-label="10楼" data-en-aria-label="Floor 10">10</button>
+              <button type="button" data-floor="6" aria-pressed="false" aria-label="7楼" data-en-aria-label="Floor 7">7</button>
+              <button type="button" data-floor="7" aria-pressed="false" aria-label="8楼" data-en-aria-label="Floor 8">8</button>
+              <button type="button" data-floor="4" aria-pressed="false" aria-label="5楼" data-en-aria-label="Floor 5">5</button>
+              <button type="button" data-floor="5" aria-pressed="false" aria-label="6楼" data-en-aria-label="Floor 6">6</button>
+              <button type="button" data-floor="2" aria-pressed="false" aria-label="3楼" data-en-aria-label="Floor 3">3</button>
+              <button type="button" data-floor="3" aria-pressed="false" aria-label="4楼" data-en-aria-label="Floor 4">4</button>
+              <button type="button" data-floor="0" aria-pressed="false" aria-label="1楼" data-en-aria-label="Floor 1">1<span class="lobby-mark" aria-hidden="true">★</span></button>
+              <button type="button" data-floor="1" aria-pressed="false" aria-label="2楼" data-en-aria-label="Floor 2">2</button>
+            </div>
+            <div class="door-controls">
+              <button id="open-door" type="button" aria-label="开门" data-en-aria-label="Open doors"><span class="door-icon open-icon" aria-hidden="true"></span></button>
+              <button id="close-door" type="button" aria-label="关门" data-en-aria-label="Close doors"><span class="door-icon close-icon" aria-hidden="true"></span></button>
+            </div>
+            <span class="panel-light" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="floor-ground" aria-hidden="true"></div>
+      </div>
+      <div class="elevator-caption">
+        <div class="destination"><span id="destination-floor">01</span><div><h2 id="scene-name">下一站，随你</h2><p id="scene-description">可以连按几个楼层，慢慢逛。</p></div></div>
+        <span id="discovered-count" class="discovered-count">已发现 0 / 20</span>
+      </div>
+      <p class="elevator-help" data-en="Floor buttons light up when queued and turn off on arrival. Use the arrow buttons to open or close the doors.">楼层按钮亮起表示已选，到站后熄灭。下方箭头可以开门、关门。</p>
+    </section>
+  </main>
+  <footer class="site-contact"><span data-en="Partnerships">合作邮箱</span> <a href="mailto:yangyifei.guo@gmail.com">yangyifei.guo@gmail.com</a></footer>
+</body>
+</html>

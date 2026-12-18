@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="听四位嫌疑人的三轮发言，找出卧底，再猜出好人的词。摸鱼 TIME 每日推理挑战。">
+  <meta name="theme-color" content="#f8f5ee">
+  <title data-en="Who’s Undercover? · Break Time">谁是卧底 · 摸鱼 TIME</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="undercover.css?v=board-hud">
+  <script src="../../language.js" defer></script>
+  <script src="../../play-count.js" defer></script>
+  <script type="module" src="undercover.mjs?v=board-hud"></script>
+</head>
+<body class="undercover-page" data-game-id="undercover">
+  <header class="site-header">
+    <div class="catalog-shell header-inner">
+      <a class="brand site-brand" href="../../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
+      <div class="header-actions">
+        <nav class="site-nav" data-en-aria-label="Game categories" aria-label="游戏分类">
+          <a href="../" aria-current="true" data-en="Daily">每日挑战</a>
+          <a href="../../casual/" data-en="Quick Games">放松一下</a>
+        </nav>
+        <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="catalog-shell undercover-shell">
+    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" aria-label="当前位置"><a href="../../" data-en="Home">首页</a><span aria-hidden="true">/</span><a href="../" data-en="Daily">每日挑战</a></nav>
+    <section class="undercover-intro" aria-labelledby="page-title">
+      <time id="case-date" class="case-date"></time>
+      <h1 id="page-title" data-en="Who’s Undercover?">谁是卧底</h1>
+      <p data-en="Four voices, two similar words. Find the odd one out, then guess the word the other three share.">四个人里，只有一个人拿到了不同的词。听他们怎么说，找出卧底，再猜出其他三个人拿到的词。</p>
+    </section>
+
+    <div class="case-layout">
+      <section class="case-panel" aria-labelledby="case-heading">
+        <header class="case-panel-header">
+          <h2 id="case-heading" tabindex="-1" data-en="The lineup">今日阵容</h2>
+          <span class="case-timer"><i class="clock-icon" aria-hidden="true"></i> <output id="case-timer" role="timer" aria-live="off" data-en-aria-label="Elapsed time" aria-label="答题用时">00:00.0</output></span>
+          <aside class="case-leaderboard" aria-labelledby="board-heading">
+            <h3 id="board-heading" data-en="Daily Top 3">今日榜单</h3>
+            <ol id="board-entries" class="leaderboard-list" role="list"></ol>
+            <p id="board-status" role="status"></p>
+          </aside>
+        </header>
+
+        <div id="round-controls" class="round-controls" hidden>
+          <div id="rounds" class="rounds" role="group" data-en-aria-label="Clue rounds" aria-label="发言轮次"></div>
+          <button type="button" class="case-button secondary listen-button" id="listen" hidden><i class="sound-icon" aria-hidden="true"></i><span></span></button>
+        </div>
+
+        <div class="suspect-grid" id="suspects"></div>
+
+        <div class="case-action">
+          <div id="ready">
+            <p id="ready-status" role="status" data-en="Opening today’s case…">正在打开今日案件…</p>
+            <button type="button" class="case-button primary" id="start" hidden><span data-en="Start the challenge">开始挑战</span><span aria-hidden="true">→</span></button>
+          </div>
+
+          <p id="case-feedback" class="case-feedback" role="status" hidden></p>
+          <div id="vote-instructions" class="choice-footer" hidden>
+            <h3 id="vote-label" tabindex="-1" data-en="Who has a different word?">谁拿到了不同的词？</h3>
+            <p data-en="Choose one person above to submit your vote.">点选上面的一位，提交你的判断。</p>
+          </div>
+          <form id="guess-form" class="guess-form" hidden>
+            <label for="guess" data-en="What word do the other three share?">其他三个人拿到的词是什么？</label>
+            <div class="guess-controls">
+              <input id="guess" name="guess" type="text" maxlength="80" autocomplete="off" enterkeyhint="go" required>
+              <button class="case-button primary" type="submit" data-en="Guess">提交猜词</button>
+            </div>
+          </form>
+          <div id="case-result" class="case-result" hidden>
+            <h3 id="result-title" tabindex="-1" data-en="Case closed">成功破案</h3>
+            <dl id="case-answers"></dl>
+            <p id="result-note"></p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-panel hint-panel" aria-labelledby="hint-heading">
+        <h2 id="hint-heading"><span class="hint-icon" aria-hidden="true">?</span><span data-en="Need a clue?">需要提示？</span></h2>
+        <p id="hint-copy" data-en="Unlocks if you’re still stuck after round 3. Using it keeps your time off the leaderboard.">三轮后仍未猜出时解锁。使用提示后，本次用时不计入榜单。</p>
+        <button type="button" class="case-button secondary hint-button" id="hint" disabled data-en="Show hint">查看提示</button>
+        <p id="hint-text" class="hint-text" aria-live="polite" hidden></p>
+      </aside>
+    </div>
+    <p class="case-reset" data-en="A new case every day at 00:00 Beijing time.">每天 00:00（北京时间）更新案件</p>
+  </main>
+  <footer class="site-contact">
+    <span data-en="Partnerships:">合作邮箱：</span>
+    <a href="mailto:yangyifei.guo@gmail.com">yangyifei.guo@gmail.com</a>
+  </footer>
+</body>
+</html>

@@ -9,6 +9,7 @@ const siteFiles = [
   'language.js',
   'play-count.js',
   'home-recommendations.js',
+  'catalog-game-counts.js',
   'game-registry.json',
   'casual',
   'daily',

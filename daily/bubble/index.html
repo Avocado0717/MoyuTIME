@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="吹泡泡糖每日挑战。每天的极限大小和最佳糖量都不同，赶在爆掉前松手，挑战今日榜单。" data-en-content="A daily bubble gum challenge with a new size limit and a different ideal amount of gum. Release before it pops to make today's leaderboard.">
+  <title data-en="Bubble Gum · Break Time">吹泡泡糖 · 摸鱼 TIME</title>
+  <link rel="stylesheet" href="../../style.css?v=leaderboard-2">
+  <link rel="stylesheet" href="bubble.css">
+  <script src="../../language.js" defer></script>
+  <script src="../../play-count.js" defer></script>
+  <script src="bubble.js" type="module"></script>
+</head>
+<body data-game-id="bubble">
+  <header class="site-header">
+    <div class="catalog-shell header-inner">
+      <a class="brand site-brand" href="../../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
+      <div class="header-actions">
+        <nav class="site-nav" data-en-aria-label="Game categories" aria-label="游戏分类">
+          <a href="../" aria-current="true" data-en="Daily">每日挑战</a>
+          <a href="../../casual/" data-en="Quick Games">放松一下</a>
+        </nav>
+        <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="catalog-shell game-page bubble-page">
+    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" aria-label="当前位置"><a href="../../" data-en="Home">首页</a><span aria-hidden="true">/</span><a href="../" data-en="Daily">每日挑战</a></nav>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title" data-en="Bubble Gum">吹泡泡糖</h1>
+      <p data-en="Find the right amount of gum for today's bubble. Hold to blow, then let go before it pops to score.">试试今天用几颗糖能吹得最大。长按吹泡泡，爆掉前松手才算成绩。</p>
+      <p><time id="bubble-day"></time></p>
+    </section>
+
+    <section aria-labelledby="page-title">
+      <div class="bubble-stage" id="bubble-stage" data-state="ready">
+        <div class="bubble-hud">
+          <div class="bubble-scores">
+            <div class="bubble-score"><span data-en="Diameter">泡泡直径</span><strong id="bubble-size">0.0</strong><span>cm</span></div>
+            <div class="bubble-score"><span data-en="Daily best">今日最佳</span><strong id="bubble-best">—</strong></div>
+          </div>
+          <aside class="bubble-leaderboard" aria-labelledby="bubble-leaderboard-title">
+            <h2 id="bubble-leaderboard-title" data-en="Today's top 10">今日榜单</h2>
+            <ol id="bubble-ranks" class="leaderboard-list" role="list"></ol>
+            <p id="bubble-sync" role="status"></p>
+          </aside>
+        </div>
+        <div class="bubble-scene" aria-hidden="true">
+          <div class="bubble-skin"></div>
+          <div class="bubble-burst">
+            <i style="--angle: 0deg"></i><i style="--angle: 45deg"></i><i style="--angle: 90deg"></i><i style="--angle: 135deg"></i>
+            <i style="--angle: 180deg"></i><i style="--angle: 225deg"></i><i style="--angle: 270deg"></i><i style="--angle: 315deg"></i>
+          </div>
+        </div>
+        <div class="bubble-controls">
+          <div class="bubble-gum">
+            <span data-en="Gum">泡泡糖</span>
+            <button type="button" id="bubble-remove" aria-label="减一颗糖" data-en-aria-label="Remove one piece of gum" disabled>−</button>
+            <strong id="bubble-gum-count" aria-live="polite">1</strong>
+            <button type="button" id="bubble-add" aria-label="加一颗糖" data-en-aria-label="Add one piece of gum">+</button>
+          </div>
+          <div class="bubble-input">
+            <button type="button" id="bubble-blow" class="bubble-blow" aria-describedby="bubble-keyboard">
+              <span class="bubble-blow-icon" aria-hidden="true"></span><span id="bubble-blow-label" data-en="Hold to blow">长按吹泡泡</span>
+            </button>
+            <span id="bubble-keyboard" class="visually-hidden" data-en="You can also hold Space or Enter while this button has focus.">焦点在按钮上时，也可以长按空格键或回车键。</span>
+          </div>
+        </div>
+      </div>
+      <div class="bubble-feedback" id="bubble-feedback" role="status"></div>
+      <noscript><p>请启用 JavaScript 后开始游戏。 Enable JavaScript to play.</p></noscript>
+    </section>
+  </main>
+  <footer class="site-contact">
+    <span data-en="Partnerships:">合作邮箱：</span>
+    <a href="mailto:yangyifei.guo@gmail.com">yangyifei.guo@gmail.com</a>
+  </footer>
+</body>
+</html>

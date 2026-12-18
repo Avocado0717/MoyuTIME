@@ -1,7 +1,8 @@
-import { saveScore } from './leaderboard.js?v=leaderboard-2';
-import { formatDiameter, gumProfiles, maxDiameter, readBubble } from './rules.mjs';
+import { saveScore, showLeaderboard } from './leaderboard.js';
+import { formatDiameter, getBubbleChallenge, maxDiameter, readBubble } from './rules.mjs';
 
 const stage = document.querySelector('#bubble-stage');
+const date = document.querySelector('#bubble-day');
 const diameter = document.querySelector('#bubble-size');
 const blow = document.querySelector('#bubble-blow');
 const blowLabel = document.querySelector('#bubble-blow-label');
@@ -17,10 +18,89 @@ let frame;
 let state = 'ready';
 let result = 0;
 let record = false;
+let challenge;
+let audioContext;
+let popNoise;
+
+function prepareAudio() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+
+  try {
+    if (!audioContext) audioContext = new AudioContext();
+    if (audioContext.state === 'suspended') void audioContext.resume().catch(() => {});
+  } catch {
+    audioContext = undefined;
+  }
+}
+
+function playPop() {
+  if (!audioContext || document.hidden) return;
+
+  try {
+    const start = audioContext.currentTime;
+    if (!popNoise) {
+      const buffer = audioContext.createBuffer(1, Math.ceil(audioContext.sampleRate * .09), audioContext.sampleRate);
+      const samples = buffer.getChannelData(0);
+      for (let index = 0; index < samples.length; index += 1) {
+        samples[index] = (Math.random() * 2 - 1) * (1 - index / samples.length);
+      }
+      popNoise = buffer;
+    }
+
+    const noise = audioContext.createBufferSource();
+    const filter = audioContext.createBiquadFilter();
+    const noiseGain = audioContext.createGain();
+    noise.buffer = popNoise;
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(900, start);
+    filter.Q.setValueAtTime(.75, start);
+    noiseGain.gain.setValueAtTime(.0001, start);
+    noiseGain.gain.exponentialRampToValueAtTime(.12, start + .006);
+    noiseGain.gain.exponentialRampToValueAtTime(.0001, start + .09);
+    noise.connect(filter);
+    filter.connect(noiseGain);
+    noiseGain.connect(audioContext.destination);
+    noise.start(start);
+    noise.stop(start + .095);
+
+    const tone = audioContext.createOscillator();
+    const toneGain = audioContext.createGain();
+    tone.type = 'sine';
+    tone.frequency.setValueAtTime(410, start);
+    tone.frequency.exponentialRampToValueAtTime(115, start + .085);
+    toneGain.gain.setValueAtTime(.0001, start);
+    toneGain.gain.exponentialRampToValueAtTime(.18, start + .004);
+    toneGain.gain.exponentialRampToValueAtTime(.0001, start + .095);
+    tone.connect(toneGain);
+    toneGain.connect(audioContext.destination);
+    tone.start(start);
+    tone.stop(start + .1);
+  } catch {
+    // Sound is optional. The game keeps running if Web Audio is unavailable.
+  }
+}
+
+function syncDay() {
+  const next = getBubbleChallenge();
+  if (next.day === challenge?.day) return false;
+
+  if (frame !== undefined) cancelAnimationFrame(frame);
+  frame = undefined;
+  hold = undefined;
+  gum = 1;
+  challenge = next;
+  date.dateTime = next.day;
+  date.textContent = next.day;
+  resetReading();
+  renderGum();
+  showLeaderboard(next);
+  return true;
+}
 
 function renderGum() {
   if (gumCount.textContent !== String(gum)) gumCount.textContent = String(gum);
-  add.disabled = Boolean(hold) || gum >= gumProfiles.length;
+  add.disabled = Boolean(hold) || gum >= challenge.profiles.length;
   remove.disabled = Boolean(hold) || gum <= 1;
 }
 
@@ -57,9 +137,9 @@ function renderState() {
         : text(`这轮吹到了 ${formatDiameter(result)} cm。`, `You blew a ${formatDiameter(result)} cm bubble.`);
       break;
     case 'ready':
-      if (gum === gumProfiles.length) {
+      if (gum === challenge.profiles.length) {
         feedback.textContent = text('糖太多了，减一颗再试。', 'Too much gum. Remove a piece to blow a bubble.');
-      } else if (gum === gumProfiles.length - 1) {
+      } else if (gum > challenge.optimalGum) {
         feedback.textContent = text('有点撑，吹得慢，泡泡也小。', 'Your mouth is full. Bubbles grow slowly and stay small.');
       } else {
         feedback.textContent = '';
@@ -83,10 +163,11 @@ function resetReading() {
 }
 
 function update(now) {
-  const sample = readBubble(hold.profile, now - hold.started, hold.burstAt);
+  const sample = readBubble(hold.profile, now - hold.started);
   setReading(sample.popped ? 0 : sample.score, sample.score / maxDiameter);
   if (sample.popped) {
     hold.finished = true;
+    playPop();
     changeState('popped');
   } else {
     changeState('blowing');
@@ -102,14 +183,15 @@ function advance(now) {
 }
 
 function start(input) {
+  syncDay();
   if (hold) return false;
 
-  const profile = gumProfiles[gum - 1];
+  prepareAudio();
+  const profile = challenge.profiles[gum - 1];
   hold = {
     input,
     profile,
     started: performance.now(),
-    burstAt: .9 + Math.random() * .1,
     finished: !profile.maxScore,
   };
   renderGum();
@@ -124,6 +206,7 @@ function start(input) {
 }
 
 function finish(input, cancelled = false) {
+  if (syncDay()) return;
   if (!hold || hold.input !== input) return;
 
   if (frame !== undefined) cancelAnimationFrame(frame);
@@ -149,9 +232,10 @@ function finish(input, cancelled = false) {
 }
 
 function changeGum(delta) {
+  syncDay();
   if (hold) return;
   const next = gum + delta;
-  if (next < 1 || next > gumProfiles.length) return;
+  if (next < 1 || next > challenge.profiles.length) return;
   gum = next;
   resetReading();
   renderGum();
@@ -191,7 +275,10 @@ blow.addEventListener('blur', () => {
 window.addEventListener('blur', cancelHold);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) cancelHold();
+  else syncDay();
 });
+window.addEventListener('pageshow', syncDay);
+window.setInterval(syncDay, 1000);
 
 add.addEventListener('click', () => changeGum(1));
 remove.addEventListener('click', () => changeGum(-1));
@@ -199,5 +286,4 @@ siteLanguage.onChange(() => {
   renderState();
   renderGum();
 });
-renderState();
-renderGum();
+syncDay();

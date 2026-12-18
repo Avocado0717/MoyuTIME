@@ -1,4 +1,4 @@
-import { formatDiameter, largestScore } from './rules.mjs';
+import { formatDiameter } from './rules.mjs';
 
 const endpoint = '/.netlify/functions/bubble-leaderboard';
 const tokenKey = 'moyu-time.bubble.player';
@@ -10,12 +10,7 @@ const { text } = siteLanguage;
 const medals = ['🏅', '🥈', '🥉'];
 
 let token;
-let board;
-let localBest = savedBest();
-let serverBest = 0;
-let wantsRefresh = false;
-let syncing = false;
-let failed = false;
+let today;
 
 function read(key) {
   try {
@@ -33,13 +28,13 @@ function write(key, value) {
   }
 }
 
-function validScore(score) {
+function validScore(score, { largestScore }) {
   return Number.isInteger(score) && score > 0 && score <= largestScore;
 }
 
-function savedBest() {
-  const score = Number(read(bestKey));
-  return validScore(score) ? score : 0;
+function savedBest(day) {
+  const score = Number(read(day.storageKey));
+  return validScore(score, day) ? score : 0;
 }
 
 function playerToken() {
@@ -55,6 +50,8 @@ function playerToken() {
 }
 
 function render() {
+  if (!today) return;
+  const { localBest, serverBest, board, failed } = today;
   const best = Math.max(localBest, serverBest);
   record.textContent = best ? `${formatDiameter(best)} cm` : '—';
   const entries = board?.entries ?? [];
@@ -89,18 +86,18 @@ function render() {
   }
 }
 
-async function sync(refresh = false) {
-  wantsRefresh ||= refresh;
-  localBest = Math.max(localBest, savedBest());
-  if (syncing) return;
-  syncing = true;
+async function sync(day, refresh = false) {
+  day.wantsRefresh ||= refresh;
+  day.localBest = Math.max(day.localBest, savedBest(day));
+  if (day.syncing) return;
+  day.syncing = true;
   try {
-    while (localBest > serverBest || wantsRefresh) {
-      const score = localBest > serverBest ? localBest : null;
-      wantsRefresh = false;
+    while (day === today && (day.localBest > day.serverBest || day.wantsRefresh)) {
+      const score = day.localBest > day.serverBest ? day.localBest : null;
+      day.wantsRefresh = false;
       const headers = { Authorization: `Bearer ${playerToken()}` };
       if (score !== null) headers['Content-Type'] = 'application/json';
-      const response = await fetch(endpoint, {
+      const response = await fetch(`${endpoint}?day=${day.date}`, {
         method: score === null ? 'GET' : 'POST',
         headers,
         body: score === null ? undefined : JSON.stringify({ score }),
@@ -109,43 +106,57 @@ async function sync(refresh = false) {
       if (!response.ok) throw new Error('Leaderboard request failed');
       const data = await response.json();
       const best = data?.bestScore ?? 0;
-      if (!Array.isArray(data?.entries) || (best !== 0 && !validScore(best)) || (score !== null && best < score)) {
+      if (!Array.isArray(data?.entries) || (best !== 0 && !validScore(best, day)) || (score !== null && best < score)) {
         throw new Error('Invalid leaderboard response');
       }
-      board = data;
-      serverBest = Math.max(serverBest, best);
-      if (serverBest > savedBest()) write(bestKey, serverBest);
+      day.board = data;
+      day.serverBest = Math.max(day.serverBest, best);
+      if (day.serverBest > savedBest(day)) write(day.storageKey, day.serverBest);
     }
-    failed = false;
+    day.failed = false;
   } catch {
-    failed = true;
+    day.failed = true;
   } finally {
-    syncing = false;
-    render();
+    day.syncing = false;
+    if (day === today) render();
   }
 }
 
+export function showLeaderboard({ day, largestScore }) {
+  today = {
+    date: day,
+    storageKey: `${bestKey}.${day}`,
+    largestScore,
+    localBest: 0,
+    serverBest: 0,
+    wantsRefresh: false,
+    syncing: false,
+    failed: false,
+  };
+  today.localBest = savedBest(today);
+  render();
+  void sync(today, true);
+}
+
 export function saveScore(score) {
-  if (!validScore(score)) return false;
-  const previousBest = Math.max(localBest, savedBest(), serverBest);
+  if (!validScore(score, today)) return false;
+  const previousBest = Math.max(today.localBest, savedBest(today), today.serverBest);
   if (score <= previousBest) return false;
 
-  localBest = score;
-  write(bestKey, score);
+  today.localBest = score;
+  write(today.storageKey, score);
   render();
-  void sync();
+  void sync(today);
   return true;
 }
 
 function refreshWhenVisible() {
-  if (!document.hidden) void sync(true);
+  if (today && !document.hidden) void sync(today, true);
 }
 
 document.addEventListener('visibilitychange', refreshWhenVisible);
 window.addEventListener('online', refreshWhenVisible);
 window.addEventListener('pageshow', event => { if (event.persisted) refreshWhenVisible(); });
-window.addEventListener('storage', event => { if (event.key === bestKey) refreshWhenVisible(); });
+window.addEventListener('storage', event => { if (event.key === today?.storageKey) refreshWhenVisible(); });
 window.setInterval(refreshWhenVisible, 15_000);
 siteLanguage.onChange(render);
-render();
-void sync(true);

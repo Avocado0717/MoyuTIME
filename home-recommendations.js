@@ -36,6 +36,12 @@
         target.append(mark);
       }
       art.append(target);
+    } else if (game.art === 'paper') {
+      for (const className of ['paper-cover-bin', 'paper-cover-ball']) {
+        const item = document.createElement('span');
+        item.className = className;
+        art.append(item);
+      }
     } else if (game.art === 'circle') {
       const doodle = document.createElement('div');
       doodle.className = 'art-doodle';
@@ -53,7 +59,7 @@
       const bubble = document.createElement('span');
       bubble.className = 'bubble-preview';
       art.append(bubble);
-    } else if (game.art !== 'betel') {
+    } else if (game.art !== 'betel' && game.art !== 'undercover' && game.art !== 'elevator') {
       const icon = document.createElement('span');
       icon.className = 'recommend-icon';
       icon.textContent = Array.from(game.title?.zh ?? '?')[0];
@@ -63,7 +69,7 @@
     return art;
   }
 
-  function createCard(game, language) {
+  function createCard(game, language, count) {
     const card = document.createElement('a');
     card.className = 'catalog-card recommend-card';
     card.href = game.href;
@@ -76,7 +82,12 @@
     title.textContent = game.title[language];
     const description = document.createElement('p');
     description.textContent = game.description[language];
-    copy.append(title, description);
+    const views = document.createElement('span');
+    views.className = 'game-page-views';
+    views.textContent = language === 'en'
+      ? `${count.toLocaleString()} visits`
+      : `${count.toLocaleString()} 次访问`;
+    copy.append(title, description, views);
 
     const arrow = document.createElement('span');
     arrow.className = 'card-arrow';
@@ -89,11 +100,17 @@
 
   function render(rankedGames) {
     const language = document.documentElement.lang === 'en' ? 'en' : 'zh';
-    grid.replaceChildren(...rankedGames.slice(0, 2).map(game => createCard(game, language)));
+    grid.replaceChildren(...rankedGames.slice(0, 2).map(game => {
+      const count = Number.isSafeInteger(countsByGame[game.id]) && countsByGame[game.id] > 0
+        ? countsByGame[game.id]
+        : 0;
+      return createCard(game, language, count);
+    }));
   }
 
   let games;
   let playCounts;
+  let countsByGame = {};
   siteLanguage.onChange(() => {
     if (games && playCounts) render(playCounts);
   });
@@ -104,6 +121,7 @@
       window.moyuGamePlays.getCounts(),
     ]);
     games = registry;
+    countsByGame = counts;
     playCounts = [...games].sort((first, second) => {
       const firstCount = Number.isSafeInteger(counts[first.id]) && counts[first.id] > 0 ? counts[first.id] : 0;
       const secondCount = Number.isSafeInteger(counts[second.id]) && counts[second.id] > 0 ? counts[second.id] : 0;

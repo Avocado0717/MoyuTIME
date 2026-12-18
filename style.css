@@ -327,7 +327,37 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
   scale: .42;
 }
 .art-flight { background: linear-gradient(155deg, #e8defc 5%, #fff0e2); }
+.art-undercover {
+  background:
+    radial-gradient(circle at 36% 36%, #ead5f1 0 10%, transparent 10.5%),
+    radial-gradient(circle at 64% 36%, #e8ae96 0 10%, transparent 10.5%),
+    radial-gradient(circle at 36% 64%, #d4dfbd 0 10%, transparent 10.5%),
+    radial-gradient(circle at 64% 64%, #f2d898 0 10%, transparent 10.5%),
+    repeating-linear-gradient(0deg, #ffffff0b 0 1px, transparent 1px 12px), #3e2b4b;
+}
 .art-fish { background: #e6f2f1; }
+.art-elevator { background: #e9edf1; }
+.art-elevator::before {
+  content: "";
+  position: absolute;
+  width: 35px;
+  height: 49px;
+  left: calc(50% - 23px);
+  top: calc(50% - 24px);
+  border: 3px solid #727e8b;
+  background: linear-gradient(#293440, #293440) center 3px / 15px 7px no-repeat, linear-gradient(90deg, #bdc8d2 46%, #5a697b 46% 53%, #bdc8d2 53%) center bottom / 100% 32px no-repeat, #d5dce3;
+  box-shadow: 3px 3px #d2dae3;
+}
+.art-elevator::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 26px;
+  left: calc(50% + 17px);
+  top: calc(50% - 7px);
+  border: 2px solid #9ca9b8;
+  background: radial-gradient(circle, #f3cf78 0 2px, transparent 2px) 0 0 / 8px 7px, #d2dbe4;
+}
 .art-bubble {
   background:
     linear-gradient(#73a99f1c 1px, transparent 1px) center / 10px 10px,
@@ -379,6 +409,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
 }
 .card-body :is(h2, h3) { margin: 0; font-size: 18px; line-height: 1.25; letter-spacing: -.025em; }
 .card-body p { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.game-page-views {
+  display: inline-flex;
+  margin-top: 7px;
+  color: #8b6256;
+  font-size: 11px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
 .card-arrow {
   display: grid;
   place-items: center;
@@ -692,4 +730,32 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
 }
 @media (max-width: 500px) {
   .eyeball-page .board { height: 295px; }
+}
+
+/* A compact paper-toss scene shared by the catalog and recommendations. */
+.art-paper {
+  background: linear-gradient(160deg, #e8e6da 0%, #f4f0e5 57%, #d7d9cc 58%, #c9cfc1 100%);
+}
+.card-art > .paper-cover-bin {
+  top: 64%; left: 63%; translate: -50% -50%; scale: 1;
+  width: 43%; height: 43%;
+  border: 2px solid #606966;
+  border-top: 5px solid #505957;
+  border-radius: 5px 5px 27% 27%;
+  transform: perspective(90px) rotateX(-6deg) rotate(-8deg);
+  background: repeating-linear-gradient(45deg, transparent 0 3px, #5d676780 3px 4px),
+    repeating-linear-gradient(-45deg, #b3b9b4 0 3px, #606a6980 3px 4px);
+  box-shadow: 3px 5px 0 #71807536;
+}
+.paper-cover-bin::before {
+  content: ""; position: absolute; left: -7%; right: -7%; top: -10px; height: 9px;
+  border: 2px solid #69716e; border-radius: 50%; background: #3f4947;
+}
+.card-art > .paper-cover-ball {
+  top: 25%; left: 36%; translate: -50% -50%; scale: 1;
+  width: 24%; aspect-ratio: 1; border-radius: 38% 49% 42% 48%;
+  transform: rotate(-20deg); border: 1px solid #c6c6ba;
+  background: linear-gradient(135deg, transparent 42%, #d1d1c5 44%, transparent 48%),
+    linear-gradient(35deg, #e4e3d8, #fffef7 54%, #e4e3d8);
+  box-shadow: 2px 3px 3px #66705e2e;
 }

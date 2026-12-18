@@ -78,6 +78,8 @@
   let previousCenter = PLAYER_START_Y;
   let frame = 0;
   let lastFrame = 0;
+  let audioContext;
+  let lastFlapSound = -Infinity;
 
   function loadSprite(src) {
     const image = new Image();
@@ -95,8 +97,45 @@
     }
   }
 
+  async function playSound(kind) {
+    const isFlap = kind === 'flap';
+    try {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext || document.hidden) return;
+      if (!audioContext) audioContext = new AudioContext();
+      if (isFlap && audioContext.state !== 'running') await audioContext.resume();
+      if (audioContext.state !== 'running' || document.hidden) return;
+
+      const start = audioContext.currentTime;
+      if (isFlap) {
+        if (start - lastFlapSound < 0.07) return;
+        lastFlapSound = start;
+      }
+
+      const duration = isFlap ? 0.07 : 0.16;
+      const tone = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      tone.frequency.setValueAtTime(isFlap ? 360 : 740, start);
+      tone.frequency.exponentialRampToValueAtTime(isFlap ? 520 : 1047, start + duration * 0.4);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.linearRampToValueAtTime(isFlap ? 0.028 : 0.05, start + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      tone.connect(gain);
+      gain.connect(audioContext.destination);
+      tone.addEventListener('ended', () => {
+        tone.disconnect();
+        gain.disconnect();
+      }, { once: true });
+      tone.start(start);
+      tone.stop(start + duration);
+    } catch {
+      // Browser audio support is optional for gameplay.
+    }
+  }
+
   function addPoint() {
     scoreDisplay.textContent = ++score;
+    void playSound('gate');
     if (score <= best) return;
 
     best = Math.max(score, readBest());
@@ -420,6 +459,7 @@
     velocityAtFlap = player.velocity;
     wingAtFlap = wingAngle();
     lastFlap = time;
+    void playSound('flap');
   }
 
   function startOrResume() {

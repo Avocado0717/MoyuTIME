@@ -1,0 +1,88 @@
+.elevator-page { --elevator-ink: #343b43; }
+.elevator-page .intro h1 { font-size: clamp(30px, 5.5vw, 48px); letter-spacing: -.045em; }
+.elevator-game { margin-bottom: 20px; }
+.elevator-page .site-contact { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+.elevator-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 560px;
+  border: 1px solid #cfd3d8;
+  border-radius: 16px;
+  background: repeating-linear-gradient(0deg, transparent 0 47px, #727d8910 47px 48px), repeating-linear-gradient(90deg, transparent 0 47px, #727d8910 47px 48px), #e9ecef;
+  color: var(--elevator-ink);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.stage-toolbar { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; font-size: 12px; color: #68727e; }
+#sound-toggle { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #c6cdd4; border-radius: 50%; background: #f5f7f9; font: 22px/1 Georgia, serif; cursor: pointer; }
+#sound-toggle[aria-pressed="false"] { opacity: .5; }
+#sound-toggle[aria-pressed="false"] span { text-decoration: line-through; }
+.elevator-assembly { position: absolute; z-index: 2; bottom: 34px; left: 50%; display: grid; grid-template-columns: minmax(0, 1fr) 94px; align-items: end; gap: 18px; width: min(390px, calc(100% - 48px)); transform: translateX(-50%); }
+.door-column { min-width: 0; padding: 10px 10px 0; background: #b7bec6; border: 3px solid #6b7580; box-shadow: inset 3px 0 #ecf0f4, inset -3px 0 #929ca8, 6px 6px 0 #47515e24; }
+.floor-display { display: flex; justify-content: center; align-items: center; gap: 13px; width: 110px; height: 42px; margin: 1px auto 12px; border: 4px solid #737f8c; background: #252c34; box-shadow: 0 2px #ecf0f4; color: #f5cb6b; font-family: var(--mono); }
+.floor-display strong { font-size: 24px; font-weight: 500; line-height: 1; text-shadow: 0 0 9px #f4cd6d55; }
+#direction { width: 14px; font-size: 15px; }
+.display-unit { align-self: flex-end; margin-bottom: 5px; font-size: 10px; color: #acb5bf; }
+.doorway { position: relative; overflow: hidden; height: 370px; border: 5px solid #535f6c; background: #252c34; }
+.doorway canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.door { position: absolute; z-index: 2; top: 0; bottom: 0; width: 50%; background: linear-gradient(130deg, transparent 32%, #ffffff12 32% 40%, transparent 40% 61%, #ffffff0c 61% 71%, transparent 71%), repeating-linear-gradient(0deg, #ffffff12 0 1px, transparent 1px 3px), linear-gradient(90deg, #a6afb9, #d5dce3 34%, #b8c1cb 76%, #a6b0bb); transition: transform 900ms cubic-bezier(.45, 0, .25, 1); }
+.door::before { content: ""; position: absolute; inset: 7px; border-top: 2px solid #e3e9ef; border-bottom: 2px solid #8e99a6; }
+.door span { position: absolute; bottom: 14px; width: 3px; height: 90%; background: #d3dbe3; }
+.door-left { left: 0; border-right: 2px solid #505c69; box-shadow: inset 4px 0 #e0e6ed; }
+.door-left span { right: 6px; }
+.door-right { right: 0; border-left: 2px solid #e6ecf2; box-shadow: inset -4px 0 #8793a1; }
+.door-right span { left: 6px; }
+.doorway[data-open="true"] .door-left { transform: translateX(-100%); }
+.doorway[data-open="true"] .door-right { transform: translateX(100%); }
+.door-shade { position: absolute; z-index: 3; inset: 0; pointer-events: none; box-shadow: inset 0 5px 0 #19212d38, inset 3px 0 0 #19212d22, inset -3px 0 0 #19212d22; }
+.elevator-sill { height: 10px; margin: 0 -15px -3px; border-top: 3px solid #edf1f5; border-bottom: 3px solid #63707e; background: #a3acb7; }
+.control-panel { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 8px; padding: 10px 8px; border: 2px solid #8d98a5; background: repeating-linear-gradient(0deg, #ffffff18 0 1px, transparent 1px 3px), linear-gradient(90deg, #bac3cd, #dce2e8 45%, #bbc5cf); box-shadow: inset 2px 2px #f2f5f8, inset -2px -2px #9fa9b5, 4px 4px #47515e20; }
+.panel-speaker { width: 28px; height: 8px; background: repeating-linear-gradient(0deg, #65717f 0 2px, transparent 2px 4px); }
+.floor-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 6px; width: 100%; }
+.floor-buttons button, .door-controls button { position: relative; display: grid; place-items: center; padding: 0; height: 30px; border: 2px solid #8794a3; border-radius: 4px; background: #dce2e8; box-shadow: 0 3px #7d8a99, inset 2px 2px #ffffff, inset -2px -2px #b5bfcb; color: #344150; font: 500 14px/1 var(--mono); cursor: pointer; }
+.floor-buttons button:hover, .door-controls button:hover { background-color: #f4f7fb; }
+.floor-buttons button:active, .door-controls button:active { transform: translateY(2px); box-shadow: 0 1px #7d8a99; }
+.floor-buttons button[aria-pressed="true"] { border-color: #a7823c; background: #f6d582; box-shadow: 0 3px #a38a50, inset 2px 2px #fff0b0, inset -2px -2px #e7b961, 0 0 13px #edbd6370; color: #80522d; }
+.lobby-mark { position: absolute; right: 2px; top: 2px; font-size: 6px; color: #758190; }
+.door-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; padding-top: 7px; border-top: 1px solid #a3aebc; }
+.door-controls button { height: 26px; }
+.door-controls button:disabled { opacity: .4; cursor: default; }
+.door-icon { position: relative; display: block; width: 23px; height: 17px; background: linear-gradient(90deg, transparent 11px, #536477 11px 13px, transparent 13px); }
+.door-icon::before, .door-icon::after { content: ""; position: absolute; top: 3px; width: 7px; height: 11px; background: #536477; }
+.open-icon::before { left: 1px; clip-path: polygon(0 50%, 100% 0, 100% 100%); }
+.open-icon::after { right: 0; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.close-icon::before { left: 1px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.close-icon::after { right: 0; clip-path: polygon(0 50%, 100% 0, 100% 100%); }
+.panel-light { width: 5px; height: 5px; background: #7d9aaf; box-shadow: 0 0 4px #7d9aaf88; }
+.floor-ground { position: absolute; z-index: 0; inset: auto 0 0; height: 38px; border-top: 3px solid #a4afbc; background: repeating-linear-gradient(90deg, transparent 0 95px, #8190a125 95px 96px), #c5cdd6; }
+.floor-ground::after { content: ""; position: absolute; left: calc(50% - 240px); right: calc(50% - 240px); top: 0; height: 14px; background: #394c6430; clip-path: polygon(0 0, 95% 0, 100% 100%, 5% 100%); }
+.elevator-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 2px 12px; border-bottom: 1px solid var(--rule); }
+.destination { display: flex; align-items: center; gap: 14px; min-width: 0; }
+#destination-floor { display: grid; place-items: center; flex: none; width: 43px; height: 43px; border: 1px solid #d3dbe4; border-radius: 8px; background: #f1f4f7; color: #5e6f83; font: 500 19px/1 var(--mono); }
+.destination h2 { margin: 0; font-size: 16px; font-weight: 650; }
+.destination p { margin: 5px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.discovered-count { flex: none; color: #717d8a; font: 11px/1.5 var(--mono); }
+.elevator-help { margin: 14px 0 0; color: #8a868d; font-size: 11px; line-height: 1.7; }
+@media (max-width: 600px) {
+  .elevator-stage { height: 520px; }
+  .stage-toolbar { padding: 12px 14px; }
+  .elevator-assembly { width: calc(100% - 24px); max-width: 390px; grid-template-columns: minmax(0, 1fr) 86px; gap: 10px; bottom: 30px; }
+  .door-column { padding: 8px 6px 0; }
+  .doorway { height: 350px; border-width: 4px; }
+  .floor-display { width: 94px; height: 36px; margin: 0 auto 9px; gap: 10px; }
+  .floor-display strong { font-size: 21px; }
+  .control-panel { margin-bottom: 0; padding: 10px 6px; gap: 10px; }
+  .floor-buttons { gap: 5px 4px; }
+  .floor-buttons button, .door-controls button { height: 28px; font-size: 13px; }
+  .door-controls { gap: 4px; padding-top: 7px; }
+  .elevator-sill { margin-inline: -11px; }
+  .floor-ground { height: 34px; }
+  .elevator-caption { align-items: flex-start; gap: 8px; }
+  .destination { gap: 10px; }
+  .destination h2 { font-size: 14px; }
+  .destination p { font-size: 11px; }
+  .discovered-count { padding-top: 3px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .door { transition-duration: 1ms; } }

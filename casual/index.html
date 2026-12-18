@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" data-en-content="Blow bubble gum, pet a fish, fly a pig, draw a circle, take a breather, or chew a virtual betel nut." content="随时玩个小游戏放松一下，包括吹泡泡糖、摸摸鱼、大飞猪、画个圆、来一口和嚼槟榔。">
+  <meta name="description" data-en-content="Ride a pixel elevator, toss paper balls, pet a fish, or fly a pig. Take a little break." content="随时玩个小游戏放松一下，包括电梯按钮模拟器、纸团投篮、摸摸鱼和大飞猪。">
   <title data-en="Quick Games · Break Time">放松一下 · 摸鱼 TIME</title>
   <link rel="stylesheet" href="../style.css">
   <script src="../language.js" defer></script>
+  <script src="../play-count.js" defer></script>
+  <script src="../catalog-game-counts.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -29,19 +31,24 @@
       <p data-en="Play a little. Go again whenever you like.">随便玩玩，想重来就重来。</p>
     </section>
 
-    <div class="card-grid">
-      <a class="catalog-card" href="bubble/">
-        <div class="card-art art-bubble" aria-hidden="true"><span class="bubble-preview"></span></div>
+    <div class="card-grid" data-game-catalog>
+      <a class="catalog-card" data-game-id="elevator" href="elevator/">
+        <div class="card-art art-elevator" aria-hidden="true"></div>
         <div class="card-body">
-          <div>
-            <h2 data-en="Bubble Gum">吹泡泡糖</h2>
-            <p data-en="Hold to blow, then let go before it pops.">长按吹泡泡，赶在爆掉前松手。</p>
-          </div>
+          <div><h2 data-en="Elevator Simulator">电梯按钮模拟器</h2><p data-en="Press a floor. See what’s behind the doors.">按亮一个楼层，看看门后藏着什么。</p></div>
           <span class="card-arrow" aria-hidden="true">→</span>
         </div>
       </a>
 
-      <a class="catalog-card" href="fish/">
+      <a class="catalog-card" data-game-id="paper" href="paper/">
+        <div class="card-art art-paper" aria-hidden="true"><span class="paper-cover-bin"></span><span class="paper-cover-ball"></span></div>
+        <div class="card-body">
+          <div><h2 data-en="Paper Toss">纸团投篮</h2><p data-en="Toss paper balls and fill the bin.">揉个纸团，瞄准垃圾桶，投满一筐。</p></div>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <a class="catalog-card" data-game-id="fish" href="fish/">
         <div class="card-art art-fish" aria-hidden="true">
           <span class="fish-preview"></span>
         </div>
@@ -54,7 +61,7 @@
         </div>
       </a>
 
-      <a class="catalog-card" href="flight/">
+      <a class="catalog-card" data-game-id="flight" href="flight/">
         <div class="card-art art-flight" aria-hidden="true">
           <img src="flight/pig.webp" alt="" width="164" height="164">
         </div>
@@ -67,7 +74,7 @@
         </div>
       </a>
 
-      <a class="catalog-card" href="circle/">
+      <a class="catalog-card" data-game-id="circle" href="circle/">
         <div class="card-art art-circle" aria-hidden="true">
           <div class="art-doodle"></div>
         </div>
@@ -80,7 +87,7 @@
         </div>
       </a>
 
-      <a class="catalog-card" href="smoke/">
+      <a class="catalog-card" data-game-id="smoke" href="smoke/">
         <div class="card-art art-smoke" aria-hidden="true">
           <div class="art-cigarette"></div>
         </div>
@@ -93,7 +100,7 @@
         </div>
       </a>
 
-      <a class="catalog-card" href="betel/">
+      <a class="catalog-card" data-game-id="betel" href="betel/">
         <div class="card-art art-betel" aria-hidden="true"></div>
         <div class="card-body">
           <div>

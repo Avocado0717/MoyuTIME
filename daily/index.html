@@ -7,6 +7,8 @@
   <title data-en="Daily Challenge · Break Time">每日挑战 · 摸鱼 TIME</title>
   <link rel="stylesheet" href="../style.css">
   <script src="../language.js" defer></script>
+  <script src="../play-count.js" defer></script>
+  <script src="../catalog-game-counts.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -29,8 +31,18 @@
       <p data-en="A fresh set drops at midnight Beijing time (UTC+8).">每天 00:00 更新（北京时间）。</p>
     </section>
 
-    <div class="card-grid">
-      <a class="catalog-card" href="eyeball/">
+    <div class="card-grid" data-game-catalog>
+      <a class="catalog-card" data-game-id="undercover" href="undercover/">
+        <div class="card-art art-undercover" aria-hidden="true"></div>
+        <div class="card-body">
+          <div>
+            <h2 data-en="Who’s Undercover?">谁是卧底</h2>
+            <p data-en="Hear the clues, spot the undercover player, and guess the shared word.">听三轮发言，找出卧底，再猜好人的词。</p>
+          </div>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+      <a class="catalog-card" data-game-id="eyeball" href="eyeball/">
         <div class="card-art art-daily" aria-hidden="true">
           <div class="art-target">
             <span class="target-ring"></span>
@@ -42,6 +54,16 @@
           <div>
             <h2 data-en="Eyeball It">目测一下</h2>
             <p data-en="Balance a cat, split a sausage, and see what else you can eyeball.">夹个手指、稳住猫咪，分根香肠。</p>
+          </div>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+      <a class="catalog-card" data-game-id="bubble" href="bubble/">
+        <div class="card-art art-bubble" aria-hidden="true"><span class="bubble-preview"></span></div>
+        <div class="card-body">
+          <div>
+            <h2 data-en="Bubble Gum">吹泡泡糖</h2>
+            <p data-en="Find the right amount of gum and blow today's biggest bubble.">试试今天用几颗糖能吹出最大的泡泡。</p>
           </div>
           <span class="card-arrow" aria-hidden="true">↗</span>
         </div>
