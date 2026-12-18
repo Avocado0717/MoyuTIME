@@ -1,0 +1,171 @@
+.fish-board {
+  height: clamp(320px, 44vw, 380px);
+  border-color: #d6e7e5;
+  background: #f0f7f5;
+}
+
+.fish-water {
+  position: absolute;
+  inset: 62% -10% 0;
+  border-top: 1px solid #c4ddda;
+  border-radius: 50% 50% 0 0 / 16px 16px 0 0;
+  background: linear-gradient(#dcefed, #d1e8e5);
+}
+
+.fish-bubble {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 11px 18px;
+  border: 1px solid #dce8e2;
+  border-radius: 18px;
+  background: #ffffffde;
+  color: #526d65;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.fish-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 60%;
+  width: 10px;
+  height: 10px;
+  border-right: 1px solid #dce8e2;
+  border-bottom: 1px solid #dce8e2;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.fish-position {
+  position: absolute;
+  top: 59%;
+  left: 50%;
+  width: 240px;
+  height: 156px;
+  transform: translate(-50%, -50%);
+}
+
+.fish-float { animation: fish-float 3.6s steps(2, end) infinite; }
+.fish { position: relative; display: block; width: 240px; height: 156px; transform-origin: 55% 60%; }
+.fish > span { position: absolute; display: block; }
+
+.fish-body, .fish-tail {
+  inset: 0;
+  background: url("fish.png") center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+
+.fish-body { clip-path: inset(0 0 0 25%); }
+
+.fish-tail {
+  clip-path: inset(0 75% 0 0);
+  transform-origin: 25% 45%;
+  animation: fish-tail 2s steps(2, end) infinite;
+}
+
+.fish > .fish-eye { display: none; }
+
+.fish:is([data-reaction="wiggle"], [data-reaction="angry"], [data-reaction="calm"], [data-reaction="cuddle"], [data-reaction="drowsy"], [data-reaction="sleep"]) .fish-eye {
+  display: block;
+  top: 48px;
+  left: 192px;
+  width: 18px;
+  height: 18px;
+  background: #59add4;
+}
+
+.fish:is([data-reaction="wiggle"], [data-reaction="angry"], [data-reaction="calm"], [data-reaction="cuddle"], [data-reaction="drowsy"], [data-reaction="sleep"]) .fish-eye::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  width: 18px;
+  height: 6px;
+  background: #273f63;
+}
+
+.fish[data-reaction="angry"] .fish-eye::after { transform: rotate(25deg); background: #953d49; }
+.fish[data-reaction="drowsy"] .fish-eye::after { top: 10px; }
+.fish[data-reaction="sleep"] { transform: translateY(8px) rotate(8deg); }
+.fish[data-reaction="sleep"] :is(.fish-body, .fish-tail) { filter: saturate(.65); }
+.fish:is([data-reaction="angry"], [data-reaction="tickle"]) .fish-tail { animation-duration: .15s; }
+.fish[data-reaction="sleep"] .fish-tail { animation-play-state: paused; }
+.fish-position:has([data-reaction="sleep"]) .fish-float { animation-play-state: paused; }
+
+.fish .fish-emote {
+  top: -8px;
+  right: 16px;
+  color: #32699d;
+  font: 700 25px/1 var(--mono);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.fish[data-reaction="angry"] .fish-emote::after { content: "╬"; color: #b4555e; }
+.fish[data-reaction="beg"] .fish-emote::after { content: "?"; }
+.fish[data-reaction="drowsy"] .fish-emote::after { content: "…"; }
+.fish[data-reaction="sleep"] .fish-emote::after { content: "z Z"; font-size: 19px; }
+.fish:is([data-reaction="wake"], [data-reaction="tickle"]) .fish-emote::after { content: "!"; }
+.fish:is([data-reaction="calm"], [data-reaction="cuddle"], [data-reaction="welcome"], [data-reaction="heart"]) .fish-emote::after {
+  content: "♥";
+  color: #cc7889;
+  text-shadow: -40px 15px #e9a2af;
+}
+
+.fish-control.is-holding .fish-body { filter: drop-shadow(0 0 6px #c5809b80); }
+
+.fish.is-transformed .fish-body {
+  background-image: var(--fish-sprite);
+  background-size: contain;
+  clip-path: none;
+}
+
+.fish.is-transformed .fish-tail { visibility: hidden; }
+.fish[data-reaction="wiggle"] .fish-tail { animation-duration: .15s; }
+
+.fish-ripple {
+  position: absolute;
+  top: 80%;
+  left: 50%;
+  width: 210px;
+  height: 28px;
+  border: 1px solid #95c5be;
+  border-radius: 50%;
+  opacity: .5;
+  transform: translateX(-50%);
+}
+
+.fish-footer { padding-block: 12px; }
+.fish-footer .feedback { margin: 0; }
+.fish-control {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.fish-control:focus-visible { outline: 2px dashed #32699d; outline-offset: 4px; }
+
+@keyframes fish-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes fish-tail {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(.75); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fish-float, .fish-tail { animation: none; }
+}

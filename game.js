@@ -135,6 +135,7 @@ function syncDay() {
   day = key;
   tasks = generateTasks(key);
   results = readResults();
+  publishDailyScore();
   mode = "practice";
   deadline = 0;
   practiceResult = null;
@@ -145,6 +146,14 @@ function syncDay() {
 
 function score(index, guess, task = tasks[index]) {
   return playfulScenes.score(task, guess);
+}
+
+function dailyTotalScore() {
+  return results.reduce((total, result, index) => total + Math.round(score(index, result).points * 10), 0);
+}
+
+function publishDailyScore() {
+  if (results?.every(Boolean)) window.moyuDailyLeaderboard?.submit(dailyTotalScore());
 }
 
 function format(number) {
@@ -320,6 +329,7 @@ function finishRound(result) {
     results[index] = result;
     saveResults();
   }
+  publishDailyScore();
   stopClock(index);
 
   if (result.timedOut && results[index].timedOut) {
@@ -403,6 +413,7 @@ function submit(guess) {
       return;
     }
     practiceResult = prepared;
+    window.moyuGamePlays?.record("eyeball");
     notice = null;
     render();
     startDaily.focus({ preventScroll: true });
@@ -480,6 +491,7 @@ practiceReset.addEventListener("click", () => {
 
 startDaily.addEventListener("click", () => {
   if (syncDay() || mode !== "practice" || !practiceResult) return;
+  window.moyuGamePlays?.record("eyeball");
   results = readResults();
   mode = "daily";
   const next = results.indexOf(null);

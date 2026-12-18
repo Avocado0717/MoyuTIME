@@ -8,6 +8,8 @@
   <title data-en="Break Time · Sneak in a Quick Game">摸鱼 TIME · 随手玩一局</title>
   <link rel="stylesheet" href="style.css">
   <script src="language.js" defer></script>
+  <script src="play-count.js" defer></script>
+  <script src="home-recommendations.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -31,18 +33,36 @@
 
     <section class="catalog-section" aria-labelledby="recommend-title">
       <h2 class="section-title" id="recommend-title" data-en="Give This a Go">推荐游玩</h2>
-      <a class="catalog-card recommend-card" href="casual/circle/">
-        <div class="card-art art-circle" aria-hidden="true">
-          <div class="art-doodle"></div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h3 data-en="Draw a Circle">画个圆</h3>
-            <p data-en="One stroke. How close to perfect can you get?">一笔画完，测测圆度。</p>
+      <div class="card-grid" id="recommendations">
+        <a class="catalog-card recommend-card" href="casual/flight/">
+          <div class="card-art art-flight" aria-hidden="true">
+            <img src="casual/flight/pig.webp" alt="" width="164" height="164">
           </div>
-          <span class="play-link"><span data-en="Play">开始玩</span> <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
+          <div class="card-body">
+            <div>
+              <h3 data-en="When Pigs Fly">大飞猪</h3>
+              <p data-en="Pick a pig or a turtle and flap your way through the clouds.">选飞天猪或小乌龟，挑战无尽云门。</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+        <a class="catalog-card recommend-card" href="daily/eyeball/">
+          <div class="card-art art-daily" aria-hidden="true">
+            <div class="art-target">
+              <span class="target-ring"></span>
+              <span class="target-point"></span>
+              <span class="target-guess"></span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 data-en="Eyeball It">目测一下</h3>
+              <p data-en="Balance a cat, split a sausage, and see what else you can eyeball.">夹个手指、稳住猫咪，分根香肠。</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+      </div>
     </section>
 
     <section class="catalog-section" aria-labelledby="categories-title">
@@ -76,7 +96,7 @@
           <div class="card-body">
             <div>
               <h3 data-en="Quick Games">放松一下</h3>
-              <p data-en="Fly a pig, draw a circle, or take a breather.">大飞猪、画个圆、来一口。</p>
+              <p data-en="Blow bubble gum, pet a fish, fly a pig, draw a circle, take a breather, or chew a virtual betel nut.">吹泡泡糖、摸摸鱼、大飞猪、画个圆、来一口、嚼槟榔。</p>
             </div>
             <span class="card-arrow" aria-hidden="true">→</span>
           </div>

@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title data-en="Eyeball It · Break Time">目测一下 · 摸鱼 TIME</title>
-  <link rel="stylesheet" href="../../style.css?v=language-1">
+  <link rel="stylesheet" href="../../style.css?v=daily-board-1">
   <script src="../../language.js" defer></script>
+  <script src="../../play-count.js" defer></script>
+  <script src="leaderboard.js?v=daily-board-1" defer></script>
   <script src="scenes.js?v=language-1" defer></script>
   <script src="spotlight.js?v=language-1" defer></script>
   <script src="weekly.js?v=language-1" defer></script>
-  <script src="../../game.js?v=language-1" defer></script>
+  <script src="../../game.js?v=daily-board-1" defer></script>
 </head>
 <body class="eyeball-page">
   <header class="site-header">
@@ -29,6 +31,18 @@
       <h1 id="page-title" data-en="Eyeball It">目测一下</h1>
       <p data-en="Warm up first. Then it’s three puzzles, ten seconds each.">先试一题。每日三题，每题 10 秒。</p>
     </section>
+
+    <aside class="daily-leaderboard" aria-labelledby="daily-leaderboard-title">
+      <div class="daily-leaderboard-heading">
+        <div>
+          <h2 id="daily-leaderboard-title" data-en="Today’s leaderboard">今日榜单</h2>
+          <p data-en="Resets at midnight Beijing time.">每天 00:00（北京时间）刷新</p>
+        </div>
+        <span class="daily-leaderboard-total" data-en="Top 5">前 5 名</span>
+      </div>
+      <ol id="daily-leaderboard-entries" role="list"></ol>
+      <p id="daily-leaderboard-status" role="status"></p>
+    </aside>
 
     <nav id="task-list" class="task-list" data-en-aria-label="Today’s three puzzles" aria-label="今日三题" hidden>
       <div class="tasks">

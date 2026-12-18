@@ -1,0 +1,10 @@
+{
+  "name": "moyutime",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.14"
+  }
+}

@@ -131,6 +131,7 @@ function clearDrawing() {
 
 canvas.addEventListener("pointerdown", (event) => {
   if (pointer !== null || event.button !== 0) return;
+  window.moyuGamePlays?.record("circle");
   pointer = event.pointerId;
   canvas.setPointerCapture(pointer);
   points = [];

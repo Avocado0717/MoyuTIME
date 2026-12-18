@@ -56,6 +56,24 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
 .intro h1::after { content: ""; display: inline-block; width: .15em; height: .15em; margin-inline-start: .18em; border-radius: 50%; background: var(--accent); }
 .intro p { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
 
+.daily-leaderboard {
+  min-width: 180px;
+  margin: 0 0 12px;
+  color: var(--muted);
+  text-align: end;
+}
+.daily-leaderboard-heading { display: flex; align-items: baseline; justify-content: flex-end; gap: 9px; }
+.daily-leaderboard-heading > div { display: flex; align-items: baseline; gap: 8px; }
+.daily-leaderboard h2 { margin: 0; color: var(--ink); font-size: 12px; line-height: 1.25; }
+.daily-leaderboard p { margin: 0; font-size: 11px; }
+.daily-leaderboard-total { color: var(--accent-ink); font: 600 11px/1 var(--mono); white-space: nowrap; }
+.daily-leaderboard ol { width: 180px; margin: 4px 0 0 auto; padding: 0; list-style: none; }
+.daily-leaderboard li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 2px 0; font: 11px/1.2 var(--mono); }
+.daily-leaderboard li strong { color: var(--ink); font-weight: 700; white-space: nowrap; }
+.daily-leaderboard li[data-you] { color: var(--accent-ink); font-weight: 700; }
+.daily-leaderboard li[data-you] strong { color: var(--accent-ink); }
+.daily-leaderboard-status { min-height: 0; }
+
 .task-list { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); }
 .tasks { display: flex; align-items: center; gap: 2px; min-width: 0; }
 .task {
@@ -291,6 +309,48 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
   scale: .42;
 }
 .art-flight { background: linear-gradient(155deg, #e8defc 5%, #fff0e2); }
+.art-fish { background: #e6f2f1; }
+.art-bubble {
+  background:
+    linear-gradient(#73a99f1c 1px, transparent 1px) center / 10px 10px,
+    linear-gradient(90deg, #73a99f1c 1px, transparent 1px) center / 10px 10px,
+    #e8f7f2;
+}
+.card-art > .bubble-preview {
+  width: 65%;
+  aspect-ratio: 1;
+  scale: 1;
+  border: 1px solid #d87ca67a;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 32% 26%, #fffbff 1%, transparent 36%),
+    radial-gradient(circle at 42% 34%, #ffcce2, #f49bbd 40%, #ed72a7 73%, #dc4d8c);
+  box-shadow: inset 0 0 4px #fff3fa9c, 0 3px 6px #b9527838;
+}
+.art-betel {
+  background: url("casual/betel/betel.webp?v=table-1") center / 94% auto no-repeat,
+    radial-gradient(ellipse at 45% 38%, #494944, #252a26 77%);
+}
+.art-plain { background: linear-gradient(155deg, #ffe9df, #fff4df); }
+.card-art > .recommend-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  background: #ffd7c8;
+  color: #723d2c;
+  font-size: 23px;
+  font-weight: 750;
+  scale: 1;
+}
+.card-art > .fish-preview {
+  width: 64px;
+  height: 42px;
+  background: url("casual/fish/fish.png") center / contain no-repeat;
+  image-rendering: pixelated;
+  scale: 1;
+}
 .art-flight > img { width: 76%; height: auto; scale: 1; rotate: -9deg; }
 .card-body {
   display: flex;

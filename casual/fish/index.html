@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" data-en-content="Pet a blue pixel fish with a personality. Try gentle pats, tickle its tail, discover silly shapes, or let it drift off to sleep." content="摸摸有小脾气的蓝色像素鱼。试试轻摸、长按和挠鱼尾，看它撒娇、生气、打瞌睡，还有各种有趣变形。">
+  <title data-en="Pet a Fish · Break Time">摸摸鱼 · 摸鱼 TIME</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="fish.css">
+  <script src="../../language.js" defer></script>
+  <script src="../../play-count.js" defer></script>
+  <script src="fish.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand site-brand" href="../../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
+      <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+    </div>
+  </header>
+
+  <main class="shell game-page">
+    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" aria-label="当前位置"><a href="../../" data-en="Home">首页</a><span aria-hidden="true">/</span><a href="../" data-en="Quick Games">放松一下</a></nav>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title" data-en="Pet a Fish">摸摸鱼</h1>
+      <p class="task-description" data-en="Give it a little pat. See what it does.">摸它一下，看看它有什么反应。</p>
+    </section>
+
+    <section data-en-aria-label="Pet a Fish game" aria-label="摸摸鱼游戏">
+      <div class="board fish-board">
+        <div class="fish-water" aria-hidden="true"></div>
+        <p id="fish-status" class="fish-bubble" role="status" aria-atomic="true">今天也要好好摸鱼。</p>
+        <div class="fish-ripple" aria-hidden="true"></div>
+        <div class="fish-position">
+          <div class="fish-float">
+            <button id="pet-fish" class="fish-control" type="button" aria-describedby="fish-help" data-en-aria-label="Pet the Fish" aria-label="摸摸鱼">
+              <span id="fish" class="fish" aria-hidden="true">
+                <span class="fish-tail"></span>
+                <span class="fish-body"></span>
+                <span class="fish-eye"></span>
+                <span class="fish-emote"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="game-footer fish-footer">
+        <p id="fish-help" class="feedback" data-en="Pat, hold, or tickle its tail. Space works, too.">点点、长按，或挠挠鱼尾。也可以按空格键。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-contact">
+    <span data-en="Partnerships:">合作邮箱：</span>
+    <a href="mailto:yangyifei.guo@gmail.com">yangyifei.guo@gmail.com</a>
+  </footer>
+</body>
+</html>

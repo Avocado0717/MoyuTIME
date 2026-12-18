@@ -28,6 +28,7 @@ let deadlines = [Date.now() + burnDuration];
 let shownSeconds = 60;
 let shownCount = 1;
 let hold = null;
+let playCounted = false;
 let statusCopy = null;
 let smoke = [];
 let nextEmberSmoke = 0;
@@ -509,6 +510,10 @@ function resize() {
 function begin(source) {
   const now = Date.now();
   if (hold || !hasLitCigarette(now)) return false;
+  if (!playCounted) {
+    window.moyuGamePlays?.record("smoke");
+    playCounted = true;
+  }
   hold = { source, start: now, deadlines: [...deadlines] };
   control.dataset.holding = "";
   statusCopy = ["吸气中", "Inhaling…"];

@@ -1,0 +1,160 @@
+.betel-board {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 11px;
+  height: clamp(345px, 48vw, 430px);
+  padding: 14px;
+  border-color: #292e2c;
+  background: radial-gradient(ellipse at 51% 40%, #454643, #292e2b 69%, #1d2320);
+  color: #f2e3d4;
+}
+.betel-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  color: #dfd2c4;
+  font-size: 11px;
+}
+.betel-chews,
+.betel-fatigue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 5px 9px;
+  border: 1px solid #e9d6bf38;
+  border-radius: 30px;
+  background: #1e2421b3;
+}
+.betel-chews strong {
+  min-width: 2ch;
+  color: #f5e1c9;
+  font: 650 14px/1 var(--mono);
+  text-align: center;
+}
+.betel-fatigue meter {
+  appearance: none;
+  width: clamp(38px, 9vw, 73px);
+  height: 6px;
+}
+.betel-fatigue meter::-webkit-meter-bar {
+  border: 0;
+  border-radius: 8px;
+  background: #5b5045;
+}
+.betel-fatigue meter::-webkit-meter-optimum-value {
+  border-radius: 8px;
+  background: #e2ac78;
+}
+.betel-fatigue meter::-moz-meter-bar {
+  border-radius: 8px;
+  background: #e2ac78;
+}
+.betel-pieces {
+  position: relative;
+  isolation: isolate;
+  place-self: center;
+  width: min(100%, 378px);
+  height: min(100%, 276px);
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  list-style: none;
+}
+.betel-slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  translate: calc(-50% + var(--stack-x)) calc(-50% + var(--stack-y));
+  rotate: var(--stack-angle);
+  pointer-events: none;
+}
+.betel-pieces:has(> :nth-child(2)) .betel-slot { width: 85%; }
+.betel-slot::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 53%;
+  width: 65%;
+  max-width: 220px;
+  height: 28%;
+  border-radius: 50%;
+  background: #10100da6;
+  transform: translate(-48%, -30%) rotate(-15deg);
+  filter: blur(8px);
+}
+.betel-slot canvas {
+  display: block;
+  filter: drop-shadow(2px 5px 4px #0e0906cf);
+}
+.betel-control:focus-visible { outline-color: #f4c291; outline-offset: -3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .betel-landing canvas { animation: betel-land 590ms backwards; }
+  .betel-landing::before { animation: betel-shadow 590ms backwards; }
+}
+@keyframes betel-land {
+  0% { transform: translate(14%, -45%) rotate(16deg) scale(1.08); animation-timing-function: cubic-bezier(.28, .04, .82, .44); }
+  47% { transform: translate(-2%, 3%) rotate(-5deg) scale(1.02, .96); animation-timing-function: ease-out; }
+  66% { transform: translate(1%, -9%) rotate(4deg); animation-timing-function: ease-in; }
+  83% { transform: translate(-1%, 1%) rotate(-2deg); animation-timing-function: ease-out; }
+  100% { transform: none; }
+}
+@keyframes betel-shadow {
+  0% { opacity: .19; transform: translate(-32%, -25%) rotate(-9deg) scale(1.18); }
+  47% { opacity: 1; transform: translate(-51%, -26%) rotate(-18deg); }
+  66% { opacity: .5; transform: translate(-41%, -28%) rotate(-12deg) scale(1.08); }
+  100% { opacity: 1; }
+}
+.betel-control {
+  justify-self: center;
+  min-height: 42px;
+  min-width: 132px;
+  padding: 0;
+  border: 0;
+  border-radius: 30px;
+  background: transparent;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  cursor: pointer;
+}
+.betel-control-pill {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 10px 15px;
+  border: 1px solid #caa58491;
+  border-radius: inherit;
+  background: #262824;
+  color: #fff3e2;
+  font-size: 13px;
+  font-weight: 650;
+}
+.betel-control-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(var(--bite-progress, 0));
+  transform-origin: left;
+  background: #985439;
+}
+.betel-control:hover .betel-control-pill { background: #3b3630; }
+.betel-control[aria-disabled="true"] { cursor: default; }
+.betel-control[aria-disabled="true"] .betel-control-pill { border-color: #815b51; background: #815b51; }
+.betel-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.betel-actions button { touch-action: manipulation; }
+.betel-actions button:disabled {
+  background: #f3efeb;
+  color: #70665e;
+  cursor: default;
+}
+@media (max-width: 570px) {
+  .betel-board { min-height: 366px; padding: 11px 9px; }
+  .betel-chews, .betel-fatigue { gap: 6px; }
+  .betel-pieces { width: min(86%, 320px); height: min(100%, 230px); }
+}

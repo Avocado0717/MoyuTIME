@@ -1,0 +1,93 @@
+[
+  {
+    "id": "flight",
+    "href": "casual/flight/",
+    "title": {
+      "zh": "大飞猪",
+      "en": "When Pigs Fly"
+    },
+    "description": {
+      "zh": "选飞天猪或小乌龟，挑战无尽云门。",
+      "en": "Pick a pig or a turtle and flap your way through the clouds."
+    },
+    "art": "flight"
+  },
+  {
+    "id": "eyeball",
+    "href": "daily/eyeball/",
+    "title": {
+      "zh": "目测一下",
+      "en": "Eyeball It"
+    },
+    "description": {
+      "zh": "夹个手指、稳住猫咪，分根香肠。",
+      "en": "Balance a cat, split a sausage, and see what else you can eyeball."
+    },
+    "art": "daily"
+  },
+  {
+    "id": "circle",
+    "href": "casual/circle/",
+    "title": {
+      "zh": "画个圆",
+      "en": "Draw a Circle"
+    },
+    "description": {
+      "zh": "一笔画完，看看你画得有多圆。",
+      "en": "Draw a circle in one stroke and see how close you get."
+    },
+    "art": "circle"
+  },
+  {
+    "id": "smoke",
+    "href": "casual/smoke/",
+    "title": {
+      "zh": "来一口",
+      "en": "Smoke Break"
+    },
+    "description": {
+      "zh": "歇一小会儿。",
+      "en": "Take a breather."
+    },
+    "art": "smoke"
+  },
+  {
+    "id": "fish",
+    "href": "casual/fish/",
+    "title": {
+      "zh": "摸摸鱼",
+      "en": "Pet a Fish"
+    },
+    "description": {
+      "zh": "摸它一下，看看它有什么反应。",
+      "en": "Give it a little pat. See what it does."
+    },
+    "art": "fish"
+  },
+  {
+    "id": "betel",
+    "href": "casual/betel/",
+    "title": {
+      "zh": "嚼槟榔",
+      "en": "Betel Nut Simulator"
+    },
+    "description": {
+      "zh": "每嚼一口，槟榔都会变形。越嚼越费劲。",
+      "en": "Watch the nut crumple and fray. The more you chew, the harder it gets."
+    },
+    "art": "betel"
+  },
+  {
+    "id": "bubble",
+    "href": "casual/bubble/",
+    "title": {
+      "zh": "吹泡泡糖",
+      "en": "Bubble Gum"
+    },
+    "description": {
+      "zh": "长按吹泡泡，赶在爆掉前松手。",
+      "en": "Hold to blow, then let go before it pops."
+    },
+    "art": "bubble"
+  }
+]

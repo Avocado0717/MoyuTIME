@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="flight.css">
   <script src="../../language.js" defer></script>
+  <script src="../../play-count.js" defer></script>
+  <script src="leaderboard.js" defer></script>
   <script src="flight.js" defer></script>
 </head>
 <body>
@@ -41,7 +43,14 @@
             <div class="flight-score"><span data-en="Score">得分</span><strong id="flight-score">0</strong></div>
             <div class="flight-score"><span data-en="Best">最佳</span><strong id="flight-best">0</strong></div>
           </div>
-          <button class="flight-pause" id="flight-pause" type="button" data-en-aria-label="Pause" aria-label="暂停" hidden><span aria-hidden="true"></span></button>
+          <div class="flight-tools">
+            <button class="flight-pause" id="flight-pause" type="button" data-en-aria-label="Pause" aria-label="暂停" hidden><span aria-hidden="true"></span></button>
+            <aside class="flight-leaderboard" aria-labelledby="flight-leaderboard-title">
+              <h2 id="flight-leaderboard-title" data-en="Global Top 3">在线总榜</h2>
+              <ol id="flight-leaderboard-entries" role="list"></ol>
+              <p id="flight-leaderboard-status" role="status"></p>
+            </aside>
+          </div>
         </div>
 
         <div class="flight-menu" id="flight-menu">
@@ -71,6 +80,7 @@
         <p data-en="One point for every gate you clear.">每穿过一道云门得 1 分</p>
       </div>
     </section>
+
   </main>
   <footer class="site-contact">
     <span data-en="Partnerships:">合作邮箱：</span>

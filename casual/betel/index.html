@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" data-en-content="Chew a virtual betel nut and watch it crumple and fray." content="摸鱼 TIME 的虚拟槟榔小游戏。看槟榔一点点压皱、散开，越嚼越费劲。">
+  <title data-en="Betel Nut Simulator · Break Time">嚼槟榔 · 摸鱼 TIME</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="betel.css?v=pile-1">
+  <script src="../../language.js" defer></script>
+  <script src="../../play-count.js" defer></script>
+  <script src="betel.js?v=pile-1" type="module"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand site-brand" href="../../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
+      <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+    </div>
+  </header>
+
+  <main class="shell game-page">
+    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" aria-label="当前位置"><a href="../../" data-en="Home">首页</a><span aria-hidden="true">/</span><a href="../" data-en="Quick Games">放松一下</a></nav>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title" data-en="Betel Nut Simulator">嚼槟榔</h1>
+      <p class="task-description" data-en="Watch the nut crumple and fray. The more you chew, the harder it gets.">每嚼一口，槟榔都会变形。越嚼越费劲。</p>
+    </section>
+
+    <section aria-labelledby="page-title">
+      <div class="board betel-board">
+        <div class="betel-hud">
+          <div class="betel-chews">
+            <span data-en="Bites">嚼了几口</span>
+            <strong id="betel-count">0</strong>
+          </div>
+          <div class="betel-fatigue">
+            <label for="betel-fatigue" data-en="Jaw fatigue">腮帮子疲劳</label>
+            <meter id="betel-fatigue" min="0" max="100" value="0">0%</meter>
+          </div>
+        </div>
+        <ol id="betel-pieces" class="betel-pieces" data-en-aria-label="Betel nut halves" aria-label="槟榔半片"></ol>
+        <span id="betel-help" class="visually-hidden" data-en="Hold to chew all the halves together. Release before the next bite. Space and Enter also work.">按住就能一起嚼所有半片。松开后再按就能嚼下一口。也可以用空格键或回车键。</span>
+        <button id="betel-control" class="betel-control" type="button" aria-describedby="betel-help">
+          <span class="betel-control-pill"><span id="betel-label">按住嚼一口</span></span>
+        </button>
+      </div>
+      <div class="game-footer betel-footer">
+        <div id="betel-status" class="feedback" role="status"></div>
+        <div class="betel-actions">
+          <button id="add-betel" class="action" type="button" data-en="Add a Half">加半颗</button>
+          <button id="replace-betel" class="action action-soft" type="button" data-en="New Batch">换一批</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-contact">
+    <span data-en="Partnerships:">合作邮箱：</span>
+    <a href="mailto:yangyifei.guo@gmail.com">yangyifei.guo@gmail.com</a>
+  </footer>
+</body>
+</html>

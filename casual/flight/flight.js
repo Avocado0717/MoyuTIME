@@ -365,6 +365,7 @@
     impact = { side, gate, avatar };
     showState('impact', false);
     setTimeout(() => showState('over', !document.hidden), IMPACT_HOLD_MS);
+    flightLeaderboard.submit(score);
   }
 
   function update(dt) {
@@ -423,6 +424,7 @@
 
   function startOrResume() {
     if (state === 'impact' || state === 'playing') return;
+    if (state !== 'paused') window.moyuGamePlays?.record('flight');
     if (state !== 'paused') {
       impact = null;
       best = Math.max(best, readBest());
