@@ -12,7 +12,6 @@ function publicBoard(entries, id, bestScore) {
   return {
     bestScore,
     entries: entries.map(player => ({
-      code: player.id.slice(0, 8).toUpperCase(),
       score: player.score,
       isYou: player.id === id,
     })),

@@ -2,7 +2,7 @@ import { setTimeout } from 'node:timers/promises';
 import { getStore } from '@netlify/blobs';
 import gameRegistry from '../../game-registry.json' with { type: 'json' };
 
-const COUNTS_KEY = 'game-play-counts';
+const COUNTS_KEY = 'game-page-views-v2';
 const gameIds = new Set(gameRegistry.map(game => game.id));
 
 function json(data, status = 200, headers = {}) {

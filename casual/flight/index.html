@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" data-en-content="Pick a pig or a turtle and flap through an endless run of cloud gates. Every flight is different." content="选飞天猪或小乌龟，拍一下就飞高一点，挑战每局都不同的无尽云门。">
   <title data-en="When Pigs Fly · Break Time">大飞猪 · 摸鱼 TIME</title>
-  <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="flight.css">
+  <link rel="stylesheet" href="../../style.css?v=leaderboard-2">
+  <link rel="stylesheet" href="flight.css?v=leaderboard-2">
   <script src="../../language.js" defer></script>
   <script src="../../play-count.js" defer></script>
-  <script src="leaderboard.js" defer></script>
+  <script src="leaderboard.js?v=leaderboard-2" defer></script>
   <script src="flight.js" defer></script>
 </head>
-<body>
+<body data-game-id="flight">
   <header class="site-header">
     <div class="catalog-shell header-inner">
       <a class="brand site-brand" href="../../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
@@ -47,7 +47,7 @@
             <button class="flight-pause" id="flight-pause" type="button" data-en-aria-label="Pause" aria-label="暂停" hidden><span aria-hidden="true"></span></button>
             <aside class="flight-leaderboard" aria-labelledby="flight-leaderboard-title">
               <h2 id="flight-leaderboard-title" data-en="Global Top 3">在线总榜</h2>
-              <ol id="flight-leaderboard-entries" role="list"></ol>
+              <ol id="flight-leaderboard-entries" class="leaderboard-list" role="list"></ol>
               <p id="flight-leaderboard-status" role="status"></p>
             </aside>
           </div>

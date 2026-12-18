@@ -424,7 +424,6 @@
 
   function startOrResume() {
     if (state === 'impact' || state === 'playing') return;
-    if (state !== 'paused') window.moyuGamePlays?.record('flight');
     if (state !== 'paused') {
       impact = null;
       best = Math.max(best, readBest());

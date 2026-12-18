@@ -63,17 +63,18 @@ function render() {
     const row = document.createElement('li');
     const rank = document.createElement('span');
     const diameter = document.createElement('strong');
-    const label = document.createElement('span');
-    rank.className = medals[index] ? 'bubble-medal' : 'bubble-rank';
+    const you = document.createElement('span');
+    row.className = 'leaderboard-entry';
+    rank.className = 'leaderboard-rank';
     rank.setAttribute('aria-hidden', 'true');
     rank.textContent = medals[index] ?? String(index + 1);
-    const playerName = player?.isYou ? text('你', 'You') : player ? text(`玩家 ${player.code}`, `Player ${player.code}`) : '';
-    label.className = 'visually-hidden';
-    label.textContent = text(`第 ${index + 1} 名 ${playerName} `, `Rank ${index + 1} ${playerName} `);
-    if (playerName) row.title = playerName;
-    if (player?.isYou) row.dataset.you = '';
+    diameter.className = 'leaderboard-score';
+    you.className = 'leaderboard-you';
+    you.textContent = text('你', 'You');
     diameter.textContent = player ? `${formatDiameter(player.score)} cm` : '—';
-    row.append(rank, label, diameter);
+    row.toggleAttribute('data-you', Boolean(player?.isYou));
+    if (player?.isYou) row.append(rank, diameter, you);
+    else row.append(rank, diameter);
     return row;
   }));
 

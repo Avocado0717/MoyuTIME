@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title data-en="Eyeball It · Break Time">目测一下 · 摸鱼 TIME</title>
-  <link rel="stylesheet" href="../../style.css?v=daily-board-1">
+  <link rel="stylesheet" href="../../style.css?v=leaderboard-2">
   <script src="../../language.js" defer></script>
   <script src="../../play-count.js" defer></script>
-  <script src="leaderboard.js?v=daily-board-1" defer></script>
+  <script src="leaderboard.js?v=leaderboard-2" defer></script>
   <script src="scenes.js?v=language-1" defer></script>
   <script src="spotlight.js?v=language-1" defer></script>
   <script src="weekly.js?v=language-1" defer></script>
   <script src="../../game.js?v=daily-board-1" defer></script>
 </head>
-<body class="eyeball-page">
+<body class="eyeball-page" data-game-id="eyeball">
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand site-brand" href="../../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
@@ -40,7 +40,7 @@
         </div>
         <span class="daily-leaderboard-total" data-en="Top 5">前 5 名</span>
       </div>
-      <ol id="daily-leaderboard-entries" role="list"></ol>
+      <ol id="daily-leaderboard-entries" class="leaderboard-list" role="list"></ol>
       <p id="daily-leaderboard-status" role="status"></p>
     </aside>
 

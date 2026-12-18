@@ -66,13 +66,18 @@
       const player = data?.entries[index];
       const item = document.createElement('li');
       const rank = document.createElement('span');
-      const code = document.createElement('span');
       const points = document.createElement('strong');
+      const you = document.createElement('span');
+      item.className = 'leaderboard-entry';
+      rank.className = 'leaderboard-rank';
+      points.className = 'leaderboard-score';
       rank.textContent = ['🥇', '🥈', '🥉', '4', '5'][index];
-      code.textContent = player?.isYou ? text('你', 'You') : player?.code ?? '—';
+      you.className = 'leaderboard-you';
+      you.textContent = text('你', 'You');
       points.textContent = player ? `${(player.score / 10).toFixed(1)} / 300` : '—';
       item.toggleAttribute('data-you', Boolean(player?.isYou));
-      item.append(rank, code, points);
+      if (player?.isYou) item.append(rank, points, you);
+      else item.append(rank, points);
       return item;
     }));
   }
@@ -98,8 +103,8 @@
         const score = pending;
         wantsRefresh = false;
         const headers = new Headers();
+        headers.set('Authorization', `Bearer ${playerToken()}`);
         if (posting) {
-          headers.set('Authorization', `Bearer ${playerToken()}`);
           headers.set('Content-Type', 'application/json');
         }
         const response = await fetch(endpoint, {

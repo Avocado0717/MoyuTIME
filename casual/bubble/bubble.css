@@ -55,7 +55,7 @@
 
 .bubble-leaderboard {
   min-width: 76px;
-  max-width: 105px;
+  max-width: 145px;
   text-align: end;
   text-shadow: 0 1px 3px #fafffc;
 }
@@ -67,15 +67,8 @@
   max-height: 194px;
   overflow: auto;
   margin: 4px 0 0;
-  padding: 0;
-  list-style: none;
   pointer-events: auto;
 }
-.bubble-leaderboard li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-block: 2px; }
-.bubble-leaderboard li strong { font: 700 13px/1 var(--mono); white-space: nowrap; }
-.bubble-rank { font: 700 12px/1 var(--mono); }
-.bubble-medal { font: 15px/1 system-ui, sans-serif; }
-.bubble-leaderboard [data-you] { color: #a62859; }
 
 .bubble-scene {
   position: relative;
@@ -263,7 +256,6 @@
   .bubble-input { justify-self: center; }
   .bubble-blow { gap: 5px; padding-inline: 7px; font-size: 13px; }
   .bubble-leaderboard h2 { font-size: 11px; }
-  .bubble-medal { font-size: 13px; }
 }
 
 @media (max-width: 370px) {

@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="长按吹泡泡糖，赶在爆掉前松手。试试不同的糖量，看看谁吹的泡泡最大。" data-en-content="Hold to blow a bubble, then let go before it pops. Try different amounts of gum and see who can blow the biggest bubble.">
   <title data-en="Bubble Gum · Break Time">吹泡泡糖 · 摸鱼 TIME</title>
-  <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="bubble.css">
+  <link rel="stylesheet" href="../../style.css?v=leaderboard-2">
+  <link rel="stylesheet" href="bubble.css?v=leaderboard-2">
   <script src="../../language.js" defer></script>
   <script src="../../play-count.js" defer></script>
-  <script src="bubble.js" type="module"></script>
+  <script src="bubble.js?v=leaderboard-2" type="module"></script>
 </head>
-<body>
+<body data-game-id="bubble">
   <header class="site-header">
     <div class="catalog-shell header-inner">
       <a class="brand site-brand" href="../../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
@@ -41,7 +41,7 @@
           </div>
           <aside class="bubble-leaderboard" aria-labelledby="bubble-leaderboard-title">
             <h2 id="bubble-leaderboard-title" data-en="Global top 10">在线总榜</h2>
-            <ol id="bubble-ranks" role="list"></ol>
+            <ol id="bubble-ranks" class="leaderboard-list" role="list"></ol>
             <p id="bubble-sync" role="status"></p>
           </aside>
         </div>

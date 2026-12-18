@@ -2,6 +2,7 @@
 
 (() => {
   const endpoint = '/.netlify/functions/game-plays';
+  const gameId = document.body.dataset.gameId;
 
   async function getCounts() {
     const response = await fetch(endpoint, { signal: AbortSignal.timeout(5000) });
@@ -11,7 +12,7 @@
     return data.counts;
   }
 
-  function record(gameId) {
+  function recordPageView() {
     if (typeof gameId !== 'string' || !gameId) return;
     void fetch(endpoint, {
       method: 'POST',
@@ -21,5 +22,6 @@
     }).catch(() => {});
   }
 
-  window.moyuGamePlays = { getCounts, record };
+  window.addEventListener('pageshow', recordPageView);
+  window.moyuGamePlays = { getCounts };
 })();

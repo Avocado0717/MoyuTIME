@@ -63,17 +63,24 @@ const flightLeaderboard = (() => {
       const medal = document.createElement('span');
       const points = document.createElement('strong');
       const unit = document.createElement('span');
-      medal.className = 'flight-leaderboard-medal';
+      const you = document.createElement('span');
+      entry.className = 'leaderboard-entry';
+      medal.className = 'leaderboard-rank';
+      points.className = 'leaderboard-score';
       medal.setAttribute('role', 'img');
       medal.setAttribute('aria-label', text(zh, en));
       medal.textContent = symbol;
+      you.className = 'leaderboard-you';
+      you.textContent = text('你', 'You');
       points.textContent = player?.score ?? '—';
       unit.className = 'visually-hidden';
       unit.textContent = player
         ? text(' 道云门', player.score === 1 ? ' gate cleared' : ' gates cleared')
         : text(' 暂无成绩', ' No score yet');
       points.append(unit);
-      entry.append(medal, points);
+      entry.toggleAttribute('data-you', Boolean(player?.isYou));
+      if (player?.isYou) entry.append(medal, points, you);
+      else entry.append(medal, points);
       return entry;
     }));
   }
@@ -103,8 +110,8 @@ const flightLeaderboard = (() => {
         const score = pending;
         wantsRefresh = false;
         const headers = new Headers();
+        headers.set('Authorization', `Bearer ${playerToken()}`);
         if (posting) {
-          headers.set('Authorization', `Bearer ${playerToken()}`);
           headers.set('Content-Type', 'application/json');
         }
         const response = await fetch(endpoint, {

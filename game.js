@@ -413,7 +413,6 @@ function submit(guess) {
       return;
     }
     practiceResult = prepared;
-    window.moyuGamePlays?.record("eyeball");
     notice = null;
     render();
     startDaily.focus({ preventScroll: true });
@@ -491,7 +490,6 @@ practiceReset.addEventListener("click", () => {
 
 startDaily.addEventListener("click", () => {
   if (syncDay() || mode !== "practice" || !practiceResult) return;
-  window.moyuGamePlays?.record("eyeball");
   results = readResults();
   mode = "daily";
   const next = results.indexOf(null);

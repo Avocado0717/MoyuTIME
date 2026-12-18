@@ -180,7 +180,6 @@ function petFish(source = "pat", event) {
   const gap = lastPetAt === null ? Infinity : now - lastPetAt;
   const wasSleeping = idleStage === 3;
   const wasWaiting = idleStage > 0;
-  window.moyuGamePlays?.record("fish");
   lastPetAt = now;
   lastActivityAt = now;
   idleStage = 0;

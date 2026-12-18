@@ -23,7 +23,6 @@ let fatiguePoints = 0;
 let hold = null;
 let biteTime = null;
 let frame = 0;
-let playCounted = false;
 let statusCopy = null;
 
 function renderCopy() {
@@ -65,10 +64,6 @@ function completeBite(now) {
   for (const { nut } of batch) {
     nut.bites += 1;
     refreshNut(nut);
-  }
-  if (!playCounted) {
-    window.moyuGamePlays?.record("betel");
-    playCounted = true;
   }
   if (!reducedMotion.matches) biteTime = now;
   const newestBites = batch.at(-1).nut.bites;

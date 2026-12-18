@@ -1,4 +1,4 @@
-import { saveScore } from './leaderboard.js';
+import { saveScore } from './leaderboard.js?v=leaderboard-2';
 import { formatDiameter, gumProfiles, maxDiameter, readBubble } from './rules.mjs';
 
 const stage = document.querySelector('#bubble-stage');
@@ -118,7 +118,6 @@ function start(input) {
     changeState('blocked');
   } else {
     update(hold.started);
-    window.moyuGamePlays?.record('bubble');
     frame = requestAnimationFrame(advance);
   }
   return true;
