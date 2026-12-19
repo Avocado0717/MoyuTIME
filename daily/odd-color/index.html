@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="摸鱼 TIME 每日找色块挑战。1 分钟内找出颜色略有不同的那一块，挑战今日榜单。" data-en-content="Spot the odd tile and see how many rounds you can clear in one minute.">
+  <title data-en="60-Second Color Hunt · Break Time">色差 60 秒 · 摸鱼 TIME</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="odd-color.css">
+  <script src="../../language.js" defer></script>
+  <script src="../../play-count.js" defer></script>
+  <script src="odd-color.mjs" type="module"></script>
+</head>
+<body data-game-id="odd-color">
+  <header class="site-header">
+    <div class="catalog-shell header-inner">
+      <a class="brand site-brand" href="../../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
+      <div class="header-actions">
+        <nav class="site-nav" data-en-aria-label="Game categories" aria-label="游戏分类">
+          <a href="../" aria-current="true" data-en="Daily">每日挑战</a>
+          <a href="../../casual/" data-en="Quick Games">放松一下</a>
+        </nav>
+        <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="catalog-shell game-page odd-color-page">
+    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" aria-label="当前位置"><a href="../../" data-en="Home">首页</a><span aria-hidden="true">/</span><a href="../" data-en="Daily">每日挑战</a></nav>
+
+    <div class="color-layout">
+      <section class="intro color-intro" aria-labelledby="page-title">
+        <time class="color-date" id="color-date"></time>
+        <h1 id="page-title" data-en="60-Second Color Hunt">色差 60 秒</h1>
+        <p data-en="Find the tile with a different shade. See how many rounds you can clear in one minute.">找出颜色略有不同的色块，看看 1 分钟内能闯过多少关。</p>
+        <p class="color-reset" data-en="Puzzles and rankings reset at midnight Beijing time (UTC+8).">关卡和榜单每天北京时间 00:00 更新。</p>
+      </section>
+
+      <section class="color-panel" aria-labelledby="color-round">
+        <div class="color-panel-header">
+          <div class="color-panel-stats">
+            <h2 id="color-round" aria-live="polite"></h2>
+            <output class="color-timer" id="color-timer" role="timer" aria-live="off" aria-label="剩余时间" data-en-aria-label="Time remaining">60.0 s</output>
+            <p class="color-best"><span data-en="Best">最佳</span><strong id="color-best">—</strong></p>
+          </div>
+          <aside class="color-leaderboard" aria-labelledby="color-leaderboard-heading">
+            <h2 id="color-leaderboard-heading" data-en="Today’s top 3">今日前三名</h2>
+            <ol class="leaderboard-list" id="color-ranks" role="list"></ol>
+            <p class="color-sync" id="color-sync" role="status"></p>
+          </aside>
+        </div>
+
+        <div class="color-stage">
+          <div class="color-grid" id="color-grid" role="group" aria-labelledby="color-round" hidden></div>
+          <div class="color-ready" id="color-ready">
+            <div class="color-sample" aria-hidden="true"></div>
+            <button class="color-action" id="color-start" type="button" hidden><span data-en="Start challenge">开始挑战</span><span aria-hidden="true">→</span></button>
+          </div>
+          <div class="color-result" id="color-result" hidden>
+            <h3 id="color-result-heading" tabindex="-1"></h3>
+            <button class="color-action" id="color-retry" type="button" data-en="Play again">再挑战一次</button>
+          </div>
+        </div>
+
+        <p class="color-feedback" id="color-feedback" role="status"></p>
+        <noscript><p>请启用 JavaScript 后开始游戏。 Enable JavaScript to play.</p></noscript>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-contact">
+    <span data-en="Partnerships:">合作邮箱：</span>
+    <a href="mailto:yangyifei.guo@gmail.com">yangyifei.guo@gmail.com</a>
+  </footer>
+</body>
+</html>

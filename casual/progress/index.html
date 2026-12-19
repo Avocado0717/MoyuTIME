@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" data-en-content="Hold your phone and play on the sly. Put it away when the pixel boss turns around." content="长按掏出手机摸鱼，像素老板回头就赶紧收起来。">
+  <title data-en="The Slacker's Progress Bar · Break Time">摸鱼进度条 · 摸鱼 TIME</title>
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../language.js" defer></script>
+  <script src="../../play-count.js" defer></script>
+  <script src="progress.js" defer></script>
+</head>
+<body class="progress-page" data-game-id="progress">
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand site-brand" href="../../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
+      <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+    </div>
+  </header>
+
+  <main class="shell game-page">
+    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" aria-label="当前位置"><a href="../../" data-en="Home">首页</a><span aria-hidden="true">/</span><a href="../" data-en="Quick Games">放松一下</a></nav>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title" data-en="The Slacker's Progress Bar">摸鱼进度条</h1>
+      <p class="task-description" data-en="Hold your phone and play. The boss may suddenly turn around.">长按掏出手机玩，老板可能会突然回头。</p>
+    </section>
+
+    <section data-en-aria-label="Slacker's Progress Bar game" aria-label="摸鱼进度条游戏">
+      <div class="board progress-board" id="progress-board">
+        <div class="progress-hud">
+          <div>
+            <span class="progress-kicker" data-en="BREAK-TIME PROGRESS">摸鱼进度</span>
+            <strong id="progress-value">0%</strong>
+          </div>
+          <div class="progress-boss-status" id="boss-status" data-state="calm">
+            <span class="boss-figure" id="boss-figure" data-facing="back" aria-hidden="true">
+              <span class="boss-shadow"></span>
+              <span class="boss-body"></span>
+              <span class="boss-shirt"></span>
+              <span class="boss-lapel boss-lapel-left"></span>
+              <span class="boss-lapel boss-lapel-right"></span>
+              <span class="boss-neck"></span>
+              <span class="boss-ear boss-ear-left"></span>
+              <span class="boss-ear boss-ear-right"></span>
+              <span class="boss-head"></span>
+              <span class="boss-hair"></span>
+              <span class="boss-face"><span class="boss-brow boss-brow-left"></span><span class="boss-brow boss-brow-right"></span><span class="boss-eye boss-eye-left"></span><span class="boss-eye boss-eye-right"></span><span class="boss-glasses"><span></span><span></span></span><span class="boss-nose"></span><span class="boss-mouth"></span></span>
+              <span class="boss-arm boss-arm-left"></span>
+              <span class="boss-arm boss-arm-right"></span>
+              <span class="boss-clipboard"></span>
+              <span class="boss-tie"></span>
+              <span class="boss-back-collar"></span>
+              <span class="boss-back-seam"></span>
+            </span>
+            <span id="boss-status-label" data-en="Boss is facing away">老板背对着你</span>
+          </div>
+        </div>
+
+        <div class="progress-track-wrap" aria-hidden="true">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"><span class="progress-shine"></span></div>
+            <span class="progress-tick" style="--tick: 25%"></span>
+            <span class="progress-tick" style="--tick: 50%"></span>
+            <span class="progress-tick" style="--tick: 75%"></span>
+          </div>
+        </div>
+
+        <div class="progress-meta">
+          <span id="progress-message" data-en="Ready when you are.">准备好就开始摸鱼。</span>
+          <span class="best-score"><span data-en="Best">最高</span> <strong id="best-value">0%</strong></span>
+        </div>
+
+        <div class="suspicion-row">
+          <span data-en="Boss notice">老板发现度</span>
+          <div class="suspicion-track" role="progressbar" aria-label="老板发现度" data-en-aria-label="Boss notice" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="suspicion-fill"></span></div>
+          <strong id="suspicion-value">0%</strong>
+        </div>
+
+        <button id="progress-control" class="progress-control" type="button" aria-label="长按掏出手机" data-en-aria-label="Hold your phone to play" aria-describedby="progress-help">
+          <span class="phone-stage" aria-hidden="true">
+            <span class="phone-desk"></span>
+            <span class="phone-wrist phone-wrist-left"></span>
+            <span class="phone-wrist phone-wrist-right"></span>
+            <span class="phone-hand phone-hand-left"></span>
+            <span class="phone-hand phone-hand-right"></span>
+            <span class="phone-device"><span class="phone-camera"></span><span class="phone-speaker"></span><span class="phone-screen"><i></i></span><span class="phone-glint"></span><span class="phone-button"></span></span>
+            <span class="phone-thumb phone-thumb-left"></span>
+            <span class="phone-thumb phone-thumb-right"></span>
+          </span>
+            <span id="progress-control-label" data-en="Play">掏手机</span>
+          <span class="progress-control-sub" id="progress-control-sub" hidden data-en="Put it away when the boss turns around">老板回头就收起来</span>
+        </button>
+        <span id="progress-help" class="visually-hidden" data-en="Hold the phone to play and grow the bar. Release to put it away when the boss turns around.">按住掏出手机玩，老板回头时松手收起来。</span>
+      </div>
+
+      <div class="game-footer progress-footer">
+        <p id="progress-status" class="feedback" role="status" aria-live="polite" data-en="Hold your phone and play. The boss may suddenly turn around.">长按掏出手机玩，老板可能会突然回头。</p>
+        <button id="progress-reset" class="action action-soft" type="button" data-en="Reset">重新开始</button>
+      </div>
+    </section>
+  </main>
+  <footer class="site-contact">
+    <span data-en="Partnerships:">合作邮箱：</span>
+    <a href="mailto:yangyifei.guo@gmail.com">yangyifei.guo@gmail.com</a>
+  </footer>
+</body>
+</html>

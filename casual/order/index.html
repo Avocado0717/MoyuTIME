@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1ede2">
+  <meta name="description" content="挑一家餐厅，在纸菜单上直接写写画画。" data-en-content="Pick a restaurant and doodle straight on its paper menu.">
+  <title data-en="Menu Doodler · Break Time">点菜模拟器 · 摸鱼 TIME</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="order.css">
+  <script src="../../language.js" defer></script>
+  <script src="../../play-count.js" defer></script>
+  <script src="menus.js" defer></script>
+  <script src="menu-gesture.js" defer></script>
+  <script src="order.js" defer></script>
+</head>
+<body class="order-page" data-game-id="order">
+  <header class="site-header">
+    <div class="catalog-shell header-inner">
+      <a class="brand site-brand" href="../../" aria-label="摸鱼 TIME 首页" data-en-aria-label="Break Time home"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
+      <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+    </div>
+  </header>
+  <main class="catalog-shell order-main">
+    <nav class="breadcrumb" aria-label="当前位置" data-en-aria-label="Breadcrumb"><a href="../../" data-en="Home">首页</a><span aria-hidden="true">/</span><a href="../" data-en="Quick Games">放松一下</a><span aria-hidden="true">/</span><span aria-current="page" data-en="Menu Doodler">点菜模拟器</span></nav>
+    <section class="order-hero" aria-labelledby="page-title">
+      <h1 id="page-title"><span data-en="What’s for ">今天吃</span><em data-en="dinner?">什么？</em></h1>
+      <p id="menu-hint" data-en="Write or draw directly on the menu. On a phone, hold briefly for vertical strokes or swipe to scroll.">直接在纸上写画。手机上写竖笔前先按住片刻，直接上下滑可以滚动。</p>
+    </section>
+
+    <div class="order-workspace">
+      <div class="order-controls">
+        <label class="shop-picker" for="order-shops">
+          <span data-en="Restaurant">选择餐厅</span>
+          <select id="order-shops" aria-controls="order-menu"></select>
+        </label>
+        <div class="order-actions">
+          <button id="ticket-submit" class="order-submit" type="button" disabled data-en="Submit order">提交点单</button>
+        </div>
+        <p id="ticket-message" class="ticket-message" role="status" hidden></p>
+      </div>
+      <section id="order-menu" class="order-menu" aria-labelledby="menu-title" aria-describedby="menu-hint">
+        <h2 id="menu-title" class="visually-hidden"></h2>
+        <div id="menu-sheet" class="menu-sheet" tabindex="-1">
+          <img id="menu-picture" alt="" width="795" height="993" draggable="false">
+          <canvas id="menu-ink" aria-hidden="true"></canvas>
+        </div>
+        <div id="menu-dishes" class="visually-hidden"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

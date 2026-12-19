@@ -8,10 +8,10 @@ function json(data, status = 200, headers = {}) {
   return Response.json(data, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
 }
 
-function publicBoard(entries, id, bestScore) {
+function publicBoard(entries, id, bestScore, limit) {
   return {
     bestScore,
-    entries: entries.map(player => ({
+    entries: entries.slice(0, limit).map(player => ({
       score: player.score,
       isYou: player.id === id,
     })),
@@ -105,13 +105,13 @@ async function leaderboard(request, context, {
         store.get(boardKey, { type: 'json' }),
         playerKey ? store.get(playerKey, { type: 'json' }) : null,
       ]);
-      return json(publicBoard(entries ?? [], id, bestScore));
+      return json(publicBoard(entries ?? [], id, bestScore, limit));
     }
 
     const bestScore = await updateBlob(store, playerKey, null, current => Math.max(current ?? 0, score));
     // Always reconcile the ranking, including after a retry of a partially completed write.
     const entries = await updateBlob(store, boardKey, [], current => rankScore(current, id, bestScore, limit));
-    return json(publicBoard(entries, id, bestScore));
+    return json(publicBoard(entries, id, bestScore, limit));
   } catch (error) {
     console.error(`${storeName} storage error`, error.name);
     return json({ error: 'Leaderboard unavailable' }, 503, { 'Retry-After': '2' });

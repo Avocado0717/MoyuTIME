@@ -128,5 +128,57 @@
       "en": "Find the right amount of gum and blow today's biggest bubble."
     },
     "art": "bubble"
+  },
+  {
+    "id": "odd-color",
+    "href": "daily/odd-color/",
+    "title": {
+      "zh": "色差 60 秒",
+      "en": "60-Second Color Hunt"
+    },
+    "description": {
+      "zh": "找出不同的色块，看看 1 分钟内能闯过多少关。",
+      "en": "Spot the odd tile and see how many rounds you can clear in one minute."
+    },
+    "art": "odd-color"
+  },
+  {
+    "id": "order",
+    "href": "casual/order/",
+    "title": {
+      "zh": "点菜模拟器",
+      "en": "Menu Doodler"
+    },
+    "description": {
+      "zh": "挑家店，在纸菜单上画勾或写份数。",
+      "en": "Pick a restaurant, then tick dishes or jot down quantities."
+    },
+    "art": "order"
+  },
+  {
+    "id": "progress",
+    "href": "casual/progress/",
+    "title": {
+      "zh": "摸鱼进度条",
+      "en": "The Slacker's Progress Bar"
+    },
+    "description": {
+      "zh": "长按让进度条增长，老板看过来就松手。",
+      "en": "Hold to fill the bar, then release before the boss looks over."
+    },
+    "art": "progress"
+  },
+  {
+    "id": "beach",
+    "href": "casual/beach/",
+    "title": {
+      "zh": "沙滩画线",
+      "en": "Sand Scribbles"
+    },
+    "description": {
+      "zh": "在沙滩上随手画几笔，让海风慢慢带走。",
+      "en": "Draw in the sand, then let the sea breeze carry it away."
+    },
+    "art": "beach"
   }
 ]

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" data-en-content="Draw lines on a pixel-art beach and let the sea breeze slowly erase them." content="在像素风沙滩上画线，看海风把它们慢慢吹散。">
+  <title data-en="Sand Scribbles · Break Time">沙滩画线 · 摸鱼 TIME</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="beach.css">
+  <script src="../../language.js" defer></script>
+  <script src="../../play-count.js" defer></script>
+  <script src="beach.js" defer></script>
+</head>
+<body class="beach-page" data-game-id="beach">
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand site-brand" href="../../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
+      <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+    </div>
+  </header>
+
+  <main class="shell game-page beach-shell-page">
+    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" aria-label="当前位置"><a href="../../" data-en="Home">首页</a><span aria-hidden="true">/</span><a href="../" data-en="Quick Games">放松一下</a><span aria-hidden="true">/</span><span aria-current="page" data-en="Sand Scribbles">沙滩画线</span></nav>
+    <section class="intro beach-intro" aria-labelledby="page-title">
+      <div>
+        <p class="beach-kicker" data-en="A LITTLE BEACH BREAK">一点点海边时间</p>
+        <h1 id="page-title" data-en="Sand Scribbles">沙滩画线</h1>
+        <p class="task-description" id="beach-help" data-en="Draw with your finger. The wind will take care of the rest.">用手指在沙滩上画线，剩下的交给海风。</p>
+      </div>
+      <div class="wind-status" aria-live="polite"><span class="wind-spark" aria-hidden="true">✳</span><span id="wind-label" data-en="SEA BREEZE">海风轻轻</span><span id="wind-arrow" aria-hidden="true">↗</span></div>
+    </section>
+
+    <section class="beach-game" aria-label="沙滩画线游戏" data-en-aria-label="Beach drawing game">
+      <div class="scene-frame" id="beach-frame">
+        <canvas id="beach-canvas" aria-label="可以画线、放贝壳和脚印的像素沙滩" data-en-aria-label="Pixel beach. Draw lines, place shells and footprints." aria-describedby="beach-help"></canvas>
+        <div class="scene-note"><span class="note-dot"></span><span id="scene-hint" data-en="Touch the sand to begin">碰一碰沙滩</span></div>
+        <div class="pixel-sun" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="beach-toolbar" role="group" aria-label="沙滩工具" data-en-aria-label="Beach tools">
+        <div class="tool-list">
+          <button class="beach-tool is-selected" type="button" data-tool="draw" aria-pressed="true"><span class="tool-icon draw-icon" aria-hidden="true"></span><span data-en="Draw">画线</span></button>
+          <button class="beach-tool" type="button" data-tool="shell" aria-pressed="false"><span class="tool-icon shell-icon" aria-hidden="true"></span><span data-en="Shell">放贝壳</span></button>
+          <button class="beach-tool" type="button" data-tool="footprints" aria-pressed="false"><span class="tool-icon foot-icon" aria-hidden="true"></span><span data-en="Footprints">留脚印</span></button>
+        </div>
+        <div class="toolbar-end">
+          <span class="wind-caption"><span class="wind-tick" aria-hidden="true"></span><span data-en="wind is slowly erasing">风会慢慢吹散线条</span></span>
+          <button class="clear-beach" id="clear-beach" type="button"><span aria-hidden="true">↺</span><span data-en="Start fresh">重新开始</span></button>
+        </div>
+      </div>
+    </section>
+    <p class="beach-whisper" id="beach-whisper" role="status" aria-live="polite"><span aria-hidden="true">✦</span><span data-en="No score, no hurry. Just a little sand between your fingers.">没有分数，也不着急。只是指尖的一点沙子。</span></p>
+  </main>
+
+  <footer class="site-contact"><span data-en="Partnerships:">合作邮箱：</span><a href="mailto:yangyifei.guo@gmail.com">yangyifei.guo@gmail.com</a></footer>
+</body>
+</html>

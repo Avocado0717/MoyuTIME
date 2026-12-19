@@ -54,20 +54,36 @@
 .bubble-score strong { color: #283f38; font: 700 15px/1.1 var(--mono); }
 
 .bubble-leaderboard {
+  position: relative;
+  z-index: 2;
+  flex: 0 1 145px;
   min-width: 76px;
   max-width: 145px;
+  padding: 8px 10px;
+  border: 1px solid #fff;
+  border-radius: 12px;
+  background: #fafffff5;
+  box-shadow: 0 3px 12px #41685a12;
+  backdrop-filter: blur(10px);
   text-align: end;
-  text-shadow: 0 1px 3px #fafffc;
 }
 
 .bubble-leaderboard h2 { margin: 0; font-size: 12px; line-height: 1.25; }
 .bubble-leaderboard p { margin: 4px 0 0; font-size: 11px; }
 .bubble-leaderboard p:empty { margin: 0; }
 .bubble-leaderboard ol {
-  max-height: 194px;
+  max-height: 220px;
   overflow: auto;
   margin: 4px 0 0;
   pointer-events: auto;
+}
+
+.bubble-leaderboard .leaderboard-entry {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  min-width: 0;
+  gap: 4px;
+  padding-inline: 3px;
 }
 
 .bubble-scene {
@@ -251,7 +267,25 @@
 
 @media (max-width: 500px) {
   .bubble-stage { border-radius: 16px; }
-  .bubble-hud { inset: 10px 10px auto; }
+  .bubble-hud {
+    inset: 10px 10px auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  .bubble-scores { min-width: 0; }
+  .bubble-score > span:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .bubble-score { gap: 4px; padding-inline: 7px; }
+  .bubble-leaderboard { flex-basis: 132px; min-width: 116px; padding: 7px 8px; }
   .bubble-controls { grid-template-columns: auto minmax(0, 225px); padding: 0 10px 12px; }
   .bubble-input { justify-self: center; }
   .bubble-blow { gap: 5px; padding-inline: 7px; font-size: 13px; }
@@ -261,7 +295,9 @@
 @media (max-width: 370px) {
   .bubble-scores { display: grid; gap: 4px; padding-block: 6px; }
   .bubble-score + .bubble-score { border: 0; }
+  .bubble-score > span:not(:first-child) { display: none; }
   .bubble-blow-icon { display: none; }
+  .bubble-leaderboard { flex-basis: 108px; min-width: 102px; padding: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

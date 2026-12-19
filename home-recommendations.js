@@ -59,7 +59,21 @@
       const bubble = document.createElement('span');
       bubble.className = 'bubble-preview';
       art.append(bubble);
-    } else if (game.art !== 'betel' && game.art !== 'undercover' && game.art !== 'elevator') {
+    } else if (game.art === 'progress') {
+      const track = document.createElement('span');
+      track.className = 'progress-preview-track';
+      track.append(document.createElement('span'));
+      const eye = document.createElement('span');
+      eye.className = 'progress-preview-eye';
+      eye.textContent = '◉';
+      art.append(track, eye);
+    } else if (game.art === 'beach') {
+      const shell = document.createElement('span');
+      shell.className = 'beach-shell';
+      const crab = document.createElement('span');
+      crab.className = 'beach-crab';
+      art.append(shell, crab);
+    } else if (!['betel', 'undercover', 'elevator', 'order', 'odd-color'].includes(game.art)) {
       const icon = document.createElement('span');
       icon.className = 'recommend-icon';
       icon.textContent = Array.from(game.title?.zh ?? '?')[0];
