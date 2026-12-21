@@ -958,3 +958,25 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
     linear-gradient(35deg, #e4e3d8, #fffef7 54%, #e4e3d8);
   box-shadow: 2px 3px 3px #66705e2e;
 }
+
+.art-snake {
+  background:
+    linear-gradient(90deg, #a9be7428 1px, transparent 1px) 4px 4px / 9px 9px,
+    linear-gradient(#a9be7428 1px, transparent 1px) 4px 4px / 9px 9px,
+    #2a3e2c;
+}
+.art-snake::before, .art-snake::after { content: ""; position: absolute; }
+.art-snake::before {
+  inset: 21% 31% 17% 16%;
+  background: linear-gradient(180deg, #c5d879, #8ca855);
+  clip-path: polygon(69% 0, 100% 0, 100% 27%, 76% 27%, 76% 55%, 29% 55%, 29% 100%, 0 100%, 0 32%, 69% 32%);
+}
+.art-snake::after {
+  top: 49%;
+  left: 68%;
+  width: 18%;
+  aspect-ratio: 1;
+  background: #f57b5a;
+  box-shadow: 0 -4px 0 -2px #c8db7b, inset -3px -2px #cc4d3d;
+  border-radius: 38% 38% 45% 45%;
+}

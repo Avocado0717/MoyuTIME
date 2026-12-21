@@ -73,7 +73,7 @@
       const crab = document.createElement('span');
       crab.className = 'beach-crab';
       art.append(shell, crab);
-    } else if (!['betel', 'undercover', 'elevator', 'order', 'odd-color'].includes(game.art)) {
+    } else if (!['betel', 'undercover', 'elevator', 'order', 'odd-color', 'snake'].includes(game.art)) {
       const icon = document.createElement('span');
       icon.className = 'recommend-icon';
       icon.textContent = Array.from(game.title?.zh ?? '?')[0];

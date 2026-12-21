@@ -14,9 +14,13 @@
   border-radius: 20px;
   background: #eae1fb;
   color: var(--flight-ink);
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
-.flight-board[data-state="over"] { cursor: pointer; touch-action: manipulation; }
+.flight-board[data-state="over"] { cursor: pointer; }
 
 .flight-control {
   touch-action: none;
@@ -117,6 +121,7 @@
 }
 
 .flight-avatar-tile img { width: 64px; height: 52px; object-fit: contain; }
+.flight-avatar-tile img { -webkit-user-drag: none; }
 .flight-avatar:hover .flight-avatar-tile { background: #f3ebfc; }
 .flight-avatar input:checked + .flight-avatar-tile { border-color: var(--flight-accent); background: #f1e7ff; box-shadow: inset 0 0 0 1px var(--flight-accent); }
 .flight-avatar input:focus-visible + .flight-avatar-tile { outline: 2px solid #624392; outline-offset: 3px; }

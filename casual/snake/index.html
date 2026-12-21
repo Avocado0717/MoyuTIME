@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="这回你是苹果。看准蛇头，躲过扑咬，看看你能撑多久。" data-en-content="The apple gets a turn in Reverse Snake. Dodge the hungry snake and see how long you can last.">
+  <title data-en="Reverse Snake · Break Time">蛇吃贪 · 摸鱼 TIME</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="snake.css">
+  <script src="../../language.js" defer></script>
+  <script src="../../play-count.js" defer></script>
+  <script src="../../game-leaderboard.js" defer></script>
+  <script type="module" src="snake.mjs"></script>
+</head>
+<body class="snake-page" data-game-id="snake">
+  <header class="site-header">
+    <div class="snake-shell header-inner">
+      <a class="brand site-brand" href="../../" aria-label="摸鱼 TIME 首页" data-en-aria-label="Break Time home"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
+      <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+    </div>
+  </header>
+
+  <main class="snake-shell">
+    <nav class="breadcrumb" aria-label="当前位置" data-en-aria-label="Breadcrumb"><a href="../../" data-en="Home">首页</a><span aria-hidden="true">/</span><a href="../" data-en="Quick Games">放松一下</a><span aria-hidden="true">/</span><span aria-current="page" data-en="Reverse Snake">蛇吃贪</span></nav>
+
+    <section class="snake-intro" aria-labelledby="page-title">
+      <h1 id="page-title" data-en="Reverse Snake">蛇吃贪</h1>
+      <p data-en="This time, you’re the apple. Keep an eye on the snake and try not to get eaten.">这回你是苹果。盯着蛇头，别被一口吃掉。</p>
+    </section>
+
+    <div class="snake-layout">
+      <section class="snake-cabinet" aria-label="游戏" data-en-aria-label="Game" data-mode="ready">
+        <div class="snake-hud">
+          <dl class="snake-scores">
+            <div><dt data-en="Score">得分</dt><dd id="snake-score">000</dd></div>
+            <div><dt data-en="Best">最高分</dt><dd id="snake-best">000</dd></div>
+            <div><dt data-en="Close calls">惊险闪避</dt><dd id="snake-dodges">0</dd></div>
+          </dl>
+          <div class="snake-tools">
+            <button class="snake-pause" id="snake-pause" type="button" aria-label="暂停" data-en-aria-label="Pause" disabled><span aria-hidden="true" class="snake-pause-icon"></span><span class="snake-pause-label" data-en="Pause">暂停</span></button>
+            <aside class="snake-leaderboard" aria-labelledby="snake-leaderboard-title">
+              <h2 id="snake-leaderboard-title" data-en="Global Top 3">在线总榜</h2>
+              <ol id="snake-leaderboard-entries" class="leaderboard-list" role="list"></ol>
+              <p id="snake-leaderboard-status" role="status"></p>
+            </aside>
+          </div>
+        </div>
+        <div class="snake-screen">
+          <canvas id="snake-board" width="840" height="588" aria-label="蛇吃贪棋盘" data-en-aria-label="Reverse Snake board" aria-describedby="snake-controls snake-swipe-help"></canvas>
+          <div class="snake-overlay" id="snake-overlay">
+            <div class="snake-overlay-card">
+              <strong id="snake-overlay-title" hidden></strong>
+              <p id="snake-overlay-details" hidden></p>
+              <button id="snake-play" class="snake-play" type="button"><span id="snake-play-label" data-en="Start game">开始游戏</span><span class="snake-play-icon" aria-hidden="true"></span></button>
+            </div>
+          </div>
+        </div>
+        <div class="snake-statusbar">
+          <p id="snake-status" role="status" aria-atomic="true" data-state="ready" data-en="Ready">等待开始</p>
+          <span class="snake-shortcut" data-en="Space to start / pause">空格键开始 / 暂停</span>
+          <span id="snake-swipe-help" data-en="Swipe to move. Keep your finger down to keep going.">滑一下走一格，滑完不松手就继续走。</span>
+        </div>
+      </section>
+
+      <aside class="snake-sidebar" aria-label="操作与规则" data-en-aria-label="Controls and rules">
+        <section class="snake-panel snake-keyboard-controls" aria-labelledby="snake-controls-title">
+          <h2 id="snake-controls-title" data-en="Controls">操作</h2>
+          <p id="snake-controls" data-en="Arrow keys or WASD to move">方向键或 WASD 移动</p>
+          <div class="snake-pad" role="group" aria-label="方向键" data-en-aria-label="Directional controls">
+            <button type="button" data-direction="up" aria-label="上移" data-en-aria-label="Move up">↑</button>
+            <button type="button" data-direction="left" aria-label="左移" data-en-aria-label="Move left">←</button>
+            <button type="button" data-direction="down" aria-label="下移" data-en-aria-label="Move down">↓</button>
+            <button type="button" data-direction="right" aria-label="右移" data-en-aria-label="Move right">→</button>
+          </div>
+        </section>
+
+        <section class="snake-panel snake-rules" aria-labelledby="snake-rules-title">
+          <h2 id="snake-rules-title" data-en="How to survive">生存指南</h2>
+          <ul>
+            <li><span class="snake-rule-icon rule-warning" aria-hidden="true">»</span><div><strong data-en="Watch the red tiles">红格预警</strong><p data-en="After half a second, the snake lunges two tiles along the marked path.">半秒后，蛇会沿红格直扑两格。</p></div></li>
+            <li><span class="snake-rule-icon rule-dodge" aria-hidden="true">+</span><div><strong data-en="Close call +30">惊险闪避 +30</strong><p data-en="If a tile turns red under you, slip away at the last moment for bonus points.">脚下变红时，等蛇快扑过来再闪开，就能拿到加分。</p></div></li>
+            <li><span class="snake-rule-icon rule-fruit" aria-hidden="true"></span><div><strong data-en="Watch the snake’s tail">小心蛇身</strong><p data-en="Each yellow fruit makes the snake longer, leaving you less room to escape.">蛇每吃一颗黄果就会长一截，留给你的路也更少。</p></div></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-contact">
+    <span data-en="Partnerships:">合作邮箱：</span>
+    <a href="mailto:yangyifei.guo@gmail.com">yangyifei.guo@gmail.com</a>
+  </footer>
+</body>
+</html>

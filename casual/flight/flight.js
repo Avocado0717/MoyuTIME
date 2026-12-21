@@ -501,6 +501,7 @@
     if (state === 'ready') paint();
   });
   startButton.addEventListener('click', startOrResume);
+  board.addEventListener('contextmenu', event => event.preventDefault());
   board.addEventListener('click', (event) => {
     if (state === 'over' && !event.target.closest('button, fieldset')) startOrResume();
   });

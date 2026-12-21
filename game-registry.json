@@ -1,5 +1,18 @@
 [
   {
+    "id": "snake",
+    "href": "casual/snake/",
+    "title": {
+      "zh": "蛇吃贪",
+      "en": "Reverse Snake"
+    },
+    "description": {
+      "zh": "这回你是苹果。引蛇扑过来，最后一刻再闪开。",
+      "en": "You’re the apple. Bait the snake, then dodge at the last second."
+    },
+    "art": "snake"
+  },
+  {
     "id": "elevator",
     "href": "casual/elevator/",
     "title": {

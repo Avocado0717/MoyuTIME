@@ -6,6 +6,7 @@ const siteFiles = [
   'index.html',
   'style.css',
   'game.js',
+  'game-leaderboard.js',
   'language.js',
   'play-count.js',
   'home-recommendations.js',
