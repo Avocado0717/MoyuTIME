@@ -476,7 +476,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
   scale: 1;
 }
 .art-flight > img,
-.art-smoke > img {
+.art-smoke > img,
+.art-woodpecker > img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -491,8 +492,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
 .home-card:hover .art-flight > img,
 .catalog-card:hover .art-flight > img,
 .home-card:hover .art-smoke > img,
-.catalog-card:hover .art-smoke > img {
+.catalog-card:hover .art-smoke > img,
+.home-card:hover .art-woodpecker > img,
+.catalog-card:hover .art-woodpecker > img {
   transform: scale(1.04);
+}
+.art-woodpecker {
+  background: #8cd3ff;
 }
 .card-body {
   display: flex;

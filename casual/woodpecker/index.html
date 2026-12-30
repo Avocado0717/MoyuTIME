@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="description" data-en-content="Tap to make the woodpecker peck out a bug — upload any photo, circle the part you want, watch it get clamped in the beak, and share the snapshot in one click." content="连点操作 3D 啄木鸟啄树啄出虫子，上传照片还能自由圈出想要的区域替换虫子，定格展示并一键截图分享。">
+  <title data-en="Woodpecker · Break Time">啄木鸟啄树 · 摸鱼 TIME</title>
+  <link rel="stylesheet" href="../../shared/3d/shell.css">
+  <link rel="stylesheet" href="woodpecker.css">
+  <script src="../../language.js" defer></script>
+  <script src="../../play-count.js" defer></script>
+  <script type="module" src="woodpecker.mjs"></script>
+</head>
+<body class="woodpecker-page" data-game-id="woodpecker">
+  <main class="moyu-game woodpecker-game" data-phase="loading" data-state="pecking">
+    <div id="woodpecker-board" class="moyu-game-stage" role="application" tabindex="0" aria-label="啄木鸟啄树：连续点击啄树" data-en-aria-label="Woodpecker: Tap repeatedly to peck the tree"></div>
+
+    <!-- Language switcher in unified top-right position -->
+    <div class="lang-switch moyu-game-lang" data-language-select>
+      <button class="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言" data-en-aria-label="Language">
+        <span class="lang-label">简体中文</span>
+        <svg class="lang-caret" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5"/></svg>
+      </button>
+      <div class="lang-menu" role="menu" hidden>
+        <button class="lang-option is-selected" type="button" role="menuitemradio" data-lang="zh-CN" aria-checked="true">简体中文</button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button>
+      </div>
+    </div>
+
+    <!-- Minimal floating HUD during gameplay (no top-left progress bar) -->
+    <div class="moyu-game-hud woodpecker-hud" aria-live="off">
+      <div class="moyu-hud-actions">
+        <button id="game-mute-btn" class="moyu-hud-icon" type="button" aria-label="声音" data-en-aria-label="Sound" aria-pressed="false">🔊</button>
+        <button id="game-pause-btn" class="moyu-hud-icon" type="button" aria-label="暂停" data-en-aria-label="Pause" hidden>⏸</button>
+      </div>
+    </div>
+
+    <!-- Icon-Only Bottom Dock: Replay / Upload Photo / Home always visible; Share & X appear when frozen on catch! -->
+    <div class="woodpecker-bottom-ui">
+      <div id="woodpecker-paste-cue" class="woodpecker-paste-cue" role="status" aria-live="polite" hidden></div>
+      <div class="woodpecker-dock">
+        <input id="woodpecker-photo-input" type="file" accept="image/*" hidden>
+
+        <!-- Always visible: Replay -->
+        <button id="game-retry-btn" class="moyu-cta is-icon woodpecker-dock-btn is-replay" type="button" aria-label="重玩一次" data-en-aria-label="Play Again">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+
+        <!-- Always visible: Upload / Swap Bug Photo (stays clean camera icon, never overwritten by photo) -->
+        <div class="woodpecker-photo-group">
+          <button id="woodpecker-upload-btn" class="moyu-cta is-icon woodpecker-dock-btn is-upload" type="button" aria-label="上传照片替换虫子" data-en-aria-label="Upload photo for bug">
+            <svg class="woodpecker-upload-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h2l1.4-2h4.2l1.4 2h2A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z"/>
+              <circle cx="12" cy="13" r="3.4"/>
+            </svg>
+          </button>
+          <button id="woodpecker-clear-photo-btn" class="woodpecker-clear-btn" type="button" aria-label="恢复默认虫子" data-en-aria-label="Reset to default bug" hidden>✕</button>
+        </div>
+
+        <!-- Settled-only: One-Click Auto-Screenshot Share -->
+        <button id="woodpecker-combo-share-btn" class="moyu-cta is-icon woodpecker-dock-btn is-settled-only" type="button" aria-label="一键截图分享" data-en-aria-label="Share Snapshot" hidden>
+          <svg class="moyu-icon-main" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/>
+            <polyline points="16 6 12 2 8 6"/>
+            <line x1="12" y1="2" x2="12" y2="15"/>
+          </svg>
+          <svg class="moyu-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 13l4 4L19 7"/>
+          </svg>
+        </button>
+
+        <!-- Settled-only: Share on X (auto-captures screenshot to clipboard + opens X post with caption) -->
+        <button id="game-share-btn" class="moyu-cta is-icon woodpecker-dock-btn is-settled-only" type="button" data-share-mode="x" aria-label="分享到 X" data-en-aria-label="Share on X" hidden>
+          <svg class="moyu-icon-main" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <svg class="moyu-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 13l4 4L19 7"/>
+          </svg>
+        </button>
+
+        <!-- Always visible: Home -->
+        <a class="moyu-cta is-icon woodpecker-dock-btn" href="../../" aria-label="退回主页面" data-en-aria-label="Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"/>
+            <path d="M5.5 9.5V20h13V9.5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- 1. Loading Splash Screen (auto-enters gameplay when ready) -->
+    <section id="game-splash" class="moyu-overlay is-splash" aria-labelledby="woodpecker-splash-title">
+      <div class="moyu-card">
+        <div class="woodpecker-splash-cover" aria-hidden="true">
+          <img src="cover.webp" alt="" width="144" height="144">
+        </div>
+        <h1 id="woodpecker-splash-title" class="moyu-card-title" data-en="Woodpecker">啄木鸟啄树</h1>
+        <div id="game-loading" class="moyu-loader" role="status">
+          <div class="moyu-loader-track"><div class="moyu-loader-bar"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Minimal Pause Overlay -->
+    <section id="game-pause-overlay" class="moyu-overlay" aria-label="暂停" data-en-aria-label="Paused" hidden>
+      <div class="moyu-card">
+        <div class="moyu-actions-inline is-icon-row">
+          <button id="game-resume-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="继续" data-en-aria-label="Resume">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7.5 5.25 19.25 12 7.5 18.75z"/>
+            </svg>
+          </button>
+          <button id="game-pause-restart-btn" class="moyu-cta is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5"/>
+              <path d="M5.5 9.5V20h13V9.5"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Freehand Lasso / Circle Photo Cropper Overlay (icon-only controls) -->
+    <section id="woodpecker-crop-overlay" class="moyu-overlay woodpecker-crop-overlay" aria-label="圈选照片区域" data-en-aria-label="Circle photo region" hidden>
+      <div class="moyu-card woodpecker-crop-card">
+        <div class="woodpecker-crop-stage">
+          <canvas id="woodpecker-crop-canvas" class="woodpecker-crop-canvas" aria-label="在照片上自由画圈选择区域" data-en-aria-label="Draw a circle on the photo to select the region"></canvas>
+          <div id="woodpecker-crop-cue" class="woodpecker-crop-cue" aria-hidden="true">
+            <svg viewBox="0 0 88 88" fill="none">
+              <ellipse cx="44" cy="44" rx="28" ry="24" stroke="#ffd166" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+              <path d="M62 56l12 12" stroke="#fffdf8" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="60" cy="54" r="5" fill="#ffd166" stroke="#16202e" stroke-width="2.2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="moyu-actions-inline is-icon-row woodpecker-crop-actions">
+          <button id="woodpecker-crop-cancel" class="moyu-cta is-icon" type="button" aria-label="取消" data-en-aria-label="Cancel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+          <button id="woodpecker-crop-reset" class="moyu-cta is-icon" type="button" aria-label="重新圈选" data-en-aria-label="Reset selection">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+          <button id="woodpecker-crop-confirm" class="moyu-cta is-primary is-icon" type="button" aria-label="确认使用" data-en-aria-label="Confirm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 13l4 4L19 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

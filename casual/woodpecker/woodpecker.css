@@ -1,0 +1,306 @@
+/* Woodpecker (啄木鸟啄树) minimalist toy theme layered on shared/3d/shell.css */
+
+.woodpecker-game {
+  --mg-ink: #16202e;
+  --mg-paper: #fffdf8;
+  --mg-border: #16202e;
+  --mg-accent: #ffd166;
+  --mg-accent-shadow: #c28717;
+  background: #d9f0ff;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.woodpecker-game .moyu-game-stage {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.woodpecker-game[data-phase="over"] .moyu-game-stage {
+  cursor: default;
+}
+
+.woodpecker-game[data-cover="true"] .moyu-game-hud,
+.woodpecker-game[data-cover="true"] .moyu-game-lang,
+.woodpecker-game[data-cover="true"] .woodpecker-bottom-ui,
+.woodpecker-game[data-cover="true"] .moyu-overlay {
+  display: none !important;
+}
+
+.woodpecker-game .moyu-cta.is-icon.is-primary:hover {
+  background: #ffdc85;
+}
+
+.woodpecker-game .moyu-cta[data-copied="true"] {
+  background: #16202e;
+  color: #ffd166;
+}
+
+/* Top HUD aligned right (no top-left progress bar) */
+.woodpecker-hud {
+  justify-content: flex-end;
+}
+
+/* Splash cover art */
+.woodpecker-splash-cover {
+  width: 132px;
+  height: 132px;
+  border-radius: 20px;
+  border: 2.5px solid var(--mg-border);
+  overflow: hidden;
+  background: #d9f0ff;
+  box-shadow: 0 4px 0 rgba(22, 32, 46, 0.22);
+  animation: woodpeckerFloat 2.4s ease-in-out infinite;
+}
+
+.woodpecker-splash-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+
+@keyframes woodpeckerFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Icon-only bottom floating dock (visible during both playing and frozen settled state) */
+.woodpecker-bottom-ui {
+  position: absolute;
+  left: 50%;
+  bottom: max(20px, calc(14px + env(safe-area-inset-bottom, 0px)));
+  transform: translateX(-50%);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.woodpecker-paste-cue {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--mg-border);
+  background: #16202e;
+  color: #ffd166;
+  font: 900 12.5px/1 var(--mg-mono);
+  letter-spacing: 0.02em;
+  box-shadow: 0 3px 0 rgba(22, 32, 46, 0.26);
+  white-space: nowrap;
+  animation: dockPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.woodpecker-paste-cue[hidden] {
+  display: none;
+}
+
+.woodpecker-game[data-phase="loading"] .woodpecker-bottom-ui,
+.woodpecker-game[data-phase="ready"] .woodpecker-bottom-ui,
+.woodpecker-game[data-phase="paused"] .woodpecker-bottom-ui {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.woodpecker-dock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.woodpecker-photo-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.woodpecker-dock-btn {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  min-height: 52px;
+  padding: 0;
+  border-radius: 14px;
+  flex: none;
+}
+
+.woodpecker-dock-btn[hidden] {
+  display: none;
+}
+
+.woodpecker-dock-btn svg {
+  width: 23px;
+  height: 23px;
+  display: block;
+}
+
+/* Checkmark swap on share buttons (matches shared shell X button) */
+.woodpecker-dock-btn .moyu-icon-check {
+  display: none;
+}
+
+.woodpecker-dock-btn[data-copied="true"] .moyu-icon-main {
+  display: none;
+}
+
+.woodpecker-dock-btn[data-copied="true"] .moyu-icon-check {
+  display: block;
+}
+
+/* Highlight Upload while playing, highlight Replay once caught & settled */
+.woodpecker-game[data-phase="playing"] .woodpecker-dock-btn.is-upload {
+  background: #ffd166;
+  box-shadow: 0 4px 0 #c28717;
+}
+
+.woodpecker-game[data-phase="playing"] .woodpecker-dock-btn.is-upload:hover {
+  background: #ffdc85;
+}
+
+.woodpecker-game[data-phase="over"] .woodpecker-dock-btn.is-replay {
+  background: #ffd166;
+  box-shadow: 0 4px 0 #c28717;
+}
+
+.woodpecker-game[data-phase="over"] .woodpecker-dock-btn.is-replay:hover {
+  background: #ffdc85;
+}
+
+.woodpecker-clear-btn {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--mg-border);
+  background: #ff6b6b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 2px 0 rgba(22, 32, 46, 0.24);
+  z-index: 2;
+}
+
+.woodpecker-clear-btn[hidden] {
+  display: none;
+}
+
+/* Subtle pop-in for settled action buttons */
+.woodpecker-game[data-phase="over"] .woodpecker-dock-btn.is-settled-only {
+  animation: dockPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dockPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Freehand Lasso / Circle Photo Cropper Overlay */
+.woodpecker-crop-overlay {
+  z-index: 30;
+}
+
+.woodpecker-crop-card {
+  width: min(92vw, 400px);
+  padding: 16px;
+  gap: 14px;
+}
+
+.woodpecker-crop-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: min(62dvh, 368px);
+  border-radius: 16px;
+  border: 2.5px solid var(--mg-border);
+  background: #16202e;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.woodpecker-crop-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.woodpecker-crop-cue {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0.92;
+  animation: cropCuePulse 1.8s ease-in-out infinite;
+}
+
+.woodpecker-crop-cue svg {
+  width: 88px;
+  height: 88px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+}
+
+.woodpecker-crop-cue[hidden] {
+  display: none;
+}
+
+@keyframes cropCuePulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.72; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+.woodpecker-crop-actions {
+  grid-template-columns: 1fr 1fr 1.4fr;
+}
+
+@media (max-width: 420px) {
+  .woodpecker-dock {
+    gap: 8px;
+  }
+
+  .woodpecker-dock-btn {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  .woodpecker-dock-btn svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .woodpecker-crop-card {
+    padding: 12px;
+    gap: 12px;
+  }
+}
