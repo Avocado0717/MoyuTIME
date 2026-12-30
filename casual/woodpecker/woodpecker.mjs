@@ -626,7 +626,46 @@ async function executeOneClickPhotoShare() {
  * browsers don't block the popup; the screenshot PNG is copied to the clipboard in parallel
  * (ClipboardItem accepts a Promise<Blob>) so it can be pasted into the post.
  */
+/**
+ * Mobile (touch + Web Share Level 2 files): open the native share sheet so the screenshot is
+ * attached as a real image to the X post (user picks X in the sheet). Desktop: jump to X directly.
+ */
+async function shareXViaNativeSheet() {
+  const snapshot = await captureCurrentSnapshot();
+  const fullText = `${buildShareCaption()}\n${shareUrl()}`;
+  try {
+    if (snapshot?.file && navigator.canShare({ files: [snapshot.file] })) {
+      await navigator.share({
+        files: [snapshot.file],
+        title: translate('啄啄乐 · 摸鱼 TIME', 'Peck Peck · Break Time'),
+        text: fullText,
+      });
+      flashButtonCheck(xShareBtn, (id) => { xShareResetTimer = id; }, xShareResetTimer);
+      return true;
+    }
+  } catch (err) {
+    if (err?.name === 'AbortError') return true;
+  }
+  return false;
+}
+
+function canNativeShareFiles() {
+  return isTouchDevice()
+    && typeof navigator.share === 'function'
+    && typeof navigator.canShare === 'function';
+}
+
 function executeXShareWithScreenshot() {
+  if (canNativeShareFiles()) {
+    shareXViaNativeSheet().then((handled) => {
+      if (!handled) jumpToXComposer();
+    });
+    return;
+  }
+  jumpToXComposer();
+}
+
+function jumpToXComposer() {
   const caption = buildShareCaption();
   const url = shareUrl();
   const intentUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(caption)}&url=${encodeURIComponent(url)}`;
