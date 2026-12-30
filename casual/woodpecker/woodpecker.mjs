@@ -39,10 +39,23 @@ function isEnglish() {
 }
 
 /**
- * Zero-asset procedural Web Audio wood-pecking & cartoon bug SFX.
+ * Zero-asset procedural Web Audio solid-hardwood pecking & cartoon bug SFX.
  */
 function createWoodpeckerAudio() {
   let ctx = null;
+  let noiseBuf = null;
+  let driveCurve = null;
+  let limiterCurve = null;
+
+  function makeTanhCurve(amount) {
+    const n = 512;
+    const curve = new Float32Array(n);
+    for (let i = 0; i < n; i += 1) {
+      const x = (i * 2) / (n - 1) - 1;
+      curve[i] = Math.tanh(x * amount);
+    }
+    return curve;
+  }
 
   function ensureCtx() {
     if (sfx.isMuted()) return null;
@@ -54,41 +67,100 @@ function createWoodpeckerAudio() {
     if (ctx.state === 'suspended') {
       ctx.resume().catch(() => {});
     }
+    if (!noiseBuf) {
+      const len = Math.floor(ctx.sampleRate * 0.14);
+      noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i += 1) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      driveCurve = makeTanhCurve(1.65);
+      limiterCurve = makeTanhCurve(1.35);
+    }
     return ctx;
   }
 
+  // Style C: Solid Hardwood Thump — deep sub-kick punch + saturated hardwood body + splinter crack
   function playPeck(progress = 0) {
     const c = ensureCtx();
     if (!c) return;
     const now = c.currentTime;
+    const jitter = (Math.random() - 0.5) * 10;
 
-    const baseFreq = 285 + progress * 175 + (Math.random() - 0.5) * 35;
-    const osc = c.createOscillator();
-    const gain = c.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(baseFreq * 1.48, now);
-    osc.frequency.exponentialRampToValueAtTime(baseFreq, now + 0.045);
+    const bus = c.createWaveShaper();
+    bus.curve = limiterCurve;
+    const master = c.createGain();
+    master.gain.setValueAtTime(0.92, now);
+    bus.connect(master);
+    master.connect(c.destination);
 
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.24, now + 0.006);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+    // 1. Deep punchy sub-thud (130Hz -> 44Hz)
+    const sub = c.createOscillator();
+    const subGain = c.createGain();
+    sub.type = 'sine';
+    sub.frequency.setValueAtTime(132 + jitter * 0.5, now);
+    sub.frequency.exponentialRampToValueAtTime(44, now + 0.058);
+    subGain.gain.setValueAtTime(0.001, now);
+    subGain.gain.linearRampToValueAtTime(0.72, now + 0.0025);
+    subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+    sub.connect(subGain);
+    subGain.connect(bus);
+    sub.start(now);
+    sub.stop(now + 0.15);
 
-    osc.connect(gain);
-    gain.connect(c.destination);
-    osc.start(now);
-    osc.stop(now + 0.085);
+    // 2. Dense saturated hardwood body (250Hz -> 155..183Hz)
+    const body = c.createOscillator();
+    const bodyDrive = c.createWaveShaper();
+    bodyDrive.curve = driveCurve;
+    const bodyGain = c.createGain();
+    body.type = 'sine';
+    const bodyEnd = 155 + progress * 28 + jitter;
+    body.frequency.setValueAtTime(bodyEnd + 95, now);
+    body.frequency.exponentialRampToValueAtTime(bodyEnd, now + 0.026);
+    bodyGain.gain.setValueAtTime(0.001, now);
+    bodyGain.gain.linearRampToValueAtTime(0.36, now + 0.002);
+    bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.078);
+    body.connect(bodyDrive);
+    bodyDrive.connect(bodyGain);
+    bodyGain.connect(bus);
+    body.start(now);
+    body.stop(now + 0.085);
 
-    const snap = c.createOscillator();
+    // 3. Wood splinter mid-band crack (~980Hz)
+    const splinterSrc = c.createBufferSource();
+    splinterSrc.buffer = noiseBuf;
+    const splinterFilter = c.createBiquadFilter();
+    splinterFilter.type = 'bandpass';
+    splinterFilter.frequency.setValueAtTime(980 + progress * 180 + jitter * 4, now);
+    splinterFilter.Q.setValueAtTime(1.4, now);
+    const splinterGain = c.createGain();
+    splinterGain.gain.setValueAtTime(0.46, now);
+    splinterGain.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
+    splinterSrc.connect(splinterFilter);
+    splinterFilter.connect(splinterGain);
+    splinterGain.connect(bus);
+    splinterSrc.start(now);
+    splinterSrc.stop(now + 0.055);
+
+    // 4. Crisp beak-on-bark transient snap (~2600Hz)
+    const snapSrc = c.createBufferSource();
+    snapSrc.buffer = noiseBuf;
+    const snapFilter = c.createBiquadFilter();
+    snapFilter.type = 'bandpass';
+    snapFilter.frequency.setValueAtTime(2600 + jitter * 12, now);
+    snapFilter.Q.setValueAtTime(2.0, now);
     const snapGain = c.createGain();
-    snap.type = 'sine';
-    snap.frequency.setValueAtTime(baseFreq * 3.1, now);
-    snap.frequency.exponentialRampToValueAtTime(baseFreq * 1.8, now + 0.028);
-    snapGain.gain.setValueAtTime(0.09, now);
-    snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
-    snap.connect(snapGain);
-    snapGain.connect(c.destination);
-    snap.start(now);
-    snap.stop(now + 0.04);
+    snapGain.gain.setValueAtTime(0.30, now);
+    snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
+    snapSrc.connect(snapFilter);
+    snapFilter.connect(snapGain);
+    snapGain.connect(bus);
+    snapSrc.start(now);
+    snapSrc.stop(now + 0.024);
+
+    if (typeof navigator.vibrate === 'function') {
+      try { navigator.vibrate(18); } catch {}
+    }
   }
 
   function playPopExtract() {
@@ -96,22 +168,123 @@ function createWoodpeckerAudio() {
     if (!c) return;
     const now = c.currentTime;
 
-    const osc = c.createOscillator();
-    const gain = c.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(220, now);
-    osc.frequency.exponentialRampToValueAtTime(760, now + 0.09);
-    osc.frequency.exponentialRampToValueAtTime(520, now + 0.16);
-    osc.frequency.exponentialRampToValueAtTime(880, now + 0.25);
+    const bus = c.createWaveShaper();
+    bus.curve = limiterCurve;
+    const master = c.createGain();
+    master.gain.setValueAtTime(0.88, now);
+    bus.connect(master);
+    master.connect(c.destination);
 
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.26, now + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.29);
+    // 1. Deep final hardwood thump + cork-pop extraction ("咚-啵!")
+    const thump = c.createOscillator();
+    const thumpGain = c.createGain();
+    thump.type = 'sine';
+    thump.frequency.setValueAtTime(145, now);
+    thump.frequency.exponentialRampToValueAtTime(46, now + 0.075);
+    thumpGain.gain.setValueAtTime(0.001, now);
+    thumpGain.gain.linearRampToValueAtTime(0.68, now + 0.003);
+    thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+    thump.connect(thumpGain);
+    thumpGain.connect(bus);
+    thump.start(now);
+    thump.stop(now + 0.16);
 
-    osc.connect(gain);
-    gain.connect(c.destination);
-    osc.start(now);
-    osc.stop(now + 0.31);
+    const pop = c.createOscillator();
+    const popGain = c.createGain();
+    pop.type = 'sine';
+    pop.frequency.setValueAtTime(240, now + 0.02);
+    pop.frequency.exponentialRampToValueAtTime(920, now + 0.11);
+    popGain.gain.setValueAtTime(0.001, now + 0.02);
+    popGain.gain.linearRampToValueAtTime(0.32, now + 0.035);
+    popGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+    pop.connect(popGain);
+    popGain.connect(bus);
+    pop.start(now + 0.02);
+    pop.stop(now + 0.15);
+
+    // 2. Quirky triumphant wooden marimba + bright brassy catch fanfare!
+    // Melody: G4 -> C5 -> E5 -> G5 (bouncy syncopated) -> C6 (triumphant hold with chord!)
+    const melody = [
+      { t: 0.14, f: 392.00, dur: 0.11, vol: 0.28 },
+      { t: 0.24, f: 523.25, dur: 0.11, vol: 0.30 },
+      { t: 0.34, f: 659.25, dur: 0.11, vol: 0.32 },
+      { t: 0.45, f: 783.99, dur: 0.13, vol: 0.34 },
+      { t: 0.59, f: 1046.50, dur: 0.48, vol: 0.36, shimmer: true },
+    ];
+    for (const note of melody) {
+      const t0 = now + note.t;
+      // Warm wooden marimba lead
+      const lead = c.createOscillator();
+      const leadGain = c.createGain();
+      lead.type = 'triangle';
+      lead.frequency.setValueAtTime(note.f, t0);
+      leadGain.gain.setValueAtTime(0.001, t0);
+      leadGain.gain.linearRampToValueAtTime(note.vol, t0 + 0.01);
+      leadGain.gain.exponentialRampToValueAtTime(0.001, t0 + note.dur);
+      lead.connect(leadGain);
+      leadGain.connect(bus);
+      lead.start(t0);
+      lead.stop(t0 + note.dur + 0.02);
+
+      // Bright brassy overtone (2nd harmonic sawtooth through warm lowpass)
+      const over = c.createOscillator();
+      const overFilter = c.createBiquadFilter();
+      overFilter.type = 'lowpass';
+      overFilter.frequency.setValueAtTime(note.shimmer ? 3600 : 2400, t0);
+      const overGain = c.createGain();
+      over.type = 'sawtooth';
+      over.frequency.setValueAtTime(note.f, t0);
+      overGain.gain.setValueAtTime(0.001, t0);
+      overGain.gain.linearRampToValueAtTime(note.vol * 0.28, t0 + 0.012);
+      overGain.gain.exponentialRampToValueAtTime(0.001, t0 + note.dur * 0.85);
+      over.connect(overFilter);
+      overFilter.connect(overGain);
+      overGain.connect(bus);
+      over.start(t0);
+      over.stop(t0 + note.dur + 0.02);
+    }
+
+    // 3. Final C-major chord bloom (E5 + G5) + punchy bass landing (C3 -> C2)
+    const chordStart = now + 0.59;
+    for (const cf of [659.25, 783.99]) {
+      const ch = c.createOscillator();
+      const chGain = c.createGain();
+      ch.type = 'triangle';
+      ch.frequency.setValueAtTime(cf, chordStart);
+      chGain.gain.setValueAtTime(0.001, chordStart);
+      chGain.gain.linearRampToValueAtTime(0.18, chordStart + 0.016);
+      chGain.gain.exponentialRampToValueAtTime(0.001, chordStart + 0.46);
+      ch.connect(chGain);
+      chGain.connect(bus);
+      ch.start(chordStart);
+      ch.stop(chordStart + 0.48);
+    }
+
+    // Bouncy bass notes under the fanfare (G2 -> C3)
+    const bassNotes = [
+      { t: 0.14, f: 98.00, dur: 0.20, vol: 0.34 },
+      { t: 0.34, f: 110.00, dur: 0.18, vol: 0.32 },
+      { t: 0.59, f: 130.81, dur: 0.44, vol: 0.42 },
+    ];
+    for (const bn of bassNotes) {
+      const bt = now + bn.t;
+      const b = c.createOscillator();
+      const bg = c.createGain();
+      b.type = 'sine';
+      b.frequency.setValueAtTime(bn.f * 1.08, bt);
+      b.frequency.exponentialRampToValueAtTime(bn.f, bt + 0.03);
+      bg.gain.setValueAtTime(0.001, bt);
+      bg.gain.linearRampToValueAtTime(bn.vol, bt + 0.008);
+      bg.gain.exponentialRampToValueAtTime(0.001, bt + bn.dur);
+      b.connect(bg);
+      bg.connect(bus);
+      b.start(bt);
+      b.stop(bt + bn.dur + 0.02);
+    }
+
+    if (typeof navigator.vibrate === 'function') {
+      try { navigator.vibrate([24, 30, 40]); } catch {}
+    }
   }
 
   function playBugSqueak() {

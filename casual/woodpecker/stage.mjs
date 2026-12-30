@@ -814,30 +814,36 @@ export function createWoodpeckerStage(container, { coverMode = false } = {}) {
   const activeBug = buildPhotoBug(THREE, activeBugTexture('grub'));
   scene.add(activeBug.root);
 
-  // Flying blocky woodchips pool
-  const chipGeo = new THREE.BoxGeometry(0.12, 0.085, 0.085);
-  const chipMatLight = toonMat(0xe3bc84, { roughness: 0.74 });
-  const chipMatDark = toonMat(0x9a653c, { roughness: 0.82 });
+  // Flying blocky woodchips pool (3-tone bark + bright woodcore splinters)
+  const chipGeo = new THREE.BoxGeometry(0.14, 0.095, 0.095);
+  const chipMatLight = toonMat(0xf2d09b, { roughness: 0.72 });
+  const chipMatMid = toonMat(0xd49c62, { roughness: 0.76 });
+  const chipMatDark = toonMat(0x8a5631, { roughness: 0.84 });
   const chips = [];
 
-  function spawnWoodchips(x, y, z, count = 8, power = 1) {
+  function spawnWoodchips(x, y, z, count = 22, power = 1) {
     for (let i = 0; i < count; i += 1) {
-      const m = new THREE.Mesh(chipGeo, i % 3 === 0 ? chipMatDark : chipMatLight);
-      const s = 0.65 + Math.random() * 0.95;
-      m.scale.set(s * 1.3, s, s * 0.7);
-      m.position.set(x, y + (Math.random() - 0.5) * 0.2, z + (Math.random() - 0.5) * 0.16);
+      const mat = i % 4 === 0 ? chipMatDark : (i % 2 === 0 ? chipMatLight : chipMatMid);
+      const m = new THREE.Mesh(chipGeo, mat);
+      const s = 0.7 + Math.random() * 1.15;
+      m.scale.set(s * 1.45, s * 0.95, s * 0.72);
+      m.position.set(
+        x + (Math.random() - 0.5) * 0.14,
+        y + (Math.random() - 0.5) * 0.34,
+        z + (Math.random() - 0.5) * 0.24
+      );
       m.castShadow = true;
       scene.add(m);
-      const angle = (Math.random() - 0.5) * 1.5;
-      const speed = (1.6 + Math.random() * 2.8) * power;
+      const angle = (Math.random() - 0.5) * 2.1;
+      const speed = (2.1 + Math.random() * 3.8) * power;
       chips.push({
         mesh: m,
-        vx: -Math.abs(Math.cos(angle)) * speed - 0.5,
-        vy: (1.5 + Math.random() * 2.3) * power,
-        vz: 0.5 + Math.random() * 1.4,
-        rx: (Math.random() - 0.5) * 14,
-        ry: (Math.random() - 0.5) * 14,
-        life: 0.52 + Math.random() * 0.35,
+        vx: -Math.abs(Math.cos(angle)) * speed - 0.65 + (Math.random() - 0.5) * 0.9,
+        vy: (1.9 + Math.random() * 3.2) * power,
+        vz: 0.65 + Math.random() * 2.1,
+        rx: (Math.random() - 0.5) * 20,
+        ry: (Math.random() - 0.5) * 20,
+        life: 0.58 + Math.random() * 0.42,
         age: 0,
       });
     }
@@ -847,6 +853,9 @@ export function createWoodpeckerStage(container, { coverMode = false } = {}) {
   let currentRound = null;
   let lastBugVariant = '';
   let trunkWobble = 0;
+  let impactShake = 0;
+  let impactShakeSeed = 0;
+  let camPunch = 0;
   let proudBounce = 0;
   let holdShowBlend = 0;
   let settledFreezeBlend = 0;
@@ -869,12 +878,15 @@ export function createWoodpeckerStage(container, { coverMode = false } = {}) {
     if (peckImpactFired) return;
     peckImpactFired = true;
     const isExt = peckImpactExtracting;
-    trunkWobble = isExt ? 1.55 : 0.92;
-    spawnWoodchips(HOLE_WORLD_X - 0.04, HOLE_Y, HOLE_WORLD_Z + 0.08, isExt ? 18 : 8, isExt ? 1.45 : 1.05);
-    juice.shake(isExt ? 0.22 : 0.095, isExt ? 0.26 : 0.11);
+    trunkWobble = isExt ? 2.2 : 1.55;
+    impactShake = isExt ? 1.85 : 1.32;
+    impactShakeSeed = Math.random() * Math.PI * 2;
+    camPunch = isExt ? 1.65 : 1.25;
+    spawnWoodchips(HOLE_WORLD_X - 0.04, HOLE_Y, HOLE_WORLD_Z + 0.08, isExt ? 38 : 22, isExt ? 1.65 : 1.3);
+    juice.shake(isExt ? 0.32 : 0.18, isExt ? 0.30 : 0.16);
     if (isExt) {
       proudBounce = 1;
-      juice.burst(new THREE.Vector3(HOLE_WORLD_X - 0.12, HOLE_Y, HOLE_WORLD_Z + 0.16), 0xffe066, 14);
+      juice.burst(new THREE.Vector3(HOLE_WORLD_X - 0.12, HOLE_Y, HOLE_WORLD_Z + 0.16), 0xffe066, 20);
     }
     if (peckImpactCallback) {
       const cb = peckImpactCallback;
@@ -955,6 +967,8 @@ export function createWoodpeckerStage(container, { coverMode = false } = {}) {
     peckImpactFired = true;
     peckImpactCallback = null;
     trunkWobble = 0;
+    impactShake = 0;
+    camPunch = 0;
     proudBounce = 0;
     holdShowBlend = 0;
     settledFreezeBlend = 0;
@@ -1102,14 +1116,30 @@ export function createWoodpeckerStage(container, { coverMode = false } = {}) {
     }
 
     let trunkShakeX = 0;
+    let trunkShakeY = 0;
     if (trunkWobble > 0.001) {
       trunkWobble = Math.max(0, trunkWobble - dt * 5.2);
-      tree.swayPivot.rotation.z = Math.sin(elapsed * 64) * 0.045 * trunkWobble;
-      trunkShakeX = Math.sin(elapsed * 52) * 0.032 * trunkWobble;
-      tree.swayPivot.position.x = trunkShakeX;
+      const decay = Math.min(2.2, trunkWobble * trunkWobble);
+      tree.swayPivot.rotation.z = Math.sin(elapsed * 78) * 0.082 * trunkWobble - 0.042 * decay;
+      trunkShakeX = Math.sin(elapsed * 66) * 0.095 * trunkWobble + 0.068 * decay;
+      trunkShakeY = Math.cos(elapsed * 88) * 0.035 * trunkWobble;
+      tree.swayPivot.position.set(trunkShakeX, trunkShakeY, 0);
+      tree.swayPivot.scale.set(1 + 0.032 * decay, 1 - 0.028 * decay, 1 + 0.032 * decay);
     } else {
       tree.swayPivot.rotation.z = 0;
-      tree.swayPivot.position.x = 0;
+      tree.swayPivot.position.set(0, 0, 0);
+      tree.swayPivot.scale.set(1, 1, 1);
+    }
+
+    if (impactShake > 0.001) {
+      impactShake = Math.max(0, impactShake - dt * 6.5);
+    } else {
+      impactShake = 0;
+    }
+    if (camPunch > 0.001) {
+      camPunch = Math.max(0, camPunch - dt * 7.8);
+    } else {
+      camPunch = 0;
     }
 
     if (proudBounce > 0) {
@@ -1129,8 +1159,8 @@ export function createWoodpeckerStage(container, { coverMode = false } = {}) {
     const bounceArc = Math.sin(proudBounce * Math.PI) * liveFactor;
     const idleBobble = Math.sin(elapsed * 4.4) * 0.045 * liveFactor;
 
-    // Woodpecker's feet STAY PERMANENTLY LOCKED onto the tree trunk bark (follows tiny trunk wobble too!)
-    bird.root.position.set(GRIP_X + trunkShakeX * 0.85, GRIP_Y, GRIP_Z);
+    // Woodpecker's feet STAY PERMANENTLY LOCKED onto the tree trunk bark (follows bold trunk translation too!)
+    bird.root.position.set(GRIP_X + trunkShakeX * 0.92, GRIP_Y + trunkShakeY * 0.85, GRIP_Z);
     bird.root.rotation.set(0, 0, 0);
 
     // Body hinges cleanly from the anchored claws; skinny neck & giant head whip with surreal bobble!
@@ -1243,9 +1273,16 @@ export function createWoodpeckerStage(container, { coverMode = false } = {}) {
     const camBlend = Math.min(1, dt * 5.0);
     camPosCurrent.lerp(camPosTarget, camBlend);
     camLookCurrent.lerp(camLookTarget, camBlend);
+
+    // Exaggerated bass-thump camera translation shake & punch on every peck impact
+    const shakePow = impactShake * impactShake * liveFactor;
+    const shakeX = Math.sin(elapsed * 98 + impactShakeSeed) * 0.24 * shakePow + 0.11 * shakePow;
+    const shakeY = Math.cos(elapsed * 116 + impactShakeSeed * 1.7) * 0.18 * shakePow - 0.075 * shakePow;
+    const punchZ = -0.36 * (camPunch * camPunch) * liveFactor;
+
     stage.setCamera(
-      [camPosCurrent.x, camPosCurrent.y, camPosCurrent.z],
-      [camLookCurrent.x, camLookCurrent.y, camLookCurrent.z]
+      [camPosCurrent.x + shakeX, camPosCurrent.y + shakeY, camPosCurrent.z + punchZ],
+      [camLookCurrent.x + shakeX * 0.72, camLookCurrent.y + shakeY * 0.72, camLookCurrent.z]
     );
   });
 
