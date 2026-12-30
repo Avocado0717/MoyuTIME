@@ -1,5 +1,5 @@
 /**
- * Pure state machine and gameplay rules for Woodpecker (啄木鸟啄树).
+ * Pure state machine and gameplay rules for Woodpecker (啄啄乐).
  * Tap-only pecking (no hold auto-repeat), 1 bug per round -> proud beak-hold -> settlement.
  */
 

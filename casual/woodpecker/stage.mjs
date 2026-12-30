@@ -1276,8 +1276,8 @@ export function createWoodpeckerStage(container, { coverMode = false } = {}) {
     ctx.fillRect(0, size - 170, size, 170);
 
     const pillText = isEn
-      ? 'Woodpecker · Break Time'
-      : '啄木鸟啄树 · 摸鱼 TIME';
+      ? 'Peck Peck · Break Time'
+      : '啄啄乐 · 摸鱼 TIME';
 
     ctx.font = '800 34px -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif';
     const textWidth = ctx.measureText(pillText).width;

@@ -594,7 +594,7 @@ async function executeOneClickPhotoShare() {
       if (navigator.canShare({ files: [snapshot.file] })) {
         await navigator.share({
           files: [snapshot.file],
-          title: translate('啄木鸟啄树 · 摸鱼 TIME', 'Woodpecker · Break Time'),
+          title: translate('啄啄乐 · 摸鱼 TIME', 'Peck Peck · Break Time'),
           text: fullText,
         });
         flashButtonCheck(comboShareBtn, (id) => { comboShareResetTimer = id; }, comboShareResetTimer);
@@ -621,47 +621,49 @@ async function executeOneClickPhotoShare() {
 }
 
 /**
- * Share to X with auto-captured screenshot:
- * - On touch/mobile browsers supporting Web Share Level 2 file sharing, invokes native OS share
- *   so the screenshot + caption attach directly to the X app!
- * - On desktop, copies the PNG screenshot straight to clipboard (showing a crisp 📋 ⌘V / Ctrl+V cue)
- *   and opens the X post composer pre-filled with "看看我啄出了什么！🪵🐦🐛" + game URL!
+ * Share to X: always jumps straight to the X composer (X app via universal link on mobile),
+ * never the generic OS share sheet. Runs synchronously inside the tap gesture so mobile
+ * browsers don't block the popup; the screenshot PNG is copied to the clipboard in parallel
+ * (ClipboardItem accepts a Promise<Blob>) so it can be pasted into the post.
  */
-async function executeXShareWithScreenshot() {
-  const snapshot = await captureCurrentSnapshot();
+function executeXShareWithScreenshot() {
   const caption = buildShareCaption();
   const url = shareUrl();
-  const fullText = `${caption}\n${url}`;
+  const intentUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(caption)}&url=${encodeURIComponent(url)}`;
 
-  if (
-    isTouchDevice()
-    && snapshot?.file
-    && typeof navigator.share === 'function'
-    && typeof navigator.canShare === 'function'
-  ) {
+  let canvas = null;
+  try {
+    canvas = renderer.captureShareCanvas({ isEn: isEnglish() });
+  } catch {
+    canvas = null;
+  }
+  const blobPromise = canvas ? canvasToBlob(canvas) : Promise.resolve(null);
+
+  let clipboardPromise = Promise.resolve(false);
+  if (canvas && navigator.clipboard?.write && typeof window.ClipboardItem === 'function') {
     try {
-      if (navigator.canShare({ files: [snapshot.file] })) {
-        await navigator.share({
-          files: [snapshot.file],
-          title: translate('啄木鸟啄树 · 摸鱼 TIME', 'Woodpecker · Break Time'),
-          text: fullText,
-        });
-        flashButtonCheck(xShareBtn, (id) => { xShareResetTimer = id; }, xShareResetTimer);
-        return;
-      }
-    } catch (err) {
-      if (err?.name === 'AbortError') return;
+      clipboardPromise = navigator.clipboard
+        .write([new window.ClipboardItem({ 'image/png': blobPromise })])
+        .then(() => true, () => false);
+    } catch {
+      clipboardPromise = Promise.resolve(false);
     }
   }
 
-  const intentUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(caption)}&url=${encodeURIComponent(url)}`;
-  const imageCopied = await copyImageBlob(snapshot?.blob);
-  if (imageCopied) {
-    showPasteCue(isMacLike() ? '📋 ⌘V' : '📋 Ctrl+V');
-  } else if (snapshot?.blob) {
-    downloadBlob(snapshot.blob, 'woodpecker-catch.png');
+  const touch = isTouchDevice();
+  const win = window.open(intentUrl, '_blank', 'noopener,noreferrer');
+  if (!win && touch) {
+    window.location.href = intentUrl;
   }
-  window.open(intentUrl, '_blank', 'noopener,noreferrer');
+
+  clipboardPromise.then(async (copied) => {
+    if (copied) {
+      showPasteCue(touch ? '📋' : (isMacLike() ? '📋 ⌘V' : '📋 Ctrl+V'));
+    } else if (!touch) {
+      const blob = await blobPromise;
+      if (blob) downloadBlob(blob, 'woodpecker-catch.png');
+    }
+  });
 
   flashButtonCheck(xShareBtn, (id) => { xShareResetTimer = id; }, xShareResetTimer);
 }
@@ -812,10 +814,10 @@ comboShareBtn?.addEventListener('click', async () => {
   await executeOneClickPhotoShare();
 });
 
-xShareBtn?.addEventListener('click', async () => {
+xShareBtn?.addEventListener('click', () => {
+  executeXShareWithScreenshot();
   sfx.unlock();
   sfx.play('tap');
-  await executeXShareWithScreenshot();
 });
 
 // Tap-only pointer input on the 3D stage (every tap = 1 peck, no hold auto-repeat!)
