@@ -446,6 +446,61 @@ body {
   display: none;
 }
 
+@media (max-width: 380px) {
+  .moyu-game-hud {
+    left: max(8px, env(safe-area-inset-left, 0px));
+    right: calc(max(8px, env(safe-area-inset-right, 0px)) + 90px);
+    min-height: 32px;
+    gap: 5px;
+  }
+
+  .moyu-game-lang {
+    right: max(8px, env(safe-area-inset-right, 0px));
+    height: 32px;
+  }
+
+  .moyu-game-lang .lang-trigger {
+    height: 32px;
+    padding: 0 9px;
+    gap: 4px;
+    font-size: 11.5px;
+  }
+
+  .moyu-hud-scores {
+    gap: 5px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .moyu-hud-pill {
+    min-height: 32px;
+    padding: 4px 9px;
+    font-size: 15px;
+  }
+
+  .moyu-hud-pill.is-sub {
+    font-size: 11.5px;
+    padding: 4px 7px;
+  }
+
+  .moyu-hud-actions {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .moyu-hud-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 340px) {
+  .moyu-hud-pill.is-sub {
+    display: none;
+  }
+}
+
 /* Fullscreen overlays: Splash / Pause / Result */
 .moyu-overlay {
   position: absolute;

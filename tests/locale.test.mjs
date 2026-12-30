@@ -88,6 +88,7 @@ test('homepage removes intro prose, uses collapsible sidebar with updated email,
   assert.doesNotMatch(homeHtml, /href="#casual"|href="#challenge\/daily"|href="#challenge\/duel"/);
   assert.match(homeHtml, /\/ 10000/);
   assert.match(homeHtml, /mailto:callmeeames@gmail\.com/);
+  assert.match(homeHtml, /data-en="Partnerships: "/);
   assert.doesNotMatch(homeHtml, /yangyifei\.guo@gmail\.com/);
   assert.match(homeHtml, /data-language-select/);
 
@@ -102,5 +103,25 @@ test('homepage removes intro prose, uses collapsible sidebar with updated email,
     const gameHtml = await readFile(new URL(`../${game.href}index.html`, import.meta.url), 'utf8');
     assert.match(gameHtml, /data-language-select/, `Missing top-right language selector in ${game.href}index.html`);
     assert.doesNotMatch(gameHtml, /yangyifei\.guo@gmail\.com/, `Old email still present in ${game.href}index.html`);
+  }
+});
+
+test('dist build appends content-hash query strings to local CSS and JS assets', async () => {
+  const pagesToCheck = [
+    'index.html',
+    'about/index.html',
+    ...gameRegistry.map(game => `${game.href}index.html`),
+  ];
+
+  for (const relPath of pagesToCheck) {
+    const html = await readFile(new URL(`../dist/${relPath}`, import.meta.url), 'utf8');
+    const cssLinks = [...html.matchAll(/<link\b[^>]*\bhref="([^"]+\.css(?:\?[^"]*)?)"/gi)].map(m => m[1]);
+    const jsScripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+\.(?:m?js)(?:\?[^"]*)?)"/gi)].map(m => m[1]);
+    assert.ok(cssLinks.length > 0, `Expected CSS links in dist/${relPath}`);
+    assert.ok(jsScripts.length > 0, `Expected JS scripts in dist/${relPath}`);
+    for (const asset of [...cssLinks, ...jsScripts]) {
+      if (/^https?:\/\//i.test(asset)) continue;
+      assert.match(asset, /\?v=[0-9a-f]{8}$/, `Expected cache-busting hash on ${asset} in dist/${relPath}`);
+    }
   }
 });
