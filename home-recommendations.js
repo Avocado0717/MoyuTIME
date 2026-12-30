@@ -9,17 +9,11 @@
   const challengeGroup = document.querySelector('.sort-pills[data-group="challenge"]');
   const sortButtons = [...document.querySelectorAll('.sort-pill[data-sort]')];
   const subButtons = [...document.querySelectorAll('.sort-pill[data-subcategory]')];
-  const noteEl = document.querySelector('#category-note');
   const countEl = document.querySelector('#category-count');
   const emptyEl = document.querySelector('#home-empty');
 
   const VALID_CATEGORIES = new Set(tabs.map(tab => tab.dataset.category));
   const VALID_SUBCATEGORIES = new Set(subButtons.map(btn => btn.dataset.subcategory));
-  const NOTES = {
-    casual: { zh: '随时开一局，想重来就重来', en: 'Jump in anytime, replay freely' },
-    daily: { zh: '每天 00:00 更新（北京时间）', en: 'Refreshes daily at 00:00 UTC+8' },
-    duel: { zh: '代表你的国家或地区出战', en: 'Play for your country or region' },
-  };
 
   let activeCategory = 'casual';
   let activeSort = 'popular';
@@ -151,13 +145,11 @@
       emptyEl.hidden = visible.length > 0;
     }
 
-    if (noteEl) {
-      const note = isCasual ? NOTES.casual : (NOTES[activeSubcategory] || NOTES.duel);
-      noteEl.textContent = siteLanguage.text(note.zh, note.en);
-    }
     if (countEl) {
-      const shown = visible.length;
-      countEl.textContent = siteLanguage.text(`${shown} 款`, `${shown} ${shown === 1 ? 'game' : 'games'}`);
+      const total = allCards.length;
+      const goal = 10000;
+      countEl.innerHTML = `<span class="count-current">${total}</span><span class="count-goal"> / ${goal}</span>`;
+      countEl.setAttribute('aria-label', siteLanguage.text(`共 ${total} / ${goal} 款小游戏`, `${total} of ${goal} games`));
     }
   }
 

@@ -78,3 +78,29 @@ test('index.html lists every registered game with matching category', async () =
     }
   }
 });
+
+test('homepage removes intro prose, uses collapsible sidebar with updated email, and includes top-right language switcher across all live games', async () => {
+  const homeHtml = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(homeHtml, /class="home-hero"|class="home-tagline"|id="category-note"|class="site-contact"/);
+  assert.match(homeHtml, /id="site-sidebar"/);
+  assert.match(homeHtml, /data-sidebar-toggle/);
+  assert.match(homeHtml, /href="about\/"/);
+  assert.doesNotMatch(homeHtml, /href="#casual"|href="#challenge\/daily"|href="#challenge\/duel"/);
+  assert.match(homeHtml, /\/ 10000/);
+  assert.match(homeHtml, /mailto:callmeeames@gmail\.com/);
+  assert.doesNotMatch(homeHtml, /yangyifei\.guo@gmail\.com/);
+  assert.match(homeHtml, /data-language-select/);
+
+  // Challenge toolbar must only expose daily & duel subcategories, with no newest/popular/oldest sort pills
+  const challengeGroupMatch = homeHtml.match(/<div class="sort-pills" data-group="challenge"[\s\S]*?<\/div>/);
+  assert.ok(challengeGroupMatch, 'Challenge toolbar group should exist');
+  assert.match(challengeGroupMatch[0], /data-subcategory="daily"/);
+  assert.match(challengeGroupMatch[0], /data-subcategory="duel"/);
+  assert.doesNotMatch(challengeGroupMatch[0], /data-sort=/);
+
+  for (const game of gameRegistry) {
+    const gameHtml = await readFile(new URL(`../${game.href}index.html`, import.meta.url), 'utf8');
+    assert.match(gameHtml, /data-language-select/, `Missing top-right language selector in ${game.href}index.html`);
+    assert.doesNotMatch(gameHtml, /yangyifei\.guo@gmail\.com/, `Old email still present in ${game.href}index.html`);
+  }
+});

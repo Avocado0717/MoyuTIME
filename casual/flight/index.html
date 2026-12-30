@@ -16,6 +16,17 @@
   <main class="moyu-game flight-game" data-phase="loading">
     <div id="flight-board" class="moyu-game-stage" role="application" aria-label="大飞猪" data-en-aria-label="When Pigs Fly"></div>
 
+    <div class="lang-switch moyu-game-lang" data-language-select>
+      <button class="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言" data-en-aria-label="Language">
+        <span class="lang-label">简体中文</span>
+        <svg class="lang-caret" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5"/></svg>
+      </button>
+      <div class="lang-menu" role="menu" hidden>
+        <button class="lang-option is-selected" type="button" role="menuitemradio" data-lang="zh-CN" aria-checked="true">简体中文</button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button>
+      </div>
+    </div>
+
     <!-- Minimal floating HUD during gameplay -->
     <div class="moyu-game-hud" aria-live="off">
       <div class="moyu-hud-scores">
@@ -93,7 +104,7 @@
     <!-- 3. Ultra-Minimal Result Overlay -->
     <section id="game-result-overlay" class="moyu-overlay" aria-label="成绩" data-en-aria-label="Result" hidden>
       <div class="moyu-card">
-        <span id="flight-record-badge" class="moyu-result-badge" hidden data-en="NEW BEST">NEW BEST</span>
+        <span id="flight-record-badge" class="moyu-result-badge" hidden data-en="NEW BEST">新纪录</span>
         <div id="flight-final-score" class="moyu-result-score">0</div>
         <div class="moyu-result-meta">
           <span>🏆 <b id="flight-final-best">0</b></span>

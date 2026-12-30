@@ -256,15 +256,124 @@ body {
 /* Ultra-minimal floating HUD during active play */
 .moyu-game-hud {
   position: absolute;
-  top: max(12px, env(safe-area-inset-top, 0px));
+  top: max(7px, env(safe-area-inset-top, 0px));
   left: max(12px, env(safe-area-inset-left, 0px));
-  right: max(12px, env(safe-area-inset-right, 0px));
+  right: calc(max(12px, env(safe-area-inset-right, 0px)) + 104px);
   z-index: 12;
+  min-height: 36px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   pointer-events: none;
+}
+
+/* Fixed top-right language selector matching homepage top-right coordinates */
+.moyu-game-lang {
+  position: fixed;
+  top: max(7px, env(safe-area-inset-top, 0px));
+  right: max(12px, env(safe-area-inset-right, 0px));
+  z-index: 35;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.moyu-game-lang .lang-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 2px solid var(--mg-border);
+  background: rgba(252, 250, 242, 0.92);
+  box-shadow: 0 3px 0 rgba(23, 35, 27, 0.22);
+  backdrop-filter: blur(8px);
+  color: var(--mg-ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.08s ease;
+}
+
+.moyu-game-lang .lang-trigger:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(23, 35, 27, 0.22);
+}
+
+.moyu-game-lang .lang-caret {
+  flex: none;
+  opacity: 0.78;
+  transition: transform 0.15s ease;
+}
+
+.moyu-game-lang.is-open .lang-caret {
+  transform: rotate(180deg);
+}
+
+.moyu-game-lang .lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 112px;
+  padding: 4px;
+  border-radius: 12px;
+  border: 2px solid var(--mg-border);
+  background: var(--mg-paper);
+  box-shadow: 0 6px 0 rgba(23, 35, 27, 0.2), 0 10px 24px rgba(14, 24, 17, 0.24);
+  display: grid;
+  gap: 2px;
+  z-index: 40;
+}
+
+.moyu-game-lang .lang-menu[hidden] {
+  display: none;
+}
+
+.moyu-game-lang .lang-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--mg-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.moyu-game-lang .lang-option:hover {
+  background: rgba(23, 35, 27, 0.07);
+}
+
+.moyu-game-lang .lang-option.is-selected {
+  background: rgba(23, 35, 27, 0.12);
+  font-weight: 800;
+}
+
+.moyu-game-lang .lang-option.is-selected::after {
+  content: "✓";
+  font-size: 12px;
+}
+
+.moyu-game[data-cover="true"] .moyu-game-lang {
+  display: none !important;
 }
 
 .moyu-game[data-phase="loading"] .moyu-game-hud,
@@ -282,43 +391,44 @@ body {
 
 .moyu-hud-pill {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 6px;
-  padding: 7px 13px;
+  min-height: 36px;
+  padding: 5px 12px;
   border-radius: 999px;
   border: 2px solid var(--mg-border);
   background: rgba(252, 250, 242, 0.92);
   box-shadow: 0 3px 0 rgba(23, 35, 27, 0.22);
   backdrop-filter: blur(8px);
   color: var(--mg-ink);
-  font: 900 18px/1 var(--mg-mono);
+  font: 900 17px/1 var(--mg-mono);
   letter-spacing: -0.03em;
 }
 
 .moyu-hud-pill.is-sub {
   font-size: 13px;
   font-weight: 800;
-  padding: 7px 11px;
+  padding: 5px 10px;
   opacity: 0.9;
 }
 
 .moyu-hud-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   pointer-events: auto;
 }
 
 .moyu-hud-icon {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 2px solid var(--mg-border);
   background: rgba(252, 250, 242, 0.92);
   box-shadow: 0 3px 0 rgba(23, 35, 27, 0.22);
   backdrop-filter: blur(8px);
   color: var(--mg-ink);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
