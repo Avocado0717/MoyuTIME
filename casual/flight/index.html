@@ -2,90 +2,147 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="description" data-en-content="Pick a pig or a turtle and flap through an endless run of cloud gates. Every flight is different." content="选飞天猪或小乌龟，拍一下就飞高一点，挑战每局都不同的无尽云门。">
   <title data-en="When Pigs Fly · Break Time">大飞猪 · 摸鱼 TIME</title>
-  <link rel="stylesheet" href="../../style.css?v=leaderboard-2">
-  <link rel="stylesheet" href="flight.css?v=leaderboard-3">
+  <link rel="stylesheet" href="../../shared/3d/shell.css">
+  <link rel="stylesheet" href="flight.css">
   <script src="../../language.js" defer></script>
   <script src="../../play-count.js" defer></script>
   <script src="../../game-leaderboard.js" defer></script>
-  <script src="leaderboard.js?v=leaderboard-3" defer></script>
-  <script src="flight.js?v=leaderboard-3" defer></script>
+  <script type="module" src="flight.mjs"></script>
 </head>
-<body data-game-id="flight">
-  <header class="site-header">
-    <div class="catalog-shell header-inner">
-      <a class="brand site-brand" href="../../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
-      <div class="header-actions">
-        <nav class="site-nav" data-en-aria-label="Game categories" aria-label="游戏分类">
-          <a href="../../daily/" data-en="Daily">每日挑战</a>
-          <a href="../" data-en="Quick Games">放松一下</a>
-        </nav>
-        <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+<body class="flight-page" data-game-id="flight">
+  <main class="moyu-game flight-game" data-phase="loading">
+    <div id="flight-board" class="moyu-game-stage" role="application" aria-label="大飞猪" data-en-aria-label="When Pigs Fly"></div>
+
+    <!-- Minimal floating HUD during gameplay -->
+    <div class="moyu-game-hud" aria-live="off">
+      <div class="moyu-hud-scores">
+        <div class="moyu-hud-pill" aria-label="得分" data-en-aria-label="Score">
+          <span id="flight-score">0</span>
+        </div>
+        <div class="moyu-hud-pill is-sub" aria-label="最高分" data-en-aria-label="Best">
+          <span aria-hidden="true">🏆</span>
+          <span id="flight-best">0</span>
+        </div>
+      </div>
+      <div class="moyu-hud-actions">
+        <button id="game-mute-btn" class="moyu-hud-icon" type="button" aria-label="声音" data-en-aria-label="Sound" aria-pressed="false">🔊</button>
+        <button id="game-pause-btn" class="moyu-hud-icon" type="button" aria-label="暂停" data-en-aria-label="Pause" hidden>⏸</button>
       </div>
     </div>
-  </header>
 
-  <main class="shell game-page flight-page">
-    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" aria-label="当前位置"><a href="../../" data-en="Home">首页</a><span aria-hidden="true">/</span><a href="../" data-en="Quick Games">放松一下</a><span aria-hidden="true">/</span><span aria-current="page" data-en="When Pigs Fly">大飞猪</span></nav>
-    <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title" data-en="When Pigs Fly">大飞猪</h1>
-      <p data-en="Flap through the cloud gates. How far can you get?">穿过随机出现的云门，看看你能飞多远。</p>
-    </section>
+    <!-- 1. Loading / Ready Splash Screen -->
+    <section id="game-splash" class="moyu-overlay is-splash" aria-labelledby="flight-splash-title">
+      <div class="moyu-card">
+        <div class="flight-splash-cover" aria-hidden="true">
+          <img src="cover.webp" alt="" width="144" height="144">
+        </div>
+        <h1 id="flight-splash-title" class="moyu-card-title" data-en="When Pigs Fly">大飞猪</h1>
 
-    <section data-en-aria-label="When Pigs Fly game" aria-label="大飞猪游戏">
-      <div class="board flight-board" id="flight-board">
-        <canvas id="flight-canvas" aria-hidden="true"></canvas>
-        <button class="hit-area flight-control" id="flight-control" type="button" data-en-aria-label="Flap upward" aria-label="向上飞" aria-describedby="flight-help" hidden></button>
-
-        <div class="flight-hud">
-          <div class="flight-scores">
-            <div class="flight-score"><span data-en="Score">得分</span><strong id="flight-score">0</strong></div>
-            <div class="flight-score"><span data-en="Best">最佳</span><strong id="flight-best">0</strong></div>
-          </div>
-          <div class="flight-tools">
-            <button class="flight-pause" id="flight-pause" type="button" data-en-aria-label="Pause" aria-label="暂停" hidden><span aria-hidden="true"></span></button>
-            <aside class="flight-leaderboard" aria-labelledby="flight-leaderboard-title">
-              <h2 id="flight-leaderboard-title" data-en="Global Top 3">在线总榜</h2>
-              <ol id="flight-leaderboard-entries" class="leaderboard-list" role="list"></ol>
-              <p id="flight-leaderboard-status" role="status"></p>
-            </aside>
-          </div>
+        <div class="flight-pilots" data-pilot-picker role="radiogroup" aria-label="选择角色" data-en-aria-label="Pick pilot">
+          <label class="flight-pilot">
+            <input class="visually-hidden" type="radio" name="flight-avatar-splash" value="pig" checked>
+            <span class="flight-pilot-pill">
+              <img src="pig.webp" alt="" width="32" height="32">
+              <span data-en="Pig">飞天猪</span>
+            </span>
+          </label>
+          <label class="flight-pilot">
+            <input class="visually-hidden" type="radio" name="flight-avatar-splash" value="turtle">
+            <span class="flight-pilot-pill">
+              <img src="turtle.webp" alt="" width="32" height="32">
+              <span data-en="Turtle">小乌龟</span>
+            </span>
+          </label>
         </div>
 
-        <div class="flight-menu" id="flight-menu">
-          <h2 id="flight-menu-title">准备起飞</h2>
-          <p class="flight-result" id="flight-result" hidden></p>
-
-          <fieldset class="flight-avatars" id="flight-avatars">
-            <legend data-en="Pick your pilot">选择角色</legend>
-            <label class="flight-avatar">
-              <input class="visually-hidden" name="flight-avatar" type="radio" value="pig" checked>
-              <span class="flight-avatar-tile"><img src="pig.webp" alt="" width="164" height="164"><span data-en="Flying Pig">飞天猪</span></span>
-            </label>
-            <label class="flight-avatar">
-              <input class="visually-hidden" name="flight-avatar" type="radio" value="turtle">
-              <span class="flight-avatar-tile"><img src="turtle.webp" alt="" width="169" height="144"><span data-en="Turbo Turtle">小乌龟</span></span>
-            </label>
-          </fieldset>
-
-          <button class="action flight-start" id="flight-start" type="button" aria-describedby="flight-menu-title flight-result"><span class="flight-play-icon" aria-hidden="true"></span><span id="flight-start-label">开始飞行</span></button>
-          <p class="flight-retry-hint" id="flight-retry-hint" hidden data-en="Tap the board or press Space to go again.">点击画面或按空格也能重开</p>
-          <noscript><p>请启用 JavaScript 后开始游戏。</p></noscript>
+        <div id="game-loading" class="moyu-loader" role="status">
+          <div class="moyu-loader-track"><div class="moyu-loader-bar"></div></div>
         </div>
-      </div>
-
-      <div class="flight-footer">
-        <p id="flight-help"><span data-en="Tap the board or press ">点击画面，或按 </span><kbd data-en="Space">空格</kbd> / <kbd>↑</kbd><span data-en=" to flap."> 向上飞</span></p>
-        <p data-en="One point for every gate you clear.">每穿过一道云门得 1 分</p>
+        <button id="game-start" class="moyu-cta is-primary" type="button" hidden data-en="▶ Play">▶ 开始</button>
       </div>
     </section>
 
+    <!-- 2. Minimal Pause Overlay -->
+    <section id="game-pause-overlay" class="moyu-overlay" aria-label="暂停" data-en-aria-label="Paused" hidden>
+      <div class="moyu-card">
+        <div class="moyu-actions-inline is-icon-row">
+          <button id="game-resume-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="继续" data-en-aria-label="Resume">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7.5 5.25 19.25 12 7.5 18.75z"/>
+            </svg>
+          </button>
+          <button id="game-pause-restart-btn" class="moyu-cta is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5"/>
+              <path d="M5.5 9.5V20h13V9.5"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Ultra-Minimal Result Overlay -->
+    <section id="game-result-overlay" class="moyu-overlay" aria-label="成绩" data-en-aria-label="Result" hidden>
+      <div class="moyu-card">
+        <span id="flight-record-badge" class="moyu-result-badge" hidden data-en="NEW BEST">NEW BEST</span>
+        <div id="flight-final-score" class="moyu-result-score">0</div>
+        <div class="moyu-result-meta">
+          <span>🏆 <b id="flight-final-best">0</b></span>
+          <span>⚡ <b id="flight-final-closecalls">0</b></span>
+        </div>
+        <div class="moyu-mini-board" aria-label="在线总榜" data-en-aria-label="Top 3">
+          <ol id="flight-leaderboard-entries" class="leaderboard-list" role="list"></ol>
+          <p id="flight-leaderboard-status" role="status"></p>
+        </div>
+        <div class="flight-pilots is-compact" data-pilot-picker role="radiogroup" aria-label="选择角色" data-en-aria-label="Pick pilot">
+          <label class="flight-pilot">
+            <input class="visually-hidden" type="radio" name="flight-avatar-result" value="pig" checked>
+            <span class="flight-pilot-pill">
+              <img src="pig.webp" alt="" width="28" height="28">
+              <span data-en="Pig">飞天猪</span>
+            </span>
+          </label>
+          <label class="flight-pilot">
+            <input class="visually-hidden" type="radio" name="flight-avatar-result" value="turtle">
+            <span class="flight-pilot-pill">
+              <img src="turtle.webp" alt="" width="28" height="28">
+              <span data-en="Turtle">小乌龟</span>
+            </span>
+          </label>
+        </div>
+        <div class="moyu-actions-inline is-icon-row">
+          <button id="game-retry-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+          <button id="game-share-btn" class="moyu-cta is-icon" type="button" data-share-mode="x" aria-label="分享到 X" data-en-aria-label="Share on X">
+            <svg class="moyu-icon-main" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            <svg class="moyu-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 13l4 4L19 7"/>
+            </svg>
+          </button>
+          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5"/>
+              <path d="M5.5 9.5V20h13V9.5"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="site-contact">
-    <span data-en="Partnerships:">合作邮箱：</span>
-    <a href="mailto:yangyifei.guo@gmail.com">yangyifei.guo@gmail.com</a>
-  </footer>
 </body>
 </html>

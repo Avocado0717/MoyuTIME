@@ -4,106 +4,106 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" data-en-content="Take five with Break Time. Try a fresh daily challenge or sneak in a quick game." content="摸鱼 TIME，每天来个挑战，或玩个小游戏放松一下。">
-  <title data-en="Break Time · Sneak in a Quick Game">摸鱼 TIME · 随手玩一局</title>
+  <meta name="description" data-en-content="Take five with Break Time. Play daily challenges, quick browser games, and global quizzes right away." content="摸鱼 TIME，打开即玩的网页小游戏合集：每日挑战、放松一下、全球答题，随手玩一局。">
+  <title data-en="Break Time · Quick Browser Games">摸鱼 TIME · 随手玩一局</title>
   <link rel="stylesheet" href="style.css">
   <script src="language.js" defer></script>
   <script src="play-count.js" defer></script>
   <script src="home-recommendations.js" defer></script>
 </head>
-<body>
+<body class="home-page">
   <header class="site-header">
-    <div class="catalog-shell header-inner">
+    <div class="catalog-shell header-inner home-header-inner">
       <a class="brand site-brand" href="./" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
-      <div class="header-actions">
-        <nav class="site-nav" data-en-aria-label="Game categories" aria-label="游戏分类">
-          <a href="daily/" data-en="Daily">每日挑战</a>
-          <a href="casual/" data-en="Quick Games">放松一下</a>
-        </nav>
-        <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
-      </div>
+      <p class="home-tagline" data-en="Sneak in a quick game.">忙里偷闲，随手玩一局。</p>
     </div>
   </header>
 
-  <main class="catalog-shell catalog">
-    <section class="catalog-intro home-intro" aria-labelledby="page-title">
+  <main class="catalog-shell home-main">
+    <section class="home-hero" aria-labelledby="page-title">
       <h1 id="page-title"><span data-en="Go on, ">今天，</span><span class="hero-highlight" data-en="take five">摸会儿鱼</span><span data-en=".">。</span></h1>
-      <p data-en="Sneak in a quick game.">忙里偷闲，随手玩一局。</p>
     </section>
 
-    <section class="catalog-section" aria-labelledby="recommend-title">
-      <h2 class="section-title" id="recommend-title" data-en="Give This a Go">推荐游玩</h2>
-      <div class="card-grid" id="recommendations">
-        <a class="catalog-card recommend-card" href="casual/flight/">
-          <div class="card-art art-flight" aria-hidden="true">
-            <img src="casual/flight/pig.webp" alt="" width="164" height="164">
-          </div>
-          <div class="card-body">
-            <div>
-              <h3 data-en="When Pigs Fly">大飞猪</h3>
-              <p data-en="Pick a pig or a turtle and flap your way through the clouds.">选飞天猪或小乌龟，挑战无尽云门。</p>
-            </div>
-            <span class="card-arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
-        <a class="catalog-card recommend-card" href="daily/eyeball/">
-          <div class="card-art art-daily" aria-hidden="true">
-            <div class="art-target">
-              <span class="target-ring"></span>
-              <span class="target-point"></span>
-              <span class="target-guess"></span>
-            </div>
-          </div>
-          <div class="card-body">
-            <div>
-              <h3 data-en="Eyeball It">目测一下</h3>
-              <p data-en="Balance a cat, split a sausage, and see what else you can eyeball.">夹个手指、稳住猫咪，分根香肠。</p>
-            </div>
-            <span class="card-arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
+    <section class="home-controls" data-en-aria-label="Browse games" aria-label="浏览游戏">
+      <div class="category-tabs" role="tablist" data-en-aria-label="Game categories" aria-label="游戏分类">
+        <button class="category-tab" type="button" role="tab" id="tab-all" data-category="all" aria-selected="true" aria-controls="home-game-grid" data-en="All">全部</button>
+        <button class="category-tab" type="button" role="tab" id="tab-recommended" data-category="recommended" aria-selected="false" aria-controls="home-game-grid" data-en="Featured">推荐</button>
+        <button class="category-tab" type="button" role="tab" id="tab-daily" data-category="daily" aria-selected="false" aria-controls="home-game-grid" data-en="Daily">每日挑战</button>
+        <button class="category-tab" type="button" role="tab" id="tab-casual" data-category="casual" aria-selected="false" aria-controls="home-game-grid" data-en="Quick Games">放松一下</button>
+        <button class="category-tab" type="button" role="tab" id="tab-world" data-category="world" aria-selected="false" aria-controls="home-game-grid" data-en="World Quiz">全球答题</button>
+      </div>
+
+      <div class="home-toolbar">
+        <div class="sort-pills" role="group" data-en-aria-label="Sort games" aria-label="排序方式">
+          <button class="sort-pill" type="button" data-sort="popular" aria-pressed="true" data-en="Popular">热门</button>
+          <button class="sort-pill" type="button" data-sort="newest" aria-pressed="false" data-en="Newest">最新</button>
+        </div>
+        <div class="toolbar-meta">
+          <span class="category-note" id="category-note"></span>
+          <span class="category-count" id="category-count" aria-live="polite">6</span>
+        </div>
       </div>
     </section>
 
-    <section class="catalog-section" aria-labelledby="categories-title">
-      <h2 class="section-title" id="categories-title" data-en="Browse Games">游戏分类</h2>
-      <nav class="card-grid" aria-labelledby="categories-title">
-        <a class="catalog-card" href="daily/">
-          <div class="card-art art-daily" aria-hidden="true">
-            <div class="art-target">
-              <span class="target-ring"></span>
-              <span class="target-point"></span>
-              <span class="target-guess"></span>
-            </div>
-          </div>
-          <div class="card-body">
-            <div>
-              <h3 data-en="Daily Challenge">每日挑战</h3>
-              <p data-en="A fresh set every day. See what you can do in a minute.">每天更新，花一分钟试试手感。</p>
-            </div>
-            <span class="card-arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
+    <div class="home-grid" id="home-game-grid" role="tabpanel" aria-labelledby="tab-all">
+      <a class="home-card" data-game-id="snake" data-category="casual" data-order="0" href="casual/snake/" title="这回你是苹果。引蛇扑过来，最后一刻再闪开。" data-en-title="You’re the apple. Bait the snake, then dodge at the last second.">
+        <div class="card-art art-snake" aria-hidden="true">
+          <img src="casual/snake/cover.webp" alt="" width="512" height="512">
+        </div>
+        <div class="home-card-body">
+          <h2 data-en="Reverse Snake">蛇吃贪</h2>
+          <span class="home-card-plays" aria-label="0 次访问" data-en-aria-label="0 visits"><span class="plays-icon" aria-hidden="true">▷</span><span class="plays-value">—</span></span>
+        </div>
+      </a>
 
-        <a class="catalog-card" href="casual/">
-          <div class="card-art art-casual" aria-hidden="true">
-            <div class="art-play">
-              <span class="play-circle"></span>
-              <span class="play-square"></span>
-              <span class="play-spark">✦</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <div>
-              <h3 data-en="Quick Games">放松一下</h3>
-              <p data-en="Pet a fish, fly a pig, draw a circle, take a breather, or chew a virtual betel nut.">摸摸鱼、大飞猪、画个圆、来一口、嚼槟榔。</p>
-            </div>
-            <span class="card-arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
-      </nav>
-    </section>
+      <a class="home-card" data-game-id="onepiece" data-category="world" data-order="1" href="casual/onepiece/" title="跨国对战，随机 10 题，交卷即看分。" data-en-title="Play a global duel. See your score after 10 random questions.">
+        <div class="card-art art-onepiece" aria-hidden="true"></div>
+        <div class="home-card-body">
+          <h2 data-en="One Piece Quiz">海贼王知识竞赛</h2>
+          <span class="home-card-plays" aria-label="0 次访问" data-en-aria-label="0 visits"><span class="plays-icon" aria-hidden="true">▷</span><span class="plays-value">—</span></span>
+        </div>
+      </a>
+
+      <a class="home-card" data-game-id="flight" data-category="casual" data-order="2" href="casual/flight/" title="选飞天猪或小乌龟，挑战无尽云门。" data-en-title="Pick a pig or a turtle and flap your way through the clouds.">
+        <div class="card-art art-flight" aria-hidden="true">
+          <img src="casual/flight/cover.webp" alt="" width="512" height="512">
+        </div>
+        <div class="home-card-body">
+          <h2 data-en="When Pigs Fly">大飞猪</h2>
+          <span class="home-card-plays" aria-label="0 次访问" data-en-aria-label="0 visits"><span class="plays-icon" aria-hidden="true">▷</span><span class="plays-value">—</span></span>
+        </div>
+      </a>
+
+      <a class="home-card" data-game-id="smoke" data-category="casual" data-order="3" href="casual/smoke/" title="歇一小会儿。" data-en-title="Take a breather.">
+        <div class="card-art art-smoke" aria-hidden="true">
+          <div class="art-cigarette"></div>
+        </div>
+        <div class="home-card-body">
+          <h2 data-en="Smoke Break">来一口</h2>
+          <span class="home-card-plays" aria-label="0 次访问" data-en-aria-label="0 visits"><span class="plays-icon" aria-hidden="true">▷</span><span class="plays-value">—</span></span>
+        </div>
+      </a>
+
+      <a class="home-card" data-game-id="bubble" data-category="daily" data-order="4" href="daily/bubble/" title="试试今天用几颗糖能吹出最大的泡泡。" data-en-title="Find the right amount of gum and blow today's biggest bubble.">
+        <div class="card-art art-bubble" aria-hidden="true">
+          <span class="bubble-preview"></span>
+        </div>
+        <div class="home-card-body">
+          <h2 data-en="Bubble Gum">吹泡泡糖</h2>
+          <span class="home-card-plays" aria-label="0 次访问" data-en-aria-label="0 visits"><span class="plays-icon" aria-hidden="true">▷</span><span class="plays-value">—</span></span>
+        </div>
+      </a>
+
+      <a class="home-card" data-game-id="odd-color" data-category="daily" data-order="5" href="daily/odd-color/" title="找出不同的色块，看看 1 分钟内能闯过多少关。" data-en-title="Spot the odd tile and see how many rounds you can clear in one minute.">
+        <div class="card-art art-odd-color" aria-hidden="true"></div>
+        <div class="home-card-body">
+          <h2 data-en="60-Second Color Hunt">色差 60 秒</h2>
+          <span class="home-card-plays" aria-label="0 次访问" data-en-aria-label="0 visits"><span class="plays-icon" aria-hidden="true">▷</span><span class="plays-value">—</span></span>
+        </div>
+      </a>
+    </div>
   </main>
+
   <footer class="site-contact">
     <span data-en="Partnerships:">合作邮箱：</span>
     <a href="mailto:yangyifei.guo@gmail.com">yangyifei.guo@gmail.com</a>

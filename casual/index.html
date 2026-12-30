@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" data-en-content="Ride a pixel elevator, toss paper balls, pet a fish, or fly a pig. Take a little break." content="随时玩个小游戏放松一下，包括电梯按钮模拟器、纸团投篮、摸摸鱼和大飞猪。">
+  <meta name="description" data-en-content="Play Reverse Snake, When Pigs Fly, or Smoke Break. Take a little break." content="随时玩个小游戏放松一下，包括蛇吃贪、大飞猪和来一口。">
   <title data-en="Quick Games · Break Time">放松一下 · 摸鱼 TIME</title>
   <link rel="stylesheet" href="../style.css">
   <script src="../language.js" defer></script>
@@ -33,91 +33,24 @@
 
     <div class="card-grid" data-game-catalog>
       <a class="catalog-card" data-game-id="snake" href="snake/">
-        <div class="card-art art-snake" aria-hidden="true"></div>
+        <div class="card-art art-snake" aria-hidden="true">
+          <img src="snake/cover.webp" alt="" width="512" height="512">
+        </div>
         <div class="card-body">
           <div><h2 data-en="Reverse Snake">蛇吃贪</h2><p data-en="You’re the apple. Bait the snake, then dodge at the last second.">这回你是苹果。引蛇扑过来，最后一刻再闪开。</p></div>
           <span class="card-arrow" aria-hidden="true">→</span>
         </div>
       </a>
 
-      <a class="catalog-card" data-game-id="order" href="order/">
-        <div class="card-art art-order" aria-hidden="true"></div>
-        <div class="card-body">
-          <div><h2 data-en="Menu Doodler">点菜模拟器</h2><p data-en="Pick a restaurant, then tick dishes or jot down quantities.">挑家店，在纸菜单上画勾或写份数。</p></div>
-          <span class="card-arrow" aria-hidden="true">→</span>
-        </div>
-      </a>
-
-      <a class="catalog-card" data-game-id="progress" href="progress/">
-        <div class="card-art art-progress" aria-hidden="true">
-          <span class="progress-preview-track"><span></span></span>
-          <span class="progress-preview-eye">◉</span>
-        </div>
-        <div class="card-body">
-          <div><h2 data-en="The Slacker's Progress Bar">摸鱼进度条</h2><p data-en="Hold to fill the bar, then release before the boss looks over.">长按让进度条增长，老板看过来就松手。</p></div>
-          <span class="card-arrow" aria-hidden="true">→</span>
-        </div>
-      </a>
-
-      <a class="catalog-card" data-game-id="elevator" href="elevator/">
-        <div class="card-art art-elevator" aria-hidden="true"></div>
-        <div class="card-body">
-          <div><h2 data-en="Elevator Simulator">电梯按钮模拟器</h2><p data-en="Press a floor. See what’s behind the doors.">按亮一个楼层，看看门后藏着什么。</p></div>
-          <span class="card-arrow" aria-hidden="true">→</span>
-        </div>
-      </a>
-
-      <a class="catalog-card" data-game-id="paper" href="paper/">
-        <div class="card-art art-paper" aria-hidden="true"><span class="paper-cover-bin"></span><span class="paper-cover-ball"></span></div>
-        <div class="card-body">
-          <div><h2 data-en="Paper Toss">纸团投篮</h2><p data-en="Toss paper balls and fill the bin.">揉个纸团，瞄准垃圾桶，投满一筐。</p></div>
-          <span class="card-arrow" aria-hidden="true">→</span>
-        </div>
-      </a>
-
-      <a class="catalog-card" data-game-id="fish" href="fish/">
-        <div class="card-art art-fish" aria-hidden="true">
-          <span class="fish-preview"></span>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2 data-en="Pet a Fish">摸摸鱼</h2>
-            <p data-en="Give it a little pat. See what it does.">摸它一下，看看它有什么反应。</p>
-          </div>
-          <span class="card-arrow" aria-hidden="true">→</span>
-        </div>
-      </a>
-
       <a class="catalog-card" data-game-id="flight" href="flight/">
         <div class="card-art art-flight" aria-hidden="true">
-          <img src="flight/pig.webp" alt="" width="164" height="164">
+          <img src="flight/cover.webp" alt="" width="512" height="512">
         </div>
         <div class="card-body">
           <div>
             <h2 data-en="When Pigs Fly">大飞猪</h2>
             <p data-en="Pick a pig or a turtle and flap your way through the clouds.">选飞天猪或小乌龟，挑战无尽云门。</p>
           </div>
-          <span class="card-arrow" aria-hidden="true">→</span>
-        </div>
-      </a>
-
-      <a class="catalog-card" data-game-id="circle" href="circle/">
-        <div class="card-art art-circle" aria-hidden="true">
-          <div class="art-doodle"></div>
-        </div>
-        <div class="card-body">
-          <div>
-            <h2 data-en="Draw a Circle">画个圆</h2>
-            <p data-en="Draw a circle in one stroke and see how close you get.">一笔画完，看看你画得有多圆。</p>
-          </div>
-          <span class="card-arrow" aria-hidden="true">↗</span>
-        </div>
-      </a>
-
-      <a class="catalog-card" data-game-id="beach" href="beach/">
-        <div class="card-art art-beach" aria-hidden="true"><span class="beach-shell"></span><span class="beach-crab"></span></div>
-        <div class="card-body">
-          <div><h2 data-en="Sand Scribbles">沙滩画线</h2><p data-en="Draw in the sand, then let the sea breeze carry it away.">在沙滩上随手画几笔，让海风慢慢带走。</p></div>
           <span class="card-arrow" aria-hidden="true">→</span>
         </div>
       </a>
@@ -130,17 +63,6 @@
           <div>
             <h2 data-en="Smoke Break">来一口</h2>
             <p data-en="Take a breather.">歇一小会儿</p>
-          </div>
-          <span class="card-arrow" aria-hidden="true">→</span>
-        </div>
-      </a>
-
-      <a class="catalog-card" data-game-id="betel" href="betel/">
-        <div class="card-art art-betel" aria-hidden="true"></div>
-        <div class="card-body">
-          <div>
-            <h2 data-en="Betel Nut Simulator">嚼槟榔</h2>
-            <p data-en="Watch the nut crumple and fray. The more you chew, the harder it gets.">每嚼一口，槟榔都会变形。越嚼越费劲。</p>
           </div>
           <span class="card-arrow" aria-hidden="true">→</span>
         </div>

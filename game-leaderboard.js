@@ -166,5 +166,17 @@ function createGameLeaderboard({ gameId, scoreUnit }) {
       write(pendingKey, pending);
       void sync();
     },
+    getRank(score) {
+      if (!Number.isFinite(score) || score <= 0 || !data?.entries) return null;
+      const list = data.entries;
+      for (let i = 0; i < 3; i++) {
+        const entry = list[i];
+        if (!entry || score >= entry.score) return i + 1;
+      }
+      return null;
+    },
+    hasData() {
+      return Boolean(data);
+    },
   };
 }

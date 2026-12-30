@@ -1,27 +1,33 @@
 import { advance, DIRECTIONS, DODGE_POINTS, newRound, score } from './rules.mjs';
 import { boardRenderer } from './board.mjs';
+import { sfx } from '../../shared/3d/sfx.js';
+import { createGameShell } from '../../shared/3d/game-shell.js';
 
-const cabinet = document.querySelector('.snake-cabinet');
+const root = document.querySelector('.snake-game');
 const board = document.querySelector('#snake-board');
-const overlay = document.querySelector('#snake-overlay');
-const title = document.querySelector('#snake-overlay-title');
-const details = document.querySelector('#snake-overlay-details');
-const playButton = document.querySelector('#snake-play');
-const playLabel = document.querySelector('#snake-play-label');
-const pauseButton = document.querySelector('#snake-pause');
+const joyRing = document.querySelector('#snake-joy');
+const joyKnob = document.querySelector('#snake-joy-knob');
 const scoreLabel = document.querySelector('#snake-score');
 const bestLabel = document.querySelector('#snake-best');
-const dodgesLabel = document.querySelector('#snake-dodges');
-const status = document.querySelector('#snake-status');
-const controls = Array.from(document.querySelectorAll('.snake-pad button'));
-const renderer = boardRenderer(board);
+const finalScoreLabel = document.querySelector('#snake-final-score');
+const finalBestLabel = document.querySelector('#snake-final-best');
+const finalDodgesLabel = document.querySelector('#snake-final-dodges');
+const recordBadge = document.querySelector('#snake-record-badge');
+const retryButton = document.querySelector('#game-retry-btn');
+const resumeButton = document.querySelector('#game-resume-btn');
+
 const translate = siteLanguage.text;
 const leaderboard = createGameLeaderboard({
   gameId: 'snake',
-  scoreUnit: score => translate(' 分', score === 1 ? ' point' : ' points'),
+  scoreUnit: value => translate(' 分', value === 1 ? ' point' : ' points'),
 });
+
 const bestKey = 'moyu-snake-best';
-const SWIPE_HOLD_MS = 220;
+const DRAG_DEADZONE_PX = 12;
+const DRAG_LEASH_PX = 34;
+const SWIPE_HOLD_MS = 105;
+const CHOMP_REVEAL_MS = 400;
+const MAX_QUEUED_TURNS = 2;
 
 const keyDirections = {
   ArrowUp: DIRECTIONS.up, KeyW: DIRECTIONS.up,
@@ -31,12 +37,12 @@ const keyDirections = {
 };
 
 const held = new Map();
-let queuedSource;
-let gesture;
+let gesture = null;
 let round = newRound();
-let mode = 'ready';
+let mode = 'loading';
 let frameId;
 let lastFrame;
+let resultTimer;
 let best = 0;
 let record = false;
 
@@ -44,89 +50,170 @@ try {
   const saved = Number(localStorage.getItem(bestKey));
   if (Number.isSafeInteger(saved) && saved > 0) best = saved;
 } catch {
-  // The session still keeps a best score when storage is unavailable.
+  // Keep in-memory best score when storage is unavailable.
 }
 
+const renderer = boardRenderer(board);
+
+function getShareUrl() {
+  const { protocol, hostname, origin, pathname } = window.location;
+  if (protocol === 'http:' && (hostname === '127.0.0.1' || hostname === 'localhost')) {
+    return `https://moyutime.work${pathname}`;
+  }
+  return `${origin}${pathname}`;
+}
+
+function buildShareText(pts, dodges, rank, isRecord) {
+  const dodgeZh = dodges > 0 ? `（惊险闪避 ${dodges} 次）` : '';
+  const dodgeEn = dodges > 0 ? ` (${dodges} close calls)` : '';
+
+  if (rank === 1 && pts > 0) {
+    return translate(
+      `🍎 我在「摸鱼 TIME · 蛇吃贪」拿了 ${pts} 分${dodgeZh}，冲上在线总榜第 1 名！👑 来试试你能撑多久？`,
+      `🍎 I scored ${pts}${dodgeEn} in Reverse Snake on Break Time — #1 on the global leaderboard! 👑 Can you beat it?`
+    );
+  }
+  if ((rank === 2 || rank === 3) && pts > 0) {
+    return translate(
+      `🍎 我在「摸鱼 TIME · 蛇吃贪」拿了 ${pts} 分${dodgeZh}，冲进在线总榜第 ${rank} 名！🔥 来挑战一下？`,
+      `🍎 I scored ${pts}${dodgeEn} in Reverse Snake on Break Time — #${rank} on the global leaderboard! 🔥 Think you can top it?`
+    );
+  }
+  if (isRecord && pts > 0) {
+    return translate(
+      `🍎 我在「摸鱼 TIME · 蛇吃贪」刷出新纪录 ${pts} 分${dodgeZh}！🐍 这回苹果躲大眼蛇，你能撑多久？`,
+      `🍎 New personal best: ${pts} points${dodgeEn} in Reverse Snake on Break Time! 🐍 See how long you can dodge the snake!`
+    );
+  }
+  return translate(
+    `🍎 我在「摸鱼 TIME · 蛇吃贪」拿了 ${pts} 分${dodgeZh}！🐍 你能躲过这只大眼蛇多久？`,
+    `🍎 I scored ${pts}${dodgeEn} in Reverse Snake on Break Time! 🐍 How long can you outrun the googly-eyed snake?`
+  );
+}
+
+const shell = createGameShell({
+  root,
+  sfx,
+  onStart: () => play(false),
+  onPause: () => pause(true),
+  onResume: () => play(false),
+  onRestart: () => play(true),
+  getSharePayload: () => {
+    const pts = score(round);
+    const rank = leaderboard.getRank(pts);
+    return {
+      title: translate('蛇吃贪 · 摸鱼 TIME', 'Reverse Snake · Break Time'),
+      text: buildShareText(pts, round.dodges, rank, record),
+      url: getShareUrl(),
+      mode: 'x',
+    };
+  },
+});
+
 function setText(element, value) {
+  if (!element) return;
   const text = String(value);
   if (element.textContent !== text) element.textContent = text;
 }
 
-function updateStatus() {
-  let state = mode;
-  let message;
-  if (mode === 'ready') {
-    message = translate('等待开始', 'Ready');
-  } else if (mode === 'paused') {
-    message = translate('游戏已暂停', 'Game paused');
-  } else if (mode === 'over') {
-    message = translate('本局结束', 'Round over');
-  } else if (round.pounce) {
-    state = round.pounce.steps === 0 ? 'warning' : 'strike';
-    message = state === 'warning'
-      ? translate('小心红格！', 'Watch the red tiles!')
-      : translate('蛇扑过来了！', 'Here it comes!');
-  } else if (round.now - round.bonusAt < 1050) {
-    state = 'bonus';
-    message = translate(`惊险闪避 +${DODGE_POINTS}`, `Close call +${DODGE_POINTS}`);
-  } else {
-    message = translate('蛇在转悠', 'The snake is on the move');
+function updateHudAlert() {
+  let alertState = '';
+  if (mode === 'playing') {
+    if (round.pounce) alertState = 'danger';
+    else if (round.now - round.bonusAt < 1050) alertState = 'bonus';
   }
-  if (status.dataset.state !== state) status.dataset.state = state;
-  setText(status, message);
+  if (root.dataset.alert !== alertState) root.dataset.alert = alertState;
 }
 
-function refreshOverlay() {
-  overlay.hidden = mode === 'running';
-  title.hidden = mode === 'ready';
-  details.hidden = mode !== 'over';
-  if (mode === 'over') {
-    setText(title, translate('被吃掉了！', 'You got eaten!'));
-    const result = score(round);
-    const points = `${result} ${result === 1 ? 'point' : 'points'}`;
-    setText(details, record
-      ? translate(`新纪录 · ${result} 分`, `New best · ${points}`)
-      : translate(`本局 ${result} 分`, points));
-    setText(playLabel, translate('再来一局', 'Play again'));
-  } else if (mode === 'paused') {
-    setText(title, translate('游戏暂停', 'Paused'));
-    setText(playLabel, translate('继续游戏', 'Resume'));
-  } else {
-    setText(playLabel, translate('开始游戏', 'Start game'));
-  }
+function hideJoystick() {
+  if (joyRing) joyRing.hidden = true;
+}
+
+function showJoystick(ax, ay, dx, dy) {
+  if (!joyRing || !joyKnob) return;
+  joyRing.hidden = false;
+  joyRing.style.left = `${ax}px`;
+  joyRing.style.top = `${ay}px`;
+  const dist = Math.hypot(dx, dy);
+  const clamp = Math.min(dist, 24);
+  const kx = dist > 0.1 ? (dx / dist) * clamp : 0;
+  const ky = dist > 0.1 ? (dy / dist) * clamp : 0;
+  joyKnob.style.transform = `translate3d(${kx.toFixed(1)}px, ${ky.toFixed(1)}px, 0)`;
 }
 
 function render() {
   const points = score(round);
   setText(scoreLabel, String(points).padStart(3, '0'));
   setText(bestLabel, String(Math.max(best, points)).padStart(3, '0'));
-  setText(dodgesLabel, round.dodges);
-  updateStatus();
+  updateHudAlert();
   renderer.draw(round);
 }
 
 function clearInputs() {
   held.clear();
-  queuedSource = null;
   gesture = null;
+  hideJoystick();
   round.queuedDirection = null;
-  for (const button of controls) button.removeAttribute('data-held');
+  round.directionQueue = [];
 }
 
-function changeMode(next) {
-  mode = next;
-  cabinet.dataset.mode = next;
-  pauseButton.disabled = next !== 'running';
-  refreshOverlay();
-  render();
+function enqueueDirection(direction) {
+  if (!round.directionQueue) round.directionQueue = [];
+  const last = round.directionQueue.at(-1);
+  if (last === direction) return;
+  if (round.directionQueue.length >= MAX_QUEUED_TURNS) {
+    round.directionQueue[round.directionQueue.length - 1] = direction;
+  } else {
+    round.directionQueue.push(direction);
+  }
+}
+
+function syncResultCard() {
+  const points = score(round);
+  setText(finalScoreLabel, points);
+  setText(finalBestLabel, Math.max(best, points));
+  setText(finalDodgesLabel, round.dodges);
+  if (recordBadge) recordBadge.hidden = !record;
 }
 
 function frame(time) {
   const elapsed = lastFrame === undefined ? 0 : Math.min(50, time - lastFrame);
   lastFrame = time;
   const swipeDirection = gesture && round.now >= gesture.repeatAt ? gesture.direction : null;
+
+  const prevPlayerMovedAt = round.playerMovedAt;
+  const prevPounce = round.pounce;
+  const prevPounceSteps = prevPounce?.steps ?? -1;
+  const prevFruitsEaten = round.fruitsEaten;
+  const prevDodges = round.dodges;
+  const prevAlive = round.alive;
+
   advance(round, elapsed, swipeDirection ?? Array.from(held.values()).at(-1) ?? null);
+
+  if (round.playerMovedAt !== prevPlayerMovedAt && round.alive) {
+    sfx.play('tap');
+  }
+  if (!prevPounce && round.pounce) {
+    sfx.play('alert');
+    renderer.fxWarn();
+  } else if (prevPounceSteps === 0 && round.pounce && round.pounce.steps >= 1) {
+    sfx.play('spin');
+    renderer.fxStrike();
+  }
+  if (round.fruitsEaten > prevFruitsEaten) {
+    sfx.play('pop');
+    renderer.fxFruit(round.lastEatenFruit);
+  }
+  if (round.dodges > prevDodges) {
+    sfx.play('win');
+    renderer.fxDodge(round.player, `+${DODGE_POINTS}`);
+  }
+
   if (!round.alive) {
+    if (prevAlive) {
+      sfx.play('fail');
+      renderer.fxEaten(round.player, translate('咔嚓！', 'CHOMP!'));
+    }
     const points = score(round);
     record = points > best;
     if (points > 0) leaderboard.submit(points);
@@ -135,146 +222,199 @@ function frame(time) {
       try {
         localStorage.setItem(bestKey, String(best));
       } catch {
-        // The session record is already updated.
+        // Session best is already updated.
       }
     }
     clearInputs();
-    changeMode('over');
-    playButton.focus({ preventScroll: true });
+    mode = 'dying';
+    render();
+    syncResultCard();
+
+    clearTimeout(resultTimer);
+    resultTimer = setTimeout(() => {
+      if (mode !== 'dying') return;
+      mode = 'over';
+      shell.resetShareLabel();
+      shell.setPhase('over');
+      retryButton?.focus({ preventScroll: true });
+    }, CHOMP_REVEAL_MS);
     return;
   }
+
   render();
   frameId = requestAnimationFrame(frame);
 }
 
-function play() {
-  if (mode === 'running') return;
-  if (mode !== 'paused') round = newRound();
+function play(forceFresh = false) {
+  if (mode === 'playing') return;
+  clearTimeout(resultTimer);
+  sfx.unlock();
+  sfx.play('pop');
+  if (forceFresh || mode !== 'paused') {
+    round = newRound();
+    round.directionQueue = [];
+    record = false;
+  }
   clearInputs();
   lastFrame = undefined;
-  changeMode('running');
+  mode = 'playing';
+  shell.setPhase('playing');
+  render();
   board.focus({ preventScroll: true });
   frameId = requestAnimationFrame(frame);
 }
 
 function pause(focus = false) {
-  if (mode !== 'running') return;
+  if (mode !== 'playing') return;
   cancelAnimationFrame(frameId);
   clearInputs();
-  changeMode('paused');
-  if (focus) playButton.focus({ preventScroll: true });
+  mode = 'paused';
+  shell.setPhase('paused');
+  render();
+  if (focus) resumeButton?.focus({ preventScroll: true });
 }
 
-function press(source, direction) {
-  held.delete(source);
-  held.set(source, direction);
-  queueMove(source, direction);
+function pressKey(code, direction) {
+  held.delete(code);
+  held.set(code, direction);
+  enqueueDirection(direction);
 }
 
-function queueMove(source, direction) {
-  queuedSource = source;
-  round.queuedDirection = direction;
+function releaseKey(code) {
+  held.delete(code);
 }
 
-function release(source, cancelled = false) {
-  held.delete(source);
-  if (cancelled && queuedSource === source) round.queuedDirection = null;
-}
-
+// Responsive keyboard controls with 2-step cornering turn buffer
 window.addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
   const direction = keyDirections[event.code];
-  if (mode === 'running' && direction) {
+  if (mode === 'playing' && direction) {
     event.preventDefault();
-    if (!event.repeat) press(event.code, direction);
-  } else if (event.code === 'Escape' && mode === 'running') {
+    sfx.unlock();
+    if (!event.repeat) pressKey(event.code, direction);
+  } else if (event.code === 'Escape' && mode === 'playing') {
     event.preventDefault();
     pause(true);
-  } else if (event.code === 'Space' && !event.target.closest?.('button, a')) {
+  } else if (
+    (event.code === 'Space' || event.code === 'Enter') &&
+    !event.target.closest?.('button, a')
+  ) {
     event.preventDefault();
     if (event.repeat) return;
-    if (mode === 'running') pause(true);
-    else play();
+    if (mode === 'playing') pause(true);
+    else if (shell.getPhase() === 'ready') play(false);
+    else if (mode === 'paused') play(false);
+    else if (mode === 'over') play(true);
   }
 });
 
-window.addEventListener('keyup', event => release(event.code));
+window.addEventListener('keyup', event => releaseKey(event.code));
 
-for (const button of controls) {
-  const direction = DIRECTIONS[button.dataset.direction];
-  button.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || !event.isPrimary) return;
-    if (mode === 'ready') play();
-    if (mode !== 'running') return;
-    event.preventDefault();
-    button.setPointerCapture(event.pointerId);
-    button.dataset.held = String(event.pointerId);
-    press(event.pointerId, direction);
-  });
-  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-    button.addEventListener(type, event => {
-      if (button.dataset.held !== String(event.pointerId)) return;
-      button.removeAttribute('data-held');
-      release(event.pointerId, type !== 'pointerup');
-    });
-  }
-  button.addEventListener('click', event => {
-    if (event.detail !== 0) return;
-    if (mode === 'ready') play();
-    if (mode === 'running') queueMove(null, direction);
-  });
-}
-
+// Buttery sliding-leash floating joystick + instant swipe + tap-to-step fallback
 board.tabIndex = -1;
 board.addEventListener('pointerdown', event => {
-  if (mode !== 'running' || event.button !== 0 || !event.isPrimary) return;
-  board.setPointerCapture(event.pointerId);
-  gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, direction: null, repeatAt: Infinity };
+  if (mode !== 'playing' || event.button !== 0 || !event.isPrimary) return;
+  sfx.unlock();
+  try {
+    board.setPointerCapture(event.pointerId);
+  } catch {
+    // Ignore synthetic pointer events without an active pointer ID.
+  }
+  gesture = {
+    id: event.pointerId,
+    ax: event.clientX,
+    ay: event.clientY,
+    startX: event.clientX,
+    startY: event.clientY,
+    moved: false,
+    direction: null,
+    repeatAt: Infinity,
+  };
 });
 
 board.addEventListener('pointermove', event => {
-  if (gesture?.id !== event.pointerId) return;
-  const x = event.clientX - gesture.x;
-  const y = event.clientY - gesture.y;
-  if (Math.max(Math.abs(x), Math.abs(y)) < 16) return;
-  const direction = Math.abs(x) >= Math.abs(y)
-    ? (x > 0 ? DIRECTIONS.right : DIRECTIONS.left)
-    : (y > 0 ? DIRECTIONS.down : DIRECTIONS.up);
-  gesture.x = event.clientX;
-  gesture.y = event.clientY;
-  if (gesture.direction === direction) return;
-  if (!gesture.direction) gesture.repeatAt = round.now + SWIPE_HOLD_MS;
-  gesture.direction = direction;
-  queueMove(event.pointerId, direction);
+  if (gesture?.id !== event.pointerId || mode !== 'playing') return;
+  const dx = event.clientX - gesture.ax;
+  const dy = event.clientY - gesture.ay;
+  const dist = Math.hypot(dx, dy);
+
+  if (dist < DRAG_DEADZONE_PX) {
+    if (gesture.moved) showJoystick(gesture.ax, gesture.ay, dx, dy);
+    return;
+  }
+
+  // Sliding leash: anchor gently follows finger beyond 34px so reversing/turning takes just a tiny flick!
+  if (dist > DRAG_LEASH_PX) {
+    const scale = (dist - DRAG_LEASH_PX) / dist;
+    gesture.ax += dx * scale;
+    gesture.ay += dy * scale;
+  }
+
+  const ndx = event.clientX - gesture.ax;
+  const ndy = event.clientY - gesture.ay;
+  showJoystick(gesture.ax, gesture.ay, ndx, ndy);
+
+  const direction = Math.abs(ndx) >= Math.abs(ndy)
+    ? (ndx > 0 ? DIRECTIONS.right : DIRECTIONS.left)
+    : (ndy > 0 ? DIRECTIONS.down : DIRECTIONS.up);
+
+  gesture.moved = true;
+  if (gesture.direction !== direction) {
+    if (!gesture.direction) {
+      gesture.repeatAt = round.now + SWIPE_HOLD_MS;
+    } else {
+      // Instant direction switch while dragging — no waiting!
+      gesture.repeatAt = round.now;
+    }
+    gesture.direction = direction;
+    enqueueDirection(direction);
+  }
 });
 
 for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
   board.addEventListener(type, event => {
     if (gesture?.id !== event.pointerId) return;
+    const ended = gesture;
     gesture = null;
-    release(event.pointerId, type !== 'pointerup');
+    hideJoystick();
+
+    // Tap-to-step: a quick tap without dragging steps 1 tile toward the tap relative to the apple!
+    if (type === 'pointerup' && !ended.moved && mode === 'playing') {
+      const rect = board.getBoundingClientRect();
+      const tapX = event.clientX - rect.left;
+      const tapY = event.clientY - rect.top;
+      const applePt = renderer.getPlayerScreenPos(round.player);
+      const dx = tapX - applePt.x;
+      const dy = tapY - applePt.y;
+      if (Math.hypot(dx, dy) > 10) {
+        const direction = Math.abs(dx) >= Math.abs(dy)
+          ? (dx > 0 ? DIRECTIONS.right : DIRECTIONS.left)
+          : (dy > 0 ? DIRECTIONS.down : DIRECTIONS.up);
+        enqueueDirection(direction);
+      }
+    }
   });
 }
 
+// Required mobile/focus hygiene per GAME_RULES.md
 document.addEventListener('contextmenu', event => {
-  if (event.target.closest('.snake-screen, button, a')) {
+  if (event.target.closest('.moyu-game')) {
     event.preventDefault();
     clearInputs();
   }
 });
-window.addEventListener('blur', () => pause());
+window.addEventListener('blur', () => pause(false));
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) pause();
+  if (document.hidden) pause(false);
 });
 
-playButton.addEventListener('click', play);
-pauseButton.addEventListener('click', () => pause(true));
-siteLanguage.onChange(() => {
-  refreshOverlay();
-  updateStatus();
-});
 new ResizeObserver(() => {
   renderer.resize();
   renderer.draw(round);
 }).observe(board);
+
+// Initial draw + transition splash from Loading -> Ready
+round.directionQueue = [];
 render();
+mode = 'ready';
+shell.markReady();

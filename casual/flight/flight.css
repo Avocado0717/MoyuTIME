@@ -1,186 +1,140 @@
-.flight-page {
-  width: min(100% - 32px, 920px);
-  padding-bottom: 32px;
-  --flight-ink: #322449;
-  --flight-accent: #6447a1;
+/* When Pigs Fly (大飞猪) accents layered cleanly on top of shared/3d/shell.css */
+
+.flight-game {
+  --mg-ink: #271c3c;
+  --mg-paper: #fffcff;
+  --mg-border: #322449;
+  --mg-accent: #c9b4ff;
+  --mg-accent-shadow: #674ca6;
+  background: #9cd4ff;
 }
 
-.flight-board {
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-  height: clamp(370px, 56vw, 475px);
-  border-color: #ded2f0;
+.flight-game .moyu-cta.is-primary:hover,
+.flight-game .moyu-cta.is-icon.is-primary:hover {
+  background: #d7c7ff;
+}
+
+.flight-game .moyu-loader-bar {
+  background: #8766d6;
+}
+
+.flight-game .moyu-mini-board {
+  border-color: #dfd6f0;
+  background: #f6f2fc;
+}
+
+.flight-game .moyu-mini-board .leaderboard-entry[data-you] {
+  background: #322449;
+  color: #fffcff;
+}
+
+.flight-game .moyu-mini-board .leaderboard-entry[data-you] .leaderboard-score {
+  color: #dfd2ff;
+}
+
+.flight-game .moyu-mini-board .leaderboard-you {
+  background: #7b5ac4;
+}
+
+.flight-game .moyu-result-meta span {
+  background: #f2ecfa;
+  color: #4f4168;
+}
+
+.flight-splash-cover {
+  width: 132px;
+  height: 132px;
   border-radius: 20px;
-  background: #eae1fb;
-  color: var(--flight-ink);
-  touch-action: manipulation;
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  user-select: none;
+  border: 2.5px solid var(--mg-border);
+  overflow: hidden;
+  background: linear-gradient(160deg, #7cc6ff 0%, #dcd4ff 70%, #ffe9d6 100%);
+  box-shadow: 0 4px 0 rgba(50, 36, 73, 0.24);
+  animation: flightCoverFloat 2.4s ease-in-out infinite;
 }
 
-.flight-board[data-state="over"] { cursor: pointer; }
-
-.flight-control {
-  touch-action: none;
-  cursor: pointer;
-}
-
-.flight-hud {
-  position: absolute;
-  z-index: 1;
-  inset: 14px 14px auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  pointer-events: none;
-}
-
-.flight-scores, .flight-pause {
-  background: #fffcffef;
-  border: 1px solid #fff;
-  border-radius: 12px;
-}
-
-.flight-scores {
-  display: flex;
-  align-items: center;
-  padding: 8px 0;
-}
-
-.flight-score {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  padding-inline: 12px;
-  font-size: 11px;
-  color: #5d506e;
-}
-
-.flight-score + .flight-score { border-inline-start: 1px solid #e8def1; }
-.flight-score strong { font: 700 16px/1.1 var(--mono); color: var(--flight-ink); }
-
-.flight-pause {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  color: var(--flight-ink);
-  cursor: pointer;
-  pointer-events: auto;
-}
-
-.flight-pause:hover { background: #fff; }
-.flight-pause span { width: 11px; height: 13px; border-inline: 3px solid currentColor; }
-
-.flight-menu {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 11px;
-  width: min(100% - 28px, 286px);
-  padding: 17px 18px 18px;
-  border: 1px solid #fff;
-  border-radius: 20px;
-  background: #fffcff;
-  box-shadow: 0 12px 32px #4a2d7930;
-  text-align: center;
-}
-
-.flight-menu h2 { margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -.035em; }
-.flight-result { margin: -4px 0 0; color: #5d506e; font-size: 13px; }
-.flight-retry-hint { margin: -3px 0 0; color: #5d506e; font-size: 12px; }
-
-.flight-avatars {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  min-width: 0;
+.flight-splash-cover img {
+  display: block;
   width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
 }
 
-.flight-avatars legend { margin: 0 auto 6px; padding: 0; color: #5d506e; font-size: 12px; }
-.flight-avatar { position: relative; cursor: pointer; }
+@keyframes flightCoverFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
 
-.flight-avatar-tile {
+/* Compact 2-pilot switcher on splash card */
+.flight-pilots {
+  width: 100%;
   display: grid;
-  grid-template-rows: 52px auto;
-  align-items: center;
-  justify-items: center;
-  gap: 3px;
-  padding: 5px 4px 7px;
-  border: 1px solid #e7deee;
-  border-radius: 12px;
-  background: #faf6fc;
-  font-size: 13px;
-  font-weight: 650;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
-.flight-avatar-tile img { width: 64px; height: 52px; object-fit: contain; }
-.flight-avatar-tile img { -webkit-user-drag: none; }
-.flight-avatar:hover .flight-avatar-tile { background: #f3ebfc; }
-.flight-avatar input:checked + .flight-avatar-tile { border-color: var(--flight-accent); background: #f1e7ff; box-shadow: inset 0 0 0 1px var(--flight-accent); }
-.flight-avatar input:focus-visible + .flight-avatar-tile { outline: 2px solid #624392; outline-offset: 3px; }
+.flight-pilot {
+  cursor: pointer;
+}
 
-.flight-start {
+.flight-pilot-pill {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  width: 100%;
+  gap: 7px;
   min-height: 44px;
-  border-radius: 10px;
-  background: var(--flight-accent);
-  color: #fff;
-  font-size: 14px;
-}
-
-.flight-start:hover { background: #533788; }
-.flight-play-icon { width: 9px; height: 11px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-
-.flight-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 6px 16px;
-  padding: 11px 1px 0;
-  color: var(--muted);
+  padding: 5px 10px;
+  border-radius: 12px;
+  border: 2px solid #dcd3ed;
+  background: #f7f3fc;
+  color: var(--mg-ink);
   font-size: 13px;
-  line-height: 1.55;
+  font-weight: 800;
+  transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
 }
 
-.flight-footer p { margin: 0; }
-.flight-footer kbd { padding: 1px 5px; border: 1px solid #e9e1ef; border-radius: 4px; background: #faf7fc; color: var(--flight-ink); font: inherit; }
-
-.flight-tools {
-  display: flex;
-  align-items: start;
-  gap: 10px;
+.flight-pilot-pill img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  -webkit-user-drag: none;
 }
 
-.flight-leaderboard {
-  min-width: 64px;
-  color: var(--flight-ink);
-  text-align: end;
-  text-shadow: 0 1px 3px #fffcff;
+.flight-pilots.is-compact .flight-pilot-pill {
+  min-height: 38px;
+  padding: 4px 8px;
+  font-size: 12px;
 }
 
-.flight-leaderboard h2 { margin: 0; font-size: 12px; line-height: 1.25; }
-.flight-leaderboard p { margin: 4px 0 0; font-size: 11px; }
-.flight-leaderboard p:empty { margin: 0; }
-.flight-leaderboard ol { margin: 4px 0 0; }
+.flight-pilots.is-compact .flight-pilot-pill img {
+  width: 24px;
+  height: 24px;
+}
 
-@media (max-width: 500px) {
-  .flight-board { padding-block-start: 96px; border-radius: 16px; }
-  .flight-hud { inset: 10px 10px auto; }
-  .flight-menu { gap: 7px; padding: 12px 14px; }
-  .flight-menu h2 { font-size: 22px; }
-  .flight-avatar-tile { grid-template-rows: 44px auto; }
-  .flight-avatar-tile img { height: 44px; }
-  .flight-leaderboard h2 { font-size: 11px; }
-  .flight-footer { font-size: 12px; }
+.flight-pilot:hover .flight-pilot-pill {
+  background: #efe7fb;
+}
+
+.flight-pilot input:checked + .flight-pilot-pill {
+  border-color: var(--mg-border);
+  background: #e5d8ff;
+  box-shadow: 0 3px 0 rgba(50, 36, 73, 0.22);
+}
+
+.flight-pilot input:focus-visible + .flight-pilot-pill {
+  outline: 2px solid #674ca6;
+  outline-offset: 2px;
+}
+
+/* Subtle bonus flash on score pill when nailing a close-call gate clear */
+.flight-game[data-alert="bonus"] .moyu-hud-pill:first-child {
+  border-color: #d97706;
+  background: rgba(255, 245, 204, 0.96);
+  color: #b45309;
+}
+
+/* Clean full-bleed stage for cover screenshot mode (?cover=1) */
+.flight-game[data-cover="true"] .moyu-game-hud,
+.flight-game[data-cover="true"] .moyu-overlay {
+  display: none !important;
 }

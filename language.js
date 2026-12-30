@@ -1,16 +1,20 @@
 "use strict";
 
 const siteLanguage = (() => {
-  const storageKey = "moyutime-language";
+  const sessionKey = "moyutime-ip-language";
+  const cookieName = "moyutime_lang";
+  const endpoint = "/.netlify/functions/locale";
   const root = document.documentElement;
   const toggle = document.querySelector(".language-toggle");
+  if (toggle) toggle.hidden = true;
+
   const entries = [
     ...Array.from(document.querySelectorAll("[data-en]"), element => ({
       zh: element.textContent,
       en: element.dataset.en,
       write: (value) => { element.textContent = value; },
     })),
-    ...["aria-label", "content"].flatMap(attribute =>
+    ...["aria-label", "content", "title"].flatMap(attribute =>
       Array.from(document.querySelectorAll("[data-en-" + attribute + "]"), element => ({
         zh: element.getAttribute(attribute),
         en: element.getAttribute("data-en-" + attribute),
@@ -18,49 +22,105 @@ const siteLanguage = (() => {
       })),
     ),
   ];
+
   let language;
 
+  function normalizeLanguage(value) {
+    if (value === "en" || value === "zh-CN") return value;
+    if (typeof value === "string" && /^zh(?:-|$)/i.test(value)) return "zh-CN";
+    if (typeof value === "string" && /^en(?:-|$)/i.test(value)) return "en";
+    return null;
+  }
+
+  function readQueryOverride() {
+    try {
+      const param = new URLSearchParams(window.location.search).get("lang");
+      return normalizeLanguage(param);
+    } catch {
+      return null;
+    }
+  }
+
+  function readCookieLanguage() {
+    try {
+      const parts = document.cookie ? document.cookie.split(";") : [];
+      for (const part of parts) {
+        const [name, ...rest] = part.trim().split("=");
+        if (name === cookieName) {
+          return normalizeLanguage(decodeURIComponent(rest.join("=")));
+        }
+      }
+    } catch {
+      // Ignore cookie access errors.
+    }
+    return null;
+  }
+
+  function readSessionLanguage() {
+    try {
+      return normalizeLanguage(sessionStorage.getItem(sessionKey));
+    } catch {
+      return null;
+    }
+  }
+
+  function saveSessionLanguage(value) {
+    try {
+      sessionStorage.setItem(sessionKey, value);
+    } catch {
+      // Ignore storage errors in restricted browsing contexts.
+    }
+  }
+
+  function browserDefault() {
+    const preferred = navigator.languages?.[0] || navigator.language || "zh-CN";
+    return /^zh(?:-|$)/i.test(preferred) ? "zh-CN" : "en";
+  }
+
   function apply(next) {
-    if (next === language) return;
+    if (!next || next === language) return;
     language = next;
     const english = language === "en";
     root.lang = language;
     for (const entry of entries) entry.write(english ? entry.en : entry.zh);
-    toggle.lang = english ? "zh-CN" : "en";
-    toggle.textContent = english ? "中文" : "EN";
-    toggle.setAttribute("aria-label", english ? "切换到中文" : "Switch to English");
     document.dispatchEvent(new Event("site-language-change"));
   }
 
-  function readPreference() {
-    let saved;
+  async function syncFromIp() {
     try {
-      saved = localStorage.getItem(storageKey);
+      const response = await fetch(endpoint, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(3000),
+      });
+      if (!response.ok) return;
+      const data = await response.json();
+      const detected = normalizeLanguage(data?.language);
+      if (data?.source === "ip" && detected) {
+        saveSessionLanguage(detected);
+        apply(detected);
+      }
     } catch {
-      if (language) return;
+      // Keep the browser-detected fallback when the locale endpoint is unavailable.
     }
-    apply(saved === "en" ? "en" : "zh-CN");
   }
 
-  toggle.addEventListener("click", () => {
-    const next = language === "en" ? "zh-CN" : "en";
-    try {
-      localStorage.setItem(storageKey, next);
-    } catch {
-      // The switch still works on the current page.
-    }
-    apply(next);
-  });
-  window.addEventListener("storage", (event) => {
-    if (event.key === storageKey || event.key === null) readPreference();
-  });
+  const override = readQueryOverride();
+  if (override) {
+    apply(override);
+  } else {
+    const initial = readCookieLanguage() || readSessionLanguage() || browserDefault();
+    apply(initial);
+    void syncFromIp();
+  }
+
   window.addEventListener("pageshow", (event) => {
-    if (event.persisted) readPreference();
+    if (event.persisted && !readQueryOverride()) {
+      void syncFromIp();
+    }
   });
-  readPreference();
-  toggle.hidden = false;
 
   return {
+    current: () => language,
     text: (zh, en) => language === "en" ? en : zh,
     onChange: (listener) => document.addEventListener("site-language-change", listener),
   };

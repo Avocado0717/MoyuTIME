@@ -1,151 +1,189 @@
 'use strict';
 
 (() => {
-  const grid = document.querySelector('#recommendations');
-  const registryUrl = 'game-registry.json';
+  const grid = document.querySelector('#home-game-grid');
+  if (!grid) return;
 
-  async function loadRegistry() {
-    const response = await fetch(registryUrl, {
-      cache: 'no-cache',
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!response.ok) throw new Error('Game list unavailable');
-    const games = await response.json();
-    if (!Array.isArray(games)) throw new Error('Invalid game list');
-    return games;
+  const tabs = [...document.querySelectorAll('.category-tab[data-category]')];
+  const sortGroup = document.querySelector('.sort-pills');
+  const sortButtons = [...document.querySelectorAll('.sort-pill[data-sort]')];
+  const noteEl = document.querySelector('#category-note');
+  const countEl = document.querySelector('#category-count');
+
+  const RECOMMENDED_LIMIT = 4;
+  const VALID_CATEGORIES = new Set(tabs.map(tab => tab.dataset.category));
+  const CATEGORY_NOTES = {
+    all: { zh: '', en: '' },
+    recommended: { zh: '按热度精选推荐', en: 'Most played right now' },
+    daily: { zh: '每天 00:00 更新（北京时间）', en: 'Refreshes daily at 00:00 UTC+8' },
+    casual: { zh: '随时开一局，想重来就重来', en: 'Jump in anytime, replay freely' },
+    world: { zh: '代表你的国家或地区出战', en: 'Play for your country or region' },
+  };
+
+  let activeCategory = readHashCategory();
+  let activeSort = 'popular';
+  let countsByGame = {};
+  let countsLoaded = false;
+
+  const cardMap = new Map(
+    [...grid.querySelectorAll('.home-card[data-game-id]')].map(card => [card.dataset.gameId, card]),
+  );
+
+  function readHashCategory() {
+    const hash = window.location.hash.replace(/^#/, '');
+    return VALID_CATEGORIES.has(hash) ? hash : 'all';
   }
 
-  function artElement(game) {
-    const art = document.createElement('div');
-    art.className = `card-art art-${game.art || 'plain'}`;
-    art.setAttribute('aria-hidden', 'true');
+  function formatCompactCount(count) {
+    if (!Number.isSafeInteger(count) || count < 0) return '0';
+    if (count >= 1_000_000) {
+      const value = count / 1_000_000;
+      return `${value >= 10 ? Math.round(value) : value.toFixed(1).replace(/\.0$/, '')}M`;
+    }
+    if (count >= 10_000) return `${Math.round(count / 1000)}K`;
+    if (count >= 1000) return `${(count / 1000).toFixed(1).replace(/\.0$/, '')}K`;
+    return String(count);
+  }
 
-    if (game.art === 'flight') {
-      const pig = document.createElement('img');
-      pig.src = 'casual/flight/pig.webp';
-      pig.alt = '';
-      pig.width = 164;
-      pig.height = 164;
-      art.append(pig);
-    } else if (game.art === 'daily') {
-      const target = document.createElement('div');
-      target.className = 'art-target';
-      for (const className of ['target-ring', 'target-point', 'target-guess']) {
-        const mark = document.createElement('span');
-        mark.className = className;
-        target.append(mark);
-      }
-      art.append(target);
-    } else if (game.art === 'paper') {
-      for (const className of ['paper-cover-bin', 'paper-cover-ball']) {
-        const item = document.createElement('span');
-        item.className = className;
-        art.append(item);
-      }
-    } else if (game.art === 'circle') {
-      const doodle = document.createElement('div');
-      doodle.className = 'art-doodle';
-      art.append(doodle);
-    } else if (game.art === 'smoke') {
-      const cigarette = document.createElement('div');
-      cigarette.className = 'art-cigarette';
-      art.append(cigarette);
-    } else if (game.art === 'fish') {
-      const fish = document.createElement('span');
-      fish.className = 'fish-preview';
-      fish.append(document.createElement('span'));
-      art.append(fish);
-    } else if (game.art === 'bubble') {
-      const bubble = document.createElement('span');
-      bubble.className = 'bubble-preview';
-      art.append(bubble);
-    } else if (game.art === 'progress') {
-      const track = document.createElement('span');
-      track.className = 'progress-preview-track';
-      track.append(document.createElement('span'));
-      const eye = document.createElement('span');
-      eye.className = 'progress-preview-eye';
-      eye.textContent = '◉';
-      art.append(track, eye);
-    } else if (game.art === 'beach') {
-      const shell = document.createElement('span');
-      shell.className = 'beach-shell';
-      const crab = document.createElement('span');
-      crab.className = 'beach-crab';
-      art.append(shell, crab);
-    } else if (!['betel', 'undercover', 'elevator', 'order', 'odd-color', 'snake'].includes(game.art)) {
-      const icon = document.createElement('span');
-      icon.className = 'recommend-icon';
-      icon.textContent = Array.from(game.title?.zh ?? '?')[0];
-      art.append(icon);
+  function countFor(card) {
+    const value = countsByGame[card.dataset.gameId];
+    return Number.isSafeInteger(value) && value > 0 ? value : 0;
+  }
+
+  function orderFor(card) {
+    const value = Number(card.dataset.order);
+    return Number.isFinite(value) ? value : 9999;
+  }
+
+  function updateCardPlays(card) {
+    const plays = card.querySelector('.home-card-plays');
+    const valueEl = card.querySelector('.plays-value');
+    if (!plays || !valueEl) return;
+
+    const count = countFor(card);
+    valueEl.textContent = countsLoaded ? formatCompactCount(count) : '—';
+    const label = siteLanguage.text(
+      `${count.toLocaleString()} 次访问`,
+      `${count.toLocaleString()} visits`,
+    );
+    plays.setAttribute('aria-label', label);
+  }
+
+  function compareByPopularity(first, second) {
+    const diff = countFor(second) - countFor(first);
+    return diff !== 0 ? diff : orderFor(first) - orderFor(second);
+  }
+
+  function compareByNewest(first, second) {
+    return orderFor(first) - orderFor(second);
+  }
+
+  function render() {
+    const allCards = [...cardMap.values()];
+
+    for (const tab of tabs) {
+      const selected = tab.dataset.category === activeCategory;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      if (selected) grid.setAttribute('aria-labelledby', tab.id);
     }
 
-    return art;
+    const isRecommended = activeCategory === 'recommended';
+    if (sortGroup) sortGroup.hidden = isRecommended;
+    for (const button of sortButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.sort === activeSort));
+    }
+
+    let visible;
+    if (isRecommended) {
+      visible = [...allCards].sort(compareByPopularity).slice(0, RECOMMENDED_LIMIT);
+    } else {
+      visible = activeCategory === 'all'
+        ? [...allCards]
+        : allCards.filter(card => card.dataset.category === activeCategory);
+      visible.sort(activeSort === 'newest' ? compareByNewest : compareByPopularity);
+    }
+
+    const visibleSet = new Set(visible);
+    const hidden = allCards.filter(card => !visibleSet.has(card));
+    for (const card of visible) {
+      card.hidden = false;
+      updateCardPlays(card);
+    }
+    for (const card of hidden) {
+      card.hidden = true;
+    }
+    grid.append(...visible, ...hidden);
+
+    if (noteEl) {
+      const note = CATEGORY_NOTES[activeCategory] || CATEGORY_NOTES.all;
+      noteEl.textContent = siteLanguage.text(note.zh, note.en);
+    }
+    if (countEl) {
+      const shown = visible.length;
+      const total = allCards.length;
+      countEl.textContent = activeCategory === 'all'
+        ? siteLanguage.text(`${total} 款`, `${total} games`)
+        : `${shown} / ${total}`;
+    }
   }
 
-  function createCard(game, language, count) {
-    const card = document.createElement('a');
-    card.className = 'catalog-card recommend-card';
-    card.href = game.href;
-    card.append(artElement(game));
-
-    const body = document.createElement('div');
-    body.className = 'card-body';
-    const copy = document.createElement('div');
-    const title = document.createElement('h3');
-    title.textContent = game.title[language];
-    const description = document.createElement('p');
-    description.textContent = game.description[language];
-    const views = document.createElement('span');
-    views.className = 'game-page-views';
-    views.textContent = language === 'en'
-      ? `${count.toLocaleString()} visits`
-      : `${count.toLocaleString()} 次访问`;
-    copy.append(title, description, views);
-
-    const arrow = document.createElement('span');
-    arrow.className = 'card-arrow';
-    arrow.setAttribute('aria-hidden', 'true');
-    arrow.textContent = '→';
-    body.append(copy, arrow);
-    card.append(body);
-    return card;
+  function selectCategory(next, updateHash = true) {
+    if (!VALID_CATEGORIES.has(next)) return;
+    activeCategory = next;
+    render();
+    if (updateHash) {
+      const targetHash = next === 'all' ? '' : `#${next}`;
+      if (window.location.hash !== targetHash) {
+        history.replaceState(null, '', targetHash || window.location.pathname + window.location.search);
+      }
+    }
   }
 
-  function render(rankedGames) {
-    const language = document.documentElement.lang === 'en' ? 'en' : 'zh';
-    grid.replaceChildren(...rankedGames.slice(0, 2).map(game => {
-      const count = Number.isSafeInteger(countsByGame[game.id]) && countsByGame[game.id] > 0
-        ? countsByGame[game.id]
-        : 0;
-      return createCard(game, language, count);
-    }));
+  for (const [index, tab] of tabs.entries()) {
+    tab.addEventListener('click', () => selectCategory(tab.dataset.category));
+    tab.addEventListener('keydown', event => {
+      let targetIndex = null;
+      if (event.key === 'ArrowRight') targetIndex = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') targetIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') targetIndex = 0;
+      else if (event.key === 'End') targetIndex = tabs.length - 1;
+      if (targetIndex === null) return;
+      event.preventDefault();
+      const target = tabs[targetIndex];
+      target.focus();
+      selectCategory(target.dataset.category);
+    });
   }
 
-  let games;
-  let playCounts;
-  let countsByGame = {};
-  siteLanguage.onChange(() => {
-    if (games && playCounts) render(playCounts);
+  for (const button of sortButtons) {
+    button.addEventListener('click', () => {
+      const next = button.dataset.sort;
+      if (!next || next === activeSort) return;
+      activeSort = next;
+      render();
+    });
+  }
+
+  window.addEventListener('hashchange', () => {
+    selectCategory(readHashCategory(), false);
   });
 
-  async function refreshRecommendations() {
-    const [registry, counts] = await Promise.all([
-      loadRegistry(),
-      window.moyuGamePlays.getCounts(),
-    ]);
-    games = registry;
-    countsByGame = counts;
-    playCounts = [...games].sort((first, second) => {
-      const firstCount = Number.isSafeInteger(counts[first.id]) && counts[first.id] > 0 ? counts[first.id] : 0;
-      const secondCount = Number.isSafeInteger(counts[second.id]) && counts[second.id] > 0 ? counts[second.id] : 0;
-      return secondCount - firstCount;
-    });
-    render(playCounts);
+  siteLanguage.onChange(render);
+
+  async function refreshCounts() {
+    try {
+      countsByGame = await window.moyuGamePlays.getCounts();
+      countsLoaded = true;
+    } catch {
+      countsLoaded = false;
+    }
+    render();
   }
 
-  refreshRecommendations().catch(() => {});
+  render();
+  void refreshCounts();
   window.addEventListener('pageshow', event => {
-    if (event.persisted) refreshRecommendations().catch(() => {});
+    if (event.persisted) void refreshCounts();
   });
 })();

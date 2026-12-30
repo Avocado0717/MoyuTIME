@@ -1,10 +1,4 @@
-import { createLeaderboard } from '../lib/leaderboard.mjs';
+import handler from '../../server/functions/paper-leaderboard.mjs';
+import { netlifyHandler } from '../lib/handler.mjs';
 
-// The shared leaderboard ranks larger scores first, so scores encode remaining milliseconds.
-export default createLeaderboard({
-  storeName: 'paper-race-leaderboard',
-  topKey: 'top-three',
-  limit: 3,
-  minScore: 1,
-  maxScore: 604800000,
-});
+export default netlifyHandler(handler);

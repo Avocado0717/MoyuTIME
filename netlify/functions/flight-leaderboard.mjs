@@ -1,7 +1,4 @@
-import { createLeaderboard } from '../lib/leaderboard.mjs';
+import handler from '../../server/functions/flight-leaderboard.mjs';
+import { netlifyHandler } from '../lib/handler.mjs';
 
-export default createLeaderboard({
-  storeName: 'flight-leaderboard',
-  topKey: 'top-three',
-  limit: 3,
-});
+export default netlifyHandler(handler);

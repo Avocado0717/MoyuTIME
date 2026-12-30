@@ -1,8 +1,4 @@
-import { createLeaderboard } from '../lib/leaderboard.mjs';
+import handler from '../../server/functions/snake-leaderboard.mjs';
+import { netlifyHandler } from '../lib/handler.mjs';
 
-export default createLeaderboard({
-  storeName: 'snake-leaderboard',
-  topKey: 'top-three',
-  limit: 3,
-  minScore: 1,
-});
+export default netlifyHandler(handler);

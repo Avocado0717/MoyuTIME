@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" data-en-content="Compete in a live One Piece quiz with 10 random questions and 10 seconds per question." content="跨国匹配对手，同答随机 10 道《海贼王》知识题，每题 10 秒，交卷即看分。">
+  <title data-en="One Piece Quiz · Break Time">海贼王知识竞赛 · 摸鱼 TIME</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="onepiece.css?v=world-ten">
+  <script src="../../language.js" defer></script>
+  <script src="../../play-count.js" defer></script>
+  <script src="onepiece.js?v=world-ten" type="module"></script>
+</head>
+<body class="onepiece-page" data-game-id="onepiece">
+  <header class="site-header">
+    <div class="catalog-shell header-inner">
+      <a class="brand site-brand" href="../../index.html" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
+      <div class="header-actions">
+        <nav class="site-nav" data-en-aria-label="Game categories" aria-label="游戏分类">
+          <a href="../../daily/index.html" data-en="Daily">每日挑战</a>
+          <a href="../" data-en="Quick Games">放松一下</a>
+          <a class="world-nav" href="../../world/" aria-current="true" data-en="World Quiz">全球答题</a>
+        </nav>
+        <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="catalog-shell onepiece-shell">
+    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" aria-label="当前位置">
+      <a href="../../index.html" data-en="Home">首页</a><span aria-hidden="true">/</span><a href="../../world/" data-en="Which Country Knows … Best?">全世界最懂...的国家</a>
+    </nav>
+    <header class="onepiece-heading">
+      <div>
+        <h1><span data-en="One Piece">海贼王</span><span data-en="Quiz">知识竞赛</span></h1>
+        <p data-en="10 random questions · 10 seconds each">随机 10 题，每题 10 秒，交卷即看分。</p>
+      </div>
+      <button id="standings-open" class="onepiece-standings-open" type="button" aria-haspopup="dialog" aria-controls="standings-dialog" aria-labelledby="standings-open-label" aria-describedby="standings-top" disabled>
+        <span class="onepiece-standings-open-line">
+          <span id="standings-open-label" data-en="Global Top 3">国家总榜</span><span aria-hidden="true">↗</span>
+        </span>
+        <span id="standings-top" class="onepiece-standings-top" role="list"></span>
+      </button>
+    </header>
+
+    <section class="onepiece-board" aria-labelledby="quiz-title">
+      <figure id="quiz-visual" class="onepiece-visual">
+        <div id="quiz-chart" class="onepiece-chart" aria-hidden="true">
+          <span class="onepiece-compass">✧</span>
+          <span class="onepiece-hat">
+            <span class="onepiece-brim"></span>
+            <span class="onepiece-crown"></span>
+            <span class="onepiece-band"></span>
+          </span>
+        </div>
+        <img id="quiz-image" class="onepiece-question-image" alt="题目图片" draggable="false" hidden>
+      </figure>
+
+      <div class="onepiece-content">
+        <div class="onepiece-hud">
+          <h2 id="quiz-title" data-en="Online duel">在线对战</h2>
+          <span id="quiz-rank" class="onepiece-question-rank" hidden></span>
+          <span id="quiz-clock" class="onepiece-score" hidden><span data-en="Time left">剩余</span> <strong id="quiz-seconds" role="timer">10 秒</strong></span>
+        </div>
+        <div id="country-field" class="onepiece-country">
+          <span data-en="Playing for">代表国家或地区</span>
+          <strong id="quiz-country" role="status" data-en="Detecting…">识别中…</strong>
+          <span class="onepiece-country-note" data-en="Set automatically from your connection's IP location.">按当前网络的 IP 归属地自动锁定。</span>
+        </div>
+        <div id="quiz-matchup" class="onepiece-matchup" hidden>
+          <span id="match-your-country"></span>
+          <span data-en="vs.">对阵</span>
+          <span id="match-opponent-country"></span>
+        </div>
+        <div id="quiz-progress" class="onepiece-progress" hidden>
+          <strong id="quiz-position"></strong><span id="quiz-opponent-progress"></span>
+        </div>
+        <div id="quiz-waiting" class="onepiece-lobby" tabindex="-1" hidden>
+          <h3><span data-en="Your score">你的得分</span> <strong id="waiting-score"></strong></h3>
+          <p><span data-en="Total time">总用时</span> <strong id="waiting-time"></strong></p>
+          <p data-en="The result and answers will appear automatically when your opponent finishes.">对手完成后，这里会自动显示胜负和逐题答案。</p>
+        </div>
+        <div id="quiz-lobby" class="onepiece-lobby">
+          <h3 data-en="Find an opponent">寻找对手</h3>
+          <p data-en="You get the same 10 questions. Play at your own pace and see your score as soon as you finish.">双方同答随机抽出的 10 道题。提交后直接进入下一题，不用等对手。</p>
+          <p data-en="Earn 1 point per correct answer. Each question expires after 10 seconds. Faster total time breaks a tie.">每题 10 秒，答对得 1 分。超时自动跳题，同分时总用时更短的一方获胜。</p>
+          <p data-en="Match with a player from a different country or region. Wait up to 60 seconds.">仅匹配来自不同国家或地区的玩家，最多等待 60 秒。</p>
+          <button id="quiz-join" class="onepiece-button" type="button" disabled><span data-en="Start matchmaking">开始匹配</span><span aria-hidden="true">→</span></button>
+          <button id="quiz-cancel" class="onepiece-button onepiece-secondary" type="button" hidden data-en="Cancel matchmaking">取消匹配</button>
+        </div>
+        <form id="quiz-form" hidden>
+          <fieldset id="quiz-options">
+            <legend id="question-title" tabindex="-1"></legend>
+            <div id="quiz-choices" class="onepiece-options"></div>
+          </fieldset>
+          <div class="onepiece-actions">
+            <button id="quiz-submit" class="onepiece-button" type="submit" disabled><span id="submit-label">确认答案</span><span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+
+        <div id="quiz-result" class="onepiece-result" hidden>
+          <h3 id="result-title" tabindex="-1"></h3>
+          <dl class="onepiece-result-scores">
+            <div><dt id="your-result-label">你</dt><dd id="your-score"></dd><dd id="your-time"></dd></div>
+            <div><dt id="opponent-result-label">对手</dt><dd id="opponent-score"></dd><dd id="opponent-time"></dd></div>
+          </dl>
+          <p id="result-reason"></p>
+          <p id="result-ranking" class="onepiece-ranking-note"></p>
+          <button id="quiz-replay" class="onepiece-button" type="button"><span data-en="Find an opponent again">再匹配一次</span><span aria-hidden="true">↻</span></button>
+          <ol id="result-review" class="onepiece-review"></ol>
+        </div>
+        <p id="quiz-feedback" class="onepiece-feedback" role="status" aria-atomic="true" tabindex="-1"></p>
+        <noscript><p>请启用 JavaScript 后作答。</p></noscript>
+      </div>
+    </section>
+
+    <template id="quiz-option-template">
+      <label class="onepiece-option">
+        <input type="radio" name="answer">
+        <span class="onepiece-letter" aria-hidden="true"></span>
+        <span></span>
+      </label>
+    </template>
+
+    <dialog id="standings-dialog" class="onepiece-standings" aria-labelledby="standings-heading">
+      <header class="onepiece-standings-header">
+        <h2 id="standings-heading" data-en="All-time country standings">国家和地区总榜</h2>
+        <form method="dialog">
+          <button class="onepiece-standings-close" type="submit" aria-label="关闭总榜" data-en-aria-label="Close standings" autofocus>×</button>
+        </form>
+      </header>
+      <p data-en="Games count when both players submit at least one answer and represent different countries or regions. Wins earn 1 point. Historical draws are worth 0.5 points.">双方都至少交过一题的跨国家或地区对局才计入总榜。胜得 1 分，负得 0 分，历史平局仍计 0.5 分。</p>
+      <p id="standings-rules"></p>
+      <p id="standings-status" role="status"></p>
+      <table id="standings-table" hidden>
+        <thead>
+          <tr>
+            <th scope="col" data-en="Rank">排名</th>
+            <th scope="col" data-en="Country or region">国家或地区</th>
+            <th scope="col" data-en="Games">场次</th>
+            <th scope="col" data-en="W / D / L">胜 / 平 / 负</th>
+            <th scope="col" data-en="Rating">排位分</th>
+          </tr>
+        </thead>
+        <tbody id="standings-rows"></tbody>
+      </table>
+      <p class="onepiece-flag-credit"><span data-en="Flag icons">国旗图标</span> <a href="https://github.com/jdecked/twemoji">Twemoji</a> © Twitter and contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    </dialog>
+  </main>
+</body>
+</html>

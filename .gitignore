@@ -1,7 +1,10 @@
 .DS_Store
 node_modules/
 .netlify/
+.wrangler/
 dist/
 .env
 .env.*
 !.env.example
+海贼王题库-100题审稿.md
+海贼王题库预览.html

@@ -1,6 +1,7 @@
 [
   {
     "id": "snake",
+    "category": "casual",
     "href": "casual/snake/",
     "title": {
       "zh": "蛇吃贪",
@@ -13,33 +14,22 @@
     "art": "snake"
   },
   {
-    "id": "elevator",
-    "href": "casual/elevator/",
+    "id": "onepiece",
+    "category": "world",
+    "href": "casual/onepiece/",
     "title": {
-      "zh": "电梯按钮模拟器",
-      "en": "Elevator Simulator"
+      "zh": "海贼王知识竞赛",
+      "en": "One Piece Quiz"
     },
     "description": {
-      "zh": "按亮一个楼层，看看门后藏着什么。",
-      "en": "Press a floor and discover a little world behind the doors."
+      "zh": "跨国对战，随机 10 题，交卷即看分。",
+      "en": "Play a global duel. See your score after 10 random questions."
     },
-    "art": "elevator"
-  },
-  {
-    "id": "paper",
-    "href": "casual/paper/",
-    "title": {
-      "zh": "纸团投篮",
-      "en": "Paper Toss"
-    },
-    "description": {
-      "zh": "揉个纸团，瞄准垃圾桶，看看多久能投满一筐。",
-      "en": "Toss paper balls into the bin and see how fast you can fill it."
-    },
-    "art": "paper"
+    "art": "onepiece"
   },
   {
     "id": "flight",
+    "category": "casual",
     "href": "casual/flight/",
     "title": {
       "zh": "大飞猪",
@@ -52,46 +42,8 @@
     "art": "flight"
   },
   {
-    "id": "undercover",
-    "href": "daily/undercover/",
-    "title": {
-      "zh": "谁是卧底",
-      "en": "Who’s Undercover?"
-    },
-    "description": {
-      "zh": "听三轮发言，找出卧底，再猜好人的词。",
-      "en": "Hear the clues, spot the undercover player, and guess the shared word."
-    },
-    "art": "undercover"
-  },
-  {
-    "id": "eyeball",
-    "href": "daily/eyeball/",
-    "title": {
-      "zh": "目测一下",
-      "en": "Eyeball It"
-    },
-    "description": {
-      "zh": "夹个手指、稳住猫咪，分根香肠。",
-      "en": "Balance a cat, split a sausage, and see what else you can eyeball."
-    },
-    "art": "daily"
-  },
-  {
-    "id": "circle",
-    "href": "casual/circle/",
-    "title": {
-      "zh": "画个圆",
-      "en": "Draw a Circle"
-    },
-    "description": {
-      "zh": "一笔画完，看看你画得有多圆。",
-      "en": "Draw a circle in one stroke and see how close you get."
-    },
-    "art": "circle"
-  },
-  {
     "id": "smoke",
+    "category": "casual",
     "href": "casual/smoke/",
     "title": {
       "zh": "来一口",
@@ -104,33 +56,8 @@
     "art": "smoke"
   },
   {
-    "id": "fish",
-    "href": "casual/fish/",
-    "title": {
-      "zh": "摸摸鱼",
-      "en": "Pet a Fish"
-    },
-    "description": {
-      "zh": "摸它一下，看看它有什么反应。",
-      "en": "Give it a little pat. See what it does."
-    },
-    "art": "fish"
-  },
-  {
-    "id": "betel",
-    "href": "casual/betel/",
-    "title": {
-      "zh": "嚼槟榔",
-      "en": "Betel Nut Simulator"
-    },
-    "description": {
-      "zh": "每嚼一口，槟榔都会变形。越嚼越费劲。",
-      "en": "Watch the nut crumple and fray. The more you chew, the harder it gets."
-    },
-    "art": "betel"
-  },
-  {
     "id": "bubble",
+    "category": "daily",
     "href": "daily/bubble/",
     "title": {
       "zh": "吹泡泡糖",
@@ -144,6 +71,7 @@
   },
   {
     "id": "odd-color",
+    "category": "daily",
     "href": "daily/odd-color/",
     "title": {
       "zh": "色差 60 秒",
@@ -154,44 +82,5 @@
       "en": "Spot the odd tile and see how many rounds you can clear in one minute."
     },
     "art": "odd-color"
-  },
-  {
-    "id": "order",
-    "href": "casual/order/",
-    "title": {
-      "zh": "点菜模拟器",
-      "en": "Menu Doodler"
-    },
-    "description": {
-      "zh": "挑家店，在纸菜单上画勾或写份数。",
-      "en": "Pick a restaurant, then tick dishes or jot down quantities."
-    },
-    "art": "order"
-  },
-  {
-    "id": "progress",
-    "href": "casual/progress/",
-    "title": {
-      "zh": "摸鱼进度条",
-      "en": "The Slacker's Progress Bar"
-    },
-    "description": {
-      "zh": "长按让进度条增长，老板看过来就松手。",
-      "en": "Hold to fill the bar, then release before the boss looks over."
-    },
-    "art": "progress"
-  },
-  {
-    "id": "beach",
-    "href": "casual/beach/",
-    "title": {
-      "zh": "沙滩画线",
-      "en": "Sand Scribbles"
-    },
-    "description": {
-      "zh": "在沙滩上随手画几笔，让海风慢慢带走。",
-      "en": "Draw in the sand, then let the sea breeze carry it away."
-    },
-    "art": "beach"
   }
 ]

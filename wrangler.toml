@@ -1,0 +1,12 @@
+name = "moyutime"
+pages_build_output_dir = "./dist"
+compatibility_date = "2025-12-01"
+
+[vars]
+MOYUTIME_PAUSE_WRITES = "0"
+
+[[d1_databases]]
+binding = "GAME_DATA"
+database_name = "moyutime"
+database_id = "cb27f9f6-26d2-4750-99f1-832a743b8697"
+migrations_dir = "cloudflare/migrations"
