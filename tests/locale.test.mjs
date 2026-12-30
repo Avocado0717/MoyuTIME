@@ -63,12 +63,18 @@ test('middleware routes /api/locale and /.netlify/functions/locale using cf.coun
 
 test('index.html lists every registered game with matching category', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  const validCategories = new Set(['daily', 'casual', 'world']);
+  const validCategories = new Set(['casual', 'challenge']);
+  const validSubcategories = new Set(['daily', 'duel']);
   const cardMatches = [...html.matchAll(/class="home-card"\s+data-game-id="([^"]+)"/g)].map(m => m[1]);
   assert.equal(cardMatches.length, gameRegistry.length, 'Homepage card count should match game-registry.json');
   for (const game of gameRegistry) {
     assert.ok(validCategories.has(game.category), `Invalid category for ${game.id}`);
     const pattern = new RegExp(`data-game-id="${game.id}"\\s+data-category="${game.category}"`);
     assert.match(html, pattern, `Missing or mismatched homepage card for ${game.id}`);
+    if (game.category === 'challenge') {
+      assert.ok(validSubcategories.has(game.subcategory), `Invalid subcategory for ${game.id}`);
+      const subPattern = new RegExp(`data-game-id="${game.id}"\\s+data-category="challenge"\\s+data-subcategory="${game.subcategory}"`);
+      assert.match(html, subPattern, `Missing or mismatched subcategory on homepage card for ${game.id}`);
+    }
   }
 });

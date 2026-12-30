@@ -98,6 +98,7 @@ export function createGameShell({
   shareButton = document.querySelector('#game-share-btn'),
   muteButton = document.querySelector('#game-mute-btn'),
   sfx = null,
+  autoStart = false,
   onStart = () => {},
   onPause = () => {},
   onResume = () => {},
@@ -128,7 +129,12 @@ export function createGameShell({
     const elapsed = performance.now() - mountedAt;
     const wait = Math.max(0, MIN_SPLASH_MS - elapsed);
     const finish = () => {
-      if (phase === 'loading') setPhase('ready');
+      if (phase !== 'loading') return;
+      if (autoStart) {
+        onStart({ auto: true });
+      } else {
+        setPhase('ready');
+      }
     };
     if (wait > 0) setTimeout(finish, wait);
     else finish();

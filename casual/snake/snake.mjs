@@ -94,7 +94,8 @@ function buildShareText(pts, dodges, rank, isRecord) {
 const shell = createGameShell({
   root,
   sfx,
-  onStart: () => play(false),
+  autoStart: true,
+  onStart: ({ auto = false } = {}) => play(false, { auto }),
   onPause: () => pause(true),
   onResume: () => play(false),
   onRestart: () => play(true),
@@ -245,11 +246,13 @@ function frame(time) {
   frameId = requestAnimationFrame(frame);
 }
 
-function play(forceFresh = false) {
+function play(forceFresh = false, { auto = false } = {}) {
   if (mode === 'playing') return;
   clearTimeout(resultTimer);
-  sfx.unlock();
-  sfx.play('pop');
+  if (!auto) {
+    sfx.unlock();
+    sfx.play('pop');
+  }
   if (forceFresh || mode !== 'paused') {
     round = newRound();
     round.directionQueue = [];
@@ -413,8 +416,7 @@ new ResizeObserver(() => {
   renderer.draw(round);
 }).observe(board);
 
-// Initial draw + transition splash from Loading -> Ready
+// Initial draw + auto-enter gameplay once splash loading finishes
 round.directionQueue = [];
 render();
-mode = 'ready';
 shell.markReady();

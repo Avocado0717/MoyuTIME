@@ -475,7 +475,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
   image-rendering: pixelated;
   scale: 1;
 }
-.art-flight > img {
+.art-flight > img,
+.art-smoke > img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -488,7 +489,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
   transition: transform .22s ease;
 }
 .home-card:hover .art-flight > img,
-.catalog-card:hover .art-flight > img {
+.catalog-card:hover .art-flight > img,
+.home-card:hover .art-smoke > img,
+.catalog-card:hover .art-smoke > img {
   transform: scale(1.04);
 }
 .card-body {
@@ -1091,6 +1094,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
   padding-top: 12px;
 }
 .sort-pills { display: flex; align-items: center; gap: 6px; }
+.sort-pills[hidden] { display: none; }
 .sort-pill {
   min-height: 32px;
   padding: 5px 13px;
@@ -1135,6 +1139,17 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
+.home-empty {
+  margin: 0;
+  padding: 44px 16px;
+  border: 1px dashed var(--rule);
+  border-radius: 16px;
+  background: #faf9fb;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+.home-empty[hidden] { display: none; }
 .home-card {
   display: flex;
   flex-direction: column;

@@ -34,6 +34,8 @@ const excludedPaths = new Set([
   'casual/beach',
   'daily/undercover',
   'daily/eyeball',
+  'daily/bubble',
+  'daily/odd-color',
 ]);
 
 function shouldInclude(src) {

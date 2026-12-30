@@ -2,59 +2,135 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" data-en-content="A virtual smoke break for when you need a minute." content="来一口是摸鱼 TIME 的抽烟模拟小游戏。歇一小会儿。">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="description" data-en-content="A 3D virtual smoke break for when you need a minute." content="来一口是摸鱼 TIME 的 3D 抽烟解压小游戏。歇一小会儿。">
   <title data-en="Smoke Break · Break Time">来一口 · 摸鱼 TIME</title>
-  <link rel="stylesheet" href="../../style.css?v=language-1">
+  <link rel="stylesheet" href="../../shared/3d/shell.css">
+  <link rel="stylesheet" href="smoke.css">
   <script src="../../language.js" defer></script>
   <script src="../../play-count.js" defer></script>
-  <script src="smoke.js?v=language-1" defer></script>
+  <script type="module" src="smoke.mjs"></script>
 </head>
 <body class="smoke-page" data-game-id="smoke">
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand site-brand" href="../../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span class="brand-symbol" aria-hidden="true"></span><span data-en="Break Time">摸鱼 TIME</span></a>
-      <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+  <main class="moyu-game smoke-game" data-phase="loading">
+    <div id="smoke-board" class="moyu-game-stage" role="application" tabindex="0" aria-label="来一口：按住吸气，松手吐烟" data-en-aria-label="Smoke Break: Hold to inhale, release to exhale"></div>
+
+    <!-- Subtle circular charge ring shown under pointer while inhaling -->
+    <div id="smoke-charge" class="smoke-charge" aria-hidden="true" hidden>
+      <svg viewBox="0 0 64 64">
+        <circle class="smoke-charge-track" cx="32" cy="32" r="26"></circle>
+        <circle id="smoke-charge-arc" class="smoke-charge-arc" cx="32" cy="32" r="26"></circle>
+      </svg>
     </div>
-  </header>
 
-  <main class="shell game-page">
-    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" aria-label="当前位置"><a href="../../" data-en="Home">首页</a><span aria-hidden="true">/</span><a href="../" data-en="Quick Games">放松一下</a></nav>
-    <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title" data-en="Smoke Break">来一口</h1>
-      <p class="task-description" data-en="Take a breather.">歇一小会儿</p>
-    </section>
-
-    <section data-en-aria-label="Smoke Break game" aria-label="来一口游戏">
-      <div class="board smoke-board">
-        <canvas id="smoke-canvas" aria-hidden="true"></canvas>
-        <div class="smoke-clocks">
-          <div class="smoke-clock">
-            <span id="smoke-count" hidden></span>
-            <span role="timer" aria-labelledby="smoke-clock-label">
-              <span id="smoke-clock-label">剩余</span> <strong id="smoke-time">1:00</strong>
-            </span>
-          </div>
+    <!-- Minimal floating HUD during gameplay (no exit button, no prose) -->
+    <div class="moyu-game-hud" aria-live="off">
+      <div class="moyu-hud-scores">
+        <div class="moyu-hud-pill smoke-timer-pill" aria-label="剩余时间" data-en-aria-label="Time left">
+          <span class="smoke-ember-dot" aria-hidden="true"></span>
+          <span id="smoke-time">1:00</span>
         </div>
-        <span id="smoke-help" class="visually-hidden" data-en="Release to exhale. You can use the Space bar, too.">松手吐烟。也可以用空格键。</span>
-        <button id="smoke-control" class="smoke-control" type="button" aria-label="按住吸一口" aria-describedby="smoke-help">
-          <span id="smoke-label" aria-hidden="true">按住吸一口</span>
+        <div id="smoke-count-pill" class="moyu-hud-pill is-sub smoke-count-pill" aria-label="同点根数" data-en-aria-label="Lit count" hidden>
+          <span aria-hidden="true">×</span><span id="smoke-count">1</span>
+        </div>
+      </div>
+      <div class="moyu-hud-actions">
+        <button id="game-mute-btn" class="moyu-hud-icon" type="button" aria-label="声音" data-en-aria-label="Sound" aria-pressed="false">🔊</button>
+        <button id="game-pause-btn" class="moyu-hud-icon" type="button" aria-label="暂停" data-en-aria-label="Pause" hidden>⏸</button>
+      </div>
+    </div>
+
+    <!-- Minimal bottom controls (hold anywhere on stage to inhale) -->
+    <div class="smoke-bottom-ui">
+      <div id="smoke-first-cue" class="smoke-first-cue" data-en="Hold to puff">按住吸一口</div>
+      <div class="smoke-dock">
+        <button id="smoke-add-btn" class="smoke-pill-btn" type="button" aria-label="加一根" data-en-aria-label="Light another">
+          <span class="smoke-btn-icon" aria-hidden="true">+1</span>
+        </button>
+        <button id="smoke-replace-btn" class="smoke-pill-btn" type="button" aria-label="换一支" data-en-aria-label="Fresh cigarette">
+          <svg class="smoke-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
         </button>
       </div>
-      <div class="game-footer">
-        <div id="smoke-status" class="feedback" role="status"></div>
-        <div class="smoke-actions">
-          <button id="add-cigarette" class="action" type="button" data-en="Light Another">加一根</button>
-          <button id="replace-cigarette" class="action smoke-reset" type="button" data-en="Start Fresh">换一支</button>
+    </div>
+
+    <!-- 1. Loading Splash Screen (auto-enters gameplay when ready) -->
+    <section id="game-splash" class="moyu-overlay is-splash" aria-labelledby="smoke-splash-title">
+      <div class="moyu-card">
+        <div class="smoke-splash-cover" aria-hidden="true">
+          <img src="cover.webp" alt="" width="144" height="144">
+        </div>
+        <h1 id="smoke-splash-title" class="moyu-card-title" data-en="Smoke Break">来一口</h1>
+        <div id="game-loading" class="moyu-loader" role="status">
+          <div class="moyu-loader-track"><div class="moyu-loader-bar"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Minimal Pause Overlay -->
+    <section id="game-pause-overlay" class="moyu-overlay" aria-label="暂停" data-en-aria-label="Paused" hidden>
+      <div class="moyu-card">
+        <div class="moyu-actions-inline is-icon-row">
+          <button id="game-resume-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="继续" data-en-aria-label="Resume">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7.5 5.25 19.25 12 7.5 18.75z"/>
+            </svg>
+          </button>
+          <button id="game-pause-restart-btn" class="moyu-cta is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5"/>
+              <path d="M5.5 9.5V20h13V9.5"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Ultra-Minimal Result Overlay (Session Stats + Icon-Only Replay / X Share / Home) -->
+    <section id="game-result-overlay" class="moyu-overlay" aria-label="已燃尽" data-en-aria-label="Burnt out" hidden>
+      <div class="moyu-card">
+        <span class="moyu-result-badge smoke-done-badge" data-en="BURNT OUT">已燃尽</span>
+        <div class="smoke-result-hero">
+          <span id="smoke-final-puffs" class="moyu-result-score">0</span>
+          <span id="smoke-final-unit" class="smoke-result-unit" data-en="PUFFS">口</span>
+        </div>
+        <div class="moyu-result-meta">
+          <span aria-label="总支数" data-en-aria-label="Cigarettes">🚬 <b id="smoke-final-lit">1</b></span>
+          <span aria-label="最高同点" data-en-aria-label="Max lit at once">🔥 ×<b id="smoke-final-max">1</b></span>
+          <span id="smoke-final-rings-wrap" aria-label="烟圈" data-en-aria-label="Smoke rings" hidden>⭕ <b id="smoke-final-rings">0</b></span>
+        </div>
+        <div class="moyu-actions-inline is-icon-row">
+          <button id="game-retry-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="再来一根" data-en-aria-label="Light Another">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+          <button id="game-share-btn" class="moyu-cta is-icon" type="button" data-share-mode="x" aria-label="分享到 X" data-en-aria-label="Share on X">
+            <svg class="moyu-icon-main" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            <svg class="moyu-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 13l4 4L19 7"/>
+            </svg>
+          </button>
+          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5"/>
+              <path d="M5.5 9.5V20h13V9.5"/>
+            </svg>
+          </a>
         </div>
       </div>
     </section>
   </main>
-  <footer class="site-contact">
-    <span data-en="Partnerships:">合作邮箱：</span>
-    <a href="mailto:yangyifei.guo@gmail.com">yangyifei.guo@gmail.com</a>
-  </footer>
-  <canvas id="page-smoke" aria-hidden="true"></canvas>
-  <div id="page-smoke-blur" aria-hidden="true"></div>
 </body>
 </html>

@@ -5,23 +5,25 @@
   if (!grid) return;
 
   const tabs = [...document.querySelectorAll('.category-tab[data-category]')];
-  const sortGroup = document.querySelector('.sort-pills');
+  const casualGroup = document.querySelector('.sort-pills[data-group="casual"]');
+  const challengeGroup = document.querySelector('.sort-pills[data-group="challenge"]');
   const sortButtons = [...document.querySelectorAll('.sort-pill[data-sort]')];
+  const subButtons = [...document.querySelectorAll('.sort-pill[data-subcategory]')];
   const noteEl = document.querySelector('#category-note');
   const countEl = document.querySelector('#category-count');
+  const emptyEl = document.querySelector('#home-empty');
 
-  const RECOMMENDED_LIMIT = 4;
   const VALID_CATEGORIES = new Set(tabs.map(tab => tab.dataset.category));
-  const CATEGORY_NOTES = {
-    all: { zh: '', en: '' },
-    recommended: { zh: '按热度精选推荐', en: 'Most played right now' },
-    daily: { zh: '每天 00:00 更新（北京时间）', en: 'Refreshes daily at 00:00 UTC+8' },
+  const VALID_SUBCATEGORIES = new Set(subButtons.map(btn => btn.dataset.subcategory));
+  const NOTES = {
     casual: { zh: '随时开一局，想重来就重来', en: 'Jump in anytime, replay freely' },
-    world: { zh: '代表你的国家或地区出战', en: 'Play for your country or region' },
+    daily: { zh: '每天 00:00 更新（北京时间）', en: 'Refreshes daily at 00:00 UTC+8' },
+    duel: { zh: '代表你的国家或地区出战', en: 'Play for your country or region' },
   };
 
-  let activeCategory = readHashCategory();
+  let activeCategory = 'casual';
   let activeSort = 'popular';
+  let activeSubcategory = 'duel';
   let countsByGame = {};
   let countsLoaded = false;
 
@@ -29,9 +31,24 @@
     [...grid.querySelectorAll('.home-card[data-game-id]')].map(card => [card.dataset.gameId, card]),
   );
 
-  function readHashCategory() {
-    const hash = window.location.hash.replace(/^#/, '');
-    return VALID_CATEGORIES.has(hash) ? hash : 'all';
+  function readHashState() {
+    const raw = window.location.hash.replace(/^#/, '');
+    if (raw === 'daily' || raw === 'challenge/daily') {
+      return { category: 'challenge', subcategory: 'daily' };
+    }
+    if (raw === 'challenge' || raw === 'world' || raw === 'duel' || raw === 'challenge/duel') {
+      return { category: 'challenge', subcategory: 'duel' };
+    }
+    return { category: 'casual', subcategory: activeSubcategory };
+  }
+
+  function writeHashState() {
+    const targetHash = activeCategory === 'challenge'
+      ? `#challenge/${activeSubcategory}`
+      : '';
+    if (window.location.hash !== targetHash) {
+      history.replaceState(null, '', targetHash || window.location.pathname + window.location.search);
+    }
   }
 
   function formatCompactCount(count) {
@@ -78,6 +95,10 @@
     return orderFor(first) - orderFor(second);
   }
 
+  function compareByOldest(first, second) {
+    return orderFor(second) - orderFor(first);
+  }
+
   function render() {
     const allCards = [...cardMap.values()];
 
@@ -88,20 +109,31 @@
       if (selected) grid.setAttribute('aria-labelledby', tab.id);
     }
 
-    const isRecommended = activeCategory === 'recommended';
-    if (sortGroup) sortGroup.hidden = isRecommended;
+    const isCasual = activeCategory === 'casual';
+    if (casualGroup) casualGroup.hidden = !isCasual;
+    if (challengeGroup) challengeGroup.hidden = isCasual;
+
     for (const button of sortButtons) {
       button.setAttribute('aria-pressed', String(button.dataset.sort === activeSort));
     }
+    for (const button of subButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.subcategory === activeSubcategory));
+    }
 
     let visible;
-    if (isRecommended) {
-      visible = [...allCards].sort(compareByPopularity).slice(0, RECOMMENDED_LIMIT);
+    if (isCasual) {
+      visible = allCards.filter(card => card.dataset.category === 'casual');
+      const comparator = activeSort === 'newest'
+        ? compareByNewest
+        : activeSort === 'oldest'
+          ? compareByOldest
+          : compareByPopularity;
+      visible.sort(comparator);
     } else {
-      visible = activeCategory === 'all'
-        ? [...allCards]
-        : allCards.filter(card => card.dataset.category === activeCategory);
-      visible.sort(activeSort === 'newest' ? compareByNewest : compareByPopularity);
+      visible = allCards.filter(
+        card => card.dataset.category === 'challenge' && card.dataset.subcategory === activeSubcategory,
+      );
+      visible.sort(compareByPopularity);
     }
 
     const visibleSet = new Set(visible);
@@ -115,16 +147,17 @@
     }
     grid.append(...visible, ...hidden);
 
+    if (emptyEl) {
+      emptyEl.hidden = visible.length > 0;
+    }
+
     if (noteEl) {
-      const note = CATEGORY_NOTES[activeCategory] || CATEGORY_NOTES.all;
+      const note = isCasual ? NOTES.casual : (NOTES[activeSubcategory] || NOTES.duel);
       noteEl.textContent = siteLanguage.text(note.zh, note.en);
     }
     if (countEl) {
       const shown = visible.length;
-      const total = allCards.length;
-      countEl.textContent = activeCategory === 'all'
-        ? siteLanguage.text(`${total} 款`, `${total} games`)
-        : `${shown} / ${total}`;
+      countEl.textContent = siteLanguage.text(`${shown} 款`, `${shown} ${shown === 1 ? 'game' : 'games'}`);
     }
   }
 
@@ -132,12 +165,14 @@
     if (!VALID_CATEGORIES.has(next)) return;
     activeCategory = next;
     render();
-    if (updateHash) {
-      const targetHash = next === 'all' ? '' : `#${next}`;
-      if (window.location.hash !== targetHash) {
-        history.replaceState(null, '', targetHash || window.location.pathname + window.location.search);
-      }
-    }
+    if (updateHash) writeHashState();
+  }
+
+  function selectSubcategory(next, updateHash = true) {
+    if (!VALID_SUBCATEGORIES.has(next)) return;
+    activeSubcategory = next;
+    render();
+    if (updateHash) writeHashState();
   }
 
   for (const [index, tab] of tabs.entries()) {
@@ -165,8 +200,19 @@
     });
   }
 
+  for (const button of subButtons) {
+    button.addEventListener('click', () => {
+      const next = button.dataset.subcategory;
+      if (!next || next === activeSubcategory) return;
+      selectSubcategory(next);
+    });
+  }
+
   window.addEventListener('hashchange', () => {
-    selectCategory(readHashCategory(), false);
+    const state = readHashState();
+    activeCategory = state.category;
+    activeSubcategory = state.subcategory;
+    render();
   });
 
   siteLanguage.onChange(render);
@@ -181,6 +227,9 @@
     render();
   }
 
+  const initial = readHashState();
+  activeCategory = initial.category;
+  activeSubcategory = initial.subcategory;
   render();
   void refreshCounts();
   window.addEventListener('pageshow', event => {

@@ -15,7 +15,8 @@
   },
   {
     "id": "onepiece",
-    "category": "world",
+    "category": "challenge",
+    "subcategory": "duel",
     "href": "casual/onepiece/",
     "title": {
       "zh": "海贼王知识竞赛",
@@ -54,33 +55,5 @@
       "en": "Take a breather."
     },
     "art": "smoke"
-  },
-  {
-    "id": "bubble",
-    "category": "daily",
-    "href": "daily/bubble/",
-    "title": {
-      "zh": "吹泡泡糖",
-      "en": "Bubble Gum"
-    },
-    "description": {
-      "zh": "试试今天用几颗糖能吹出最大的泡泡。",
-      "en": "Find the right amount of gum and blow today's biggest bubble."
-    },
-    "art": "bubble"
-  },
-  {
-    "id": "odd-color",
-    "category": "daily",
-    "href": "daily/odd-color/",
-    "title": {
-      "zh": "色差 60 秒",
-      "en": "60-Second Color Hunt"
-    },
-    "description": {
-      "zh": "找出不同的色块，看看 1 分钟内能闯过多少关。",
-      "en": "Spot the odd tile and see how many rounds you can clear in one minute."
-    },
-    "art": "odd-color"
   }
 ]

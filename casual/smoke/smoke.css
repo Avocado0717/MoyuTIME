@@ -1,0 +1,299 @@
+/* Smoke Break (来一口) moody charcoal + warm ember theme layered on shared/3d/shell.css */
+
+.smoke-game {
+  --mg-ink: #1e2423;
+  --mg-paper: #fbf7ef;
+  --mg-border: #202827;
+  --mg-accent: #f6b06b;
+  --mg-accent-shadow: #9e5624;
+  background: #1e2625;
+}
+
+.smoke-game .moyu-game-stage {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+.smoke-game .moyu-overlay {
+  background: rgba(12, 16, 16, 0.56);
+}
+
+.smoke-game .moyu-overlay.is-splash {
+  background: radial-gradient(circle at 50% 42%, rgba(34, 44, 43, 0.56) 0%, rgba(18, 24, 24, 0.88) 76%);
+}
+
+.smoke-game[data-phase="ready"] .moyu-overlay.is-splash {
+  background: radial-gradient(circle at 50% 44%, rgba(34, 44, 43, 0.24) 0%, rgba(14, 19, 19, 0.62) 100%);
+}
+
+.smoke-game .moyu-cta.is-primary:hover,
+.smoke-game .moyu-cta.is-icon.is-primary:hover {
+  background: #fcc082;
+}
+
+.smoke-game .moyu-loader-bar {
+  background: #e67e3e;
+}
+
+.smoke-game .moyu-cta[data-copied="true"] {
+  background: #202827;
+  color: #f6b06b;
+}
+
+/* Dark frosted HUD pills tailored to the dark smoky canvas */
+.smoke-game .moyu-hud-pill,
+.smoke-game .moyu-hud-icon {
+  border: 1.5px solid rgba(246, 232, 212, 0.22);
+  background: rgba(24, 31, 30, 0.72);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+  color: #f3eadc;
+}
+
+.smoke-game .moyu-hud-icon:active {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.smoke-timer-pill {
+  align-items: center;
+  gap: 8px;
+}
+
+.smoke-ember-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff7a3d;
+  box-shadow: 0 0 8px rgba(255, 112, 46, 0.75);
+  transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.smoke-game[data-holding="true"] .smoke-timer-pill {
+  border-color: rgba(255, 146, 82, 0.65);
+  background: rgba(54, 33, 24, 0.82);
+  color: #ffd8b8;
+}
+
+.smoke-game[data-holding="true"] .smoke-ember-dot {
+  transform: scale(1.3);
+  background: #ffb85c;
+  box-shadow: 0 0 14px rgba(255, 130, 52, 0.98);
+}
+
+.smoke-game[data-low="true"] .smoke-timer-pill {
+  border-color: rgba(255, 112, 82, 0.68);
+  color: #ffb8a4;
+}
+
+.smoke-count-pill {
+  gap: 2px;
+  color: #ffd1a6;
+}
+
+.smoke-count-pill[hidden] {
+  display: none;
+}
+
+/* Splash cover art */
+.smoke-splash-cover {
+  width: 132px;
+  height: 132px;
+  border-radius: 20px;
+  border: 2.5px solid var(--mg-border);
+  overflow: hidden;
+  background: radial-gradient(circle at 42% 45%, #2f3b3a 0%, #192020 100%);
+  box-shadow: 0 4px 0 rgba(20, 26, 25, 0.28);
+  animation: smokeCoverFloat 2.8s ease-in-out infinite;
+}
+
+.smoke-splash-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+
+@keyframes smokeCoverFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Subtle bottom floating action dock (only visible during playing) */
+.smoke-bottom-ui {
+  position: absolute;
+  left: 50%;
+  bottom: max(18px, calc(12px + env(safe-area-inset-bottom, 0px)));
+  transform: translateX(-50%);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.smoke-game:not([data-phase="playing"]) .smoke-bottom-ui {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.smoke-first-cue {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(24, 31, 30, 0.62);
+  border: 1px solid rgba(246, 232, 212, 0.16);
+  color: rgba(243, 234, 220, 0.86);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(6px);
+  animation: smokeCuePulse 2.2s ease-in-out infinite;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.smoke-first-cue[hidden] {
+  display: none;
+}
+
+@keyframes smokeCuePulse {
+  0%, 100% { opacity: 0.65; transform: translateY(0); }
+  50% { opacity: 0.98; transform: translateY(-2px); }
+}
+
+.smoke-dock {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: auto;
+}
+
+.smoke-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(246, 232, 212, 0.24);
+  background: rgba(24, 31, 30, 0.74);
+  backdrop-filter: blur(10px);
+  color: #f6b06b;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  font-size: 15px;
+  font-weight: 900;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+}
+
+.smoke-pill-btn:hover {
+  background: rgba(38, 48, 46, 0.88);
+  border-color: rgba(246, 176, 107, 0.55);
+}
+
+.smoke-pill-btn:active {
+  transform: translateY(2px) scale(0.95);
+}
+
+.smoke-pill-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.smoke-btn-icon {
+  color: #f6b06b;
+  font-family: var(--mg-mono);
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: -0.04em;
+}
+
+.smoke-btn-svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* Floating tactile inhale charge ring */
+.smoke-charge {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  margin-left: -36px;
+  margin-top: -36px;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0.92;
+  transition: transform 0.12s ease;
+}
+
+.smoke-charge[hidden] {
+  display: none;
+}
+
+.smoke-charge svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.smoke-charge-track {
+  fill: none;
+  stroke: rgba(243, 234, 220, 0.16);
+  stroke-width: 3.5;
+}
+
+.smoke-charge-arc {
+  fill: none;
+  stroke: #ff8e47;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 163.36;
+  stroke-dashoffset: 163.36;
+  filter: drop-shadow(0 0 6px rgba(255, 118, 46, 0.72));
+  transition: stroke 0.16s ease;
+}
+
+.smoke-charge[data-ring-ready="true"] .smoke-charge-arc {
+  stroke: #ffd57a;
+  filter: drop-shadow(0 0 10px rgba(255, 210, 112, 0.9));
+}
+
+/* Result card polish */
+.smoke-done-badge {
+  background: #f6d5b0;
+  color: #4a2a14;
+}
+
+.smoke-result-hero {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+
+.smoke-result-unit {
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #7c624e;
+}
+
+.smoke-game .moyu-result-meta span {
+  background: #f2ece0;
+  color: #54463b;
+}
+
+/* Clean full-bleed stage for cover screenshot mode (?cover=1) */
+.smoke-game[data-cover="true"] .moyu-game-hud,
+.smoke-game[data-cover="true"] .smoke-bottom-ui,
+.smoke-game[data-cover="true"] .smoke-charge,
+.smoke-game[data-cover="true"] .moyu-overlay {
+  display: none !important;
+}
