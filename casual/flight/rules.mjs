@@ -30,6 +30,8 @@ export const GATE_BASE_HALF_WIDTH = 26;
 export const HIT_WIDTH = 15;
 export const HIT_HEIGHT = 12;
 export const CLOSE_CALL_MARGIN = 18;
+export const CLEAR_POINTS = 1;
+export const CLOSE_CALL_POINTS = 2;
 export const IMPACT_HOLD_MS = 440;
 export const DEFAULT_LOOKAHEAD = 1050;
 
@@ -212,15 +214,16 @@ function stepOnce(round, dt, events) {
     if (!gate.passed && bounds.right <= -HIT_WIDTH) {
       gate.passed = true;
       gate.passedAt = round.time;
-      round.score += 1;
-      round.lastClearAt = round.time;
       const isCloseCall = gate.minClearance <= CLOSE_CALL_MARGIN;
+      const points = isCloseCall ? CLOSE_CALL_POINTS : CLEAR_POINTS;
+      round.score += points;
+      round.lastClearAt = round.time;
       if (isCloseCall) {
         gate.closeCall = true;
         round.closeCalls += 1;
         round.lastCloseCallAt = round.time;
       }
-      events.cleared.push({ gate, closeCall: isCloseCall, score: round.score });
+      events.cleared.push({ gate, closeCall: isCloseCall, points, score: round.score });
     }
   }
 

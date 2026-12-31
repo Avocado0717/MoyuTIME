@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   CEILING_LIMIT,
+  CLEAR_POINTS,
   CLOSE_CALL_MARGIN,
+  CLOSE_CALL_POINTS,
   FLOOR_LIMIT,
   GAP_MIN,
   GAP_START,
@@ -51,7 +53,33 @@ test('flap applies upward lift and wing flap animation', () => {
   assert.ok(wingAngle(round) < 0, 'wing should flap downward during stroke');
 });
 
-test('clearing a gate awards 1 point and detects close calls without extra score', () => {
+test('clearing a gate cleanly awards 1 point without triggering a close call', () => {
+  const round = newRound({ random: () => 0.5 });
+  const gate = round.gates[0];
+  gate.kind = 'still';
+  gate.shift = 0;
+  gate.stretch = 0;
+  gate.center = 200;
+  gate.gap = 140; // top = 130, bottom = 270
+  gate.distance = 10;
+
+  let clearedEvents = [];
+  for (let i = 0; i < 15; i++) {
+    round.player.y = 200;
+    round.player.velocity = 0;
+    const ev = advance(round, 0.03);
+    clearedEvents.push(...ev.cleared);
+  }
+
+  assert.equal(round.alive, true);
+  assert.equal(round.score, CLEAR_POINTS);
+  assert.equal(round.closeCalls, 0);
+  assert.equal(clearedEvents.length, 1);
+  assert.equal(clearedEvents[0].closeCall, false);
+  assert.equal(clearedEvents[0].points, CLEAR_POINTS);
+});
+
+test('clearing a gate with a close call awards 2 points', () => {
   const round = newRound({ random: () => 0.5 });
   const gate = round.gates[0];
   gate.kind = 'still';
@@ -76,10 +104,11 @@ test('clearing a gate awards 1 point and detects close calls without extra score
   }
 
   assert.equal(round.alive, true);
-  assert.equal(round.score, 1);
+  assert.equal(round.score, CLOSE_CALL_POINTS);
   assert.equal(round.closeCalls, 1);
   assert.equal(clearedEvents.length, 1);
   assert.equal(clearedEvents[0].closeCall, true);
+  assert.equal(clearedEvents[0].points, CLOSE_CALL_POINTS);
 });
 
 test('colliding with gate pillar or floor/ceiling ends round with impact details', () => {
