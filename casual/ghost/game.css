@@ -1,0 +1,298 @@
+.ghost-game {
+  background: #100e0b;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#table::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse closest-corner at 50% 45%, transparent 32%, #09050155 80%, #070503e6 115%);
+}
+
+.ghost-hud {
+  justify-content: flex-end;
+}
+
+/* Splash cover art (matches snake / flight / woodpecker / smoke) */
+.ghost-splash-cover {
+  width: 132px;
+  height: 132px;
+  border-radius: 20px;
+  border: 2.5px solid var(--mg-border);
+  overflow: hidden;
+  background: #22160f;
+  box-shadow: 0 4px 0 rgba(23, 35, 27, 0.22);
+  animation: ghostFloat 2.4s ease-in-out infinite;
+}
+
+.ghost-splash-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+
+@keyframes ghostFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Icon-only bottom floating dock (matches Woodpecker, visible during play & settlement) */
+.ghost-bottom-ui {
+  position: absolute;
+  left: 50%;
+  bottom: max(18px, calc(12px + env(safe-area-inset-bottom, 0px)));
+  transform: translateX(-50%);
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.ghost-game[data-phase="loading"] .ghost-bottom-ui,
+.ghost-game[data-phase="ready"] .ghost-bottom-ui,
+.ghost-game[data-phase="paused"] .ghost-bottom-ui {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ghost-dock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.ghost-photo-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ghost-dock-btn {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  min-height: 52px;
+  padding: 0;
+  border-radius: 14px;
+  flex: none;
+}
+
+.ghost-dock-btn svg {
+  width: 23px;
+  height: 23px;
+  display: block;
+}
+
+.ghost-dock-btn .moyu-icon-check {
+  display: none;
+}
+
+.ghost-dock-btn[data-copied="true"] .moyu-icon-main {
+  display: none;
+}
+
+.ghost-dock-btn[data-copied="true"] .moyu-icon-check {
+  display: block;
+}
+
+.ghost-game .moyu-cta[data-copied="true"] {
+  background: var(--mg-ink);
+  color: var(--mg-accent);
+}
+
+/* Highlight Upload while playing, highlight Replay once settled */
+.ghost-game[data-phase="playing"] .ghost-dock-btn.is-upload {
+  background: var(--mg-accent);
+  box-shadow: 0 4px 0 var(--mg-accent-shadow);
+}
+
+.ghost-game[data-phase="over"] .ghost-dock-btn.is-replay {
+  background: var(--mg-accent);
+  box-shadow: 0 4px 0 var(--mg-accent-shadow);
+}
+
+.ghost-clear-btn {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--mg-border);
+  background: #ff6b6b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 2px 0 rgba(23, 35, 27, 0.24);
+  z-index: 2;
+}
+
+.ghost-clear-btn[hidden] {
+  display: none;
+}
+
+.ghost-toast {
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 2px solid var(--mg-border);
+  background: var(--mg-ink);
+  color: var(--mg-accent);
+  font: 800 12.5px/1.2 inherit;
+  box-shadow: 0 3px 0 rgba(23, 35, 27, 0.28);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ghost-toast[hidden] {
+  display: none;
+}
+
+.status {
+  position: absolute;
+  left: 50%;
+  top: 50.5%;
+  translate: -50% -50%;
+  font: 500 clamp(15px, 2.5dvh, 28px)/1.2 Georgia, "Songti SC", serif;
+  text-shadow: 0 1px 5px #0d0600, 0 1px 16px black;
+  letter-spacing: .17em;
+  pointer-events: none;
+  white-space: nowrap;
+  color: #ffeac8;
+}
+
+#prompt:not(:empty)::before,
+#prompt:not(:empty)::after {
+  content: '';
+  width: 2.65em;
+  height: .34em;
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 .63em;
+  clip-path: polygon(0 39%, 81% 39%, 89% 0, 100% 50%, 89% 100%, 81% 61%, 0 61%);
+  background: linear-gradient(to right, transparent, #efcb90);
+}
+
+#prompt::after {
+  transform: scaleX(-1);
+}
+
+.ghost-game[data-phase="over"] .status {
+  color: #ffd97d;
+  font-weight: 700;
+}
+
+/* Freehand Lasso / Circle Photo Cropper Overlay (matches Woodpecker) */
+.ghost-crop-overlay {
+  z-index: 30;
+}
+
+.ghost-crop-card {
+  width: min(92vw, 400px);
+  padding: 16px;
+  gap: 14px;
+}
+
+.ghost-crop-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: min(62dvh, 368px);
+  border-radius: 16px;
+  border: 2.5px solid var(--mg-border);
+  background: #17231b;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.ghost-crop-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.ghost-crop-cue {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0.92;
+  animation: ghostCropCuePulse 1.8s ease-in-out infinite;
+}
+
+.ghost-crop-cue svg {
+  width: 88px;
+  height: 88px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+}
+
+.ghost-crop-cue[hidden] {
+  display: none;
+}
+
+@keyframes ghostCropCuePulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.72; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+.ghost-crop-actions {
+  grid-template-columns: 1fr 1fr 1.4fr;
+}
+
+@media (max-width: 420px) {
+  .ghost-dock {
+    gap: 8px;
+  }
+
+  .ghost-dock-btn {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  .ghost-dock-btn svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .ghost-crop-card {
+    padding: 12px;
+    gap: 12px;
+  }
+}
+
+@media (max-aspect-ratio: 1/2) {
+  .status {
+    top: 50%;
+    font-size: min(2.12dvh, 4.4vw);
+  }
+}
+
+@media (max-aspect-ratio: 2/5) {
+  .status {
+    top: 49.5%;
+  }
+}

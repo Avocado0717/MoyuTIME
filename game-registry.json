@@ -1,5 +1,23 @@
 [
   {
+    "id": "ghost",
+    "category": "casual",
+    "href": "casual/ghost/",
+    "title": {
+      "zh": "抽鬼牌",
+      "en": "Ghost Draw",
+      "ja": "おばけのババ抜き",
+      "ko": "유령 도둑잡기"
+    },
+    "description": {
+      "zh": "3D 复古牛油果抽鬼牌，还能上传照片自由画圈换掉鬼牌头像。",
+      "en": "3D Avocado Ghost Draw—dodge the Evil Joker or circle any photo to swap its face.",
+      "ja": "3Dアボカドババ抜き！好きな写真を丸く囲んでジョーカーの顔を入れ替えられる。",
+      "ko": "3D 아보카도 도둑잡기! 사진을 동그랗게 오려 조커 얼굴로 바꿔 보세요."
+    },
+    "art": "ghost"
+  },
+  {
     "id": "woodpecker",
     "category": "casual",
     "href": "casual/woodpecker/",

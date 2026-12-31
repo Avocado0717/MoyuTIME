@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="3D 复古桌游风牛油果抽鬼牌！和对手轮流抽牌凑齐一对善良牛油果牌、避开邪恶牛油果鬼牌，还支持上传照片自由画圈换掉鬼牌头像。" data-en-content="3D vintage tabletop Avocado Ghost Draw! Take turns drawing cards to pair the wholesome avocados and dodge the Evil Avocado Joker—or upload and circle any photo to swap the Joker's face." data-ja-content="3Dレトロテーブルで遊ぶアボカドババ抜き！優しいアボカドを揃えて悪いジョーカーを避けよう。好きな写真を丸く囲んでジョーカーの顔と入れ替え可能。" data-ko-content="3D 레트로 테이블 아보카도 도둑잡기! 착한 아보카도 한 쌍을 모으고 악당 조커를 피하세요. 사진을 동그랗게 오려 조커 얼굴로 바꿀 수도 있습니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Break Time · 摸鱼 TIME">
+  <meta property="og:url" content="https://moyutime.work/casual/ghost/">
+  <meta property="og:title" content="Ghost Draw · Free 3D Browser Card Game">
+  <meta property="og:description" content="Play 3D Avocado Ghost Draw in your browser—dodge the Evil Avocado Joker or upload and circle any photo to put a custom face inside the Joker card.">
+  <meta property="og:image" content="https://moyutime.work/casual/ghost/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ghost Draw · Free 3D Browser Card Game">
+  <meta name="twitter:description" content="Play 3D Avocado Ghost Draw in your browser—dodge the Evil Avocado Joker or upload and circle any photo to put a custom face inside the Joker card.">
+  <meta name="twitter:image" content="https://moyutime.work/casual/ghost/og-card.jpg">
+  <title data-en="Ghost Draw · Break Time" data-ja="おばけのババ抜き · サボりTIME" data-ko="유령 도둑잡기 · 딴짓 TIME">抽鬼牌 · 摸鱼 TIME</title>
+  <link rel="canonical" href="https://moyutime.work/casual/ghost/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Ghost Draw (抽鬼牌)",
+    "alternateName": ["抽鬼牌", "Ghost Draw", "おばけのババ抜き", "유령 도둑잡기"],
+    "url": "https://moyutime.work/casual/ghost/",
+    "image": "https://moyutime.work/casual/ghost/og-card.jpg",
+    "description": "Free instant 3D tabletop Old Maid (Ghost Draw) browser card game featuring vintage Avocado cards and freehand photo face-swap for the Evil Avocado Joker.",
+    "genre": ["Casual", "Card", "3D"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web Browser (iOS, Android, Windows, macOS)",
+    "inLanguage": ["zh-CN", "en", "ja", "ko"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Break Time · 摸鱼 TIME", "url": "https://moyutime.work/", "sameAs": ["https://x.com/Eames1ang"] }
+  }
+  </script>
+  <link rel="stylesheet" href="../../shared/3d/shell.css">
+  <link rel="stylesheet" href="game.css">
+
+  <script src="../../language.js" defer></script>
+  <script src="../../play-count.js" defer></script>
+  <script type="module" src="game.mjs"></script>
+</head>
+<body data-game-id="ghost">
+  <main class="moyu-game ghost-game" data-phase="loading">
+    <div class="moyu-game-stage" id="table"></div>
+    <div class="status" role="status" aria-live="polite">
+      <span id="prompt"></span>
+    </div>
+
+    <div class="lang-switch moyu-game-lang" data-language-select>
+      <button class="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言" data-en-aria-label="Language" data-ja-aria-label="言語" data-ko-aria-label="언어">
+        <span class="lang-label">简体中文</span>
+        <svg class="lang-caret" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5"/></svg>
+      </button>
+      <div class="lang-menu" role="menu" hidden>
+        <button class="lang-option is-selected" type="button" role="menuitemradio" data-lang="zh-CN" aria-checked="true">简体中文</button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="ja" aria-checked="false">日本語</button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="ko" aria-checked="false">한국어</button>
+      </div>
+    </div>
+
+    <!-- Minimal floating HUD during gameplay -->
+    <div class="moyu-game-hud ghost-hud" aria-live="off">
+      <div class="moyu-hud-actions">
+        <button id="game-mute-btn" class="moyu-hud-icon" type="button" aria-label="声音" data-en-aria-label="Sound" data-ja-aria-label="サウンド" data-ko-aria-label="소리" aria-pressed="false">🔊</button>
+        <button id="game-pause-btn" class="moyu-hud-icon" type="button" aria-label="暂停" data-en-aria-label="Pause" data-ja-aria-label="一時停止" data-ko-aria-label="일시정지" hidden>⏸</button>
+      </div>
+    </div>
+
+    <!-- Bottom floating dock: Replay / Upload Photo / Share on X / Home (no blocking result modal) -->
+    <div class="ghost-bottom-ui">
+      <div id="ghost-toast" class="ghost-toast" role="status" aria-live="polite" hidden></div>
+      <div class="ghost-dock">
+        <input id="ghost-photo-input" type="file" accept="image/*" hidden>
+
+        <!-- Replay -->
+        <button id="game-retry-btn" class="moyu-cta is-icon ghost-dock-btn is-replay" type="button" aria-label="重玩一次" data-en-aria-label="Play Again" data-ja-aria-label="もう一回" data-ko-aria-label="다시 하기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+
+        <!-- Upload custom Joker pit photo -->
+        <div class="ghost-photo-group">
+          <button id="ghost-upload-btn" class="moyu-cta is-icon ghost-dock-btn is-upload" type="button" aria-label="上传图片换鬼牌头像" data-en-aria-label="Upload custom Joker photo" data-ja-aria-label="画像をジョーカーにする" data-ko-aria-label="사진으로 조커 만들기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h2l1.4-2h4.2l1.4 2h2A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z"/>
+              <circle cx="12" cy="13" r="3.4"/>
+            </svg>
+          </button>
+          <button id="ghost-clear-photo-btn" class="ghost-clear-btn" type="button" aria-label="恢复默认鬼牌" data-en-aria-label="Reset default Joker" data-ja-aria-label="元のジョーカーに戻す" data-ko-aria-label="기본 조커로 복원" hidden>✕</button>
+        </div>
+
+        <!-- Share on X -->
+        <button id="game-share-btn" class="moyu-cta is-icon ghost-dock-btn is-share" type="button" data-share-mode="x" aria-label="分享到 X" data-en-aria-label="Share on X" data-ja-aria-label="Xでシェア" data-ko-aria-label="X에 공유">
+          <svg class="moyu-icon-main" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <svg class="moyu-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 13l4 4L19 7"/>
+          </svg>
+        </button>
+
+        <!-- Home -->
+        <a class="moyu-cta is-icon ghost-dock-btn" href="../../" aria-label="退回主页面" data-en-aria-label="Home" data-ja-aria-label="ホームへ" data-ko-aria-label="홈으로">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"/>
+            <path d="M5.5 9.5V20h13V9.5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- 1. Loading Splash Screen (auto-enters gameplay when ready) -->
+    <section id="game-splash" class="moyu-overlay is-splash" aria-labelledby="ghost-splash-title">
+      <div class="moyu-card">
+        <div class="ghost-splash-cover" aria-hidden="true">
+          <img id="ghost-cover-img" src="cover.webp?v=avocado2" alt="" width="144" height="144">
+        </div>
+        <h1 id="ghost-splash-title" class="moyu-card-title" data-en="Ghost Draw" data-ja="おばけのババ抜き" data-ko="유령 도둑잡기">抽鬼牌</h1>
+        <div id="game-loading" class="moyu-loader" role="status">
+          <div class="moyu-loader-track"><div class="moyu-loader-bar"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Minimal Pause Overlay -->
+    <section id="game-pause-overlay" class="moyu-overlay" aria-label="暂停" data-en-aria-label="Paused" data-ja-aria-label="一時停止" data-ko-aria-label="일시정지" hidden>
+      <div class="moyu-card">
+        <div class="moyu-actions-inline is-icon-row">
+          <button id="game-resume-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="继续" data-en-aria-label="Resume" data-ja-aria-label="再開" data-ko-aria-label="계속하기">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7.5 5.25 19.25 12 7.5 18.75z"/>
+            </svg>
+          </button>
+          <button id="game-pause-restart-btn" class="moyu-cta is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again" data-ja-aria-label="もう一回" data-ko-aria-label="다시 하기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home" data-ja-aria-label="ホームへ" data-ko-aria-label="홈으로">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5"/>
+              <path d="M5.5 9.5V20h13V9.5"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Freehand Lasso / Circle Photo Cropper Overlay -->
+    <section id="ghost-crop-overlay" class="moyu-overlay ghost-crop-overlay" aria-label="圈选照片区域" data-en-aria-label="Circle photo region" data-ja-aria-label="写真の切り抜き範囲を囲む" data-ko-aria-label="사진 영역 동그라미 선택" hidden>
+      <div class="moyu-card ghost-crop-card">
+        <div class="ghost-crop-stage">
+          <canvas id="ghost-crop-canvas" class="ghost-crop-canvas" aria-label="在照片上自由画圈选择区域" data-en-aria-label="Draw a circle on the photo to select the region" data-ja-aria-label="写真を丸く囲んで切り抜く" data-ko-aria-label="사진 위를 동그랗게 그려 영역 선택"></canvas>
+          <div id="ghost-crop-cue" class="ghost-crop-cue" aria-hidden="true">
+            <svg viewBox="0 0 88 88" fill="none">
+              <ellipse cx="44" cy="44" rx="28" ry="24" stroke="#d8eb88" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+              <path d="M62 56l12 12" stroke="#fcfaf2" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="60" cy="54" r="5" fill="#d8eb88" stroke="#17231b" stroke-width="2.2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="moyu-actions-inline is-icon-row ghost-crop-actions">
+          <button id="ghost-crop-cancel" class="moyu-cta is-icon" type="button" aria-label="取消" data-en-aria-label="Cancel" data-ja-aria-label="キャンセル" data-ko-aria-label="취소">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+          <button id="ghost-crop-reset" class="moyu-cta is-icon" type="button" aria-label="重新圈选" data-en-aria-label="Reset selection" data-ja-aria-label="やり直す" data-ko-aria-label="다시 그리기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+          <button id="ghost-crop-confirm" class="moyu-cta is-primary is-icon" type="button" aria-label="确认使用" data-en-aria-label="Confirm" data-ja-aria-label="決定" data-ko-aria-label="확인">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 13l4 4L19 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -12,6 +12,7 @@
 - **Streaming & Sharing Policy**: All games are free to share on social media, clip for short-form video, or livestream (including monetized channels) without prior permission.
 
 ## Live Games
+- [Ghost Draw (抽鬼牌)](https://moyutime.work/casual/ghost/): 3D vintage tabletop Old Maid card game featuring Avocado cards and freehand photo face-swap for the Evil Avocado Joker.
 - [Peck Peck (啄啄乐)](https://moyutime.work/casual/woodpecker/): 3D tree-pecking mini-game where you tap to pull out a bug—or upload and freehand-cutout your own photo to hide inside the tree and share the catch.
 - [Reverse Snake (蛇吃贪)](https://moyutime.work/casual/snake/): Arcade twist on classic Snake where you play as the apple, baiting the snake into lunging and dodging at the last millisecond.
 - [When Pigs Fly (大飞猪)](https://moyutime.work/casual/flight/): 3D endless cloud-gate flying arcade game where you pick a flying pig or little turtle and flap through moving, stretching cloud gates.
