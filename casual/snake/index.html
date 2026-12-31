@@ -3,8 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="description" content="这回你是苹果。看准蛇头，躲过扑咬，看看你能撑多久。" data-en-content="The apple gets a turn in Reverse Snake. Dodge the hungry snake and see how long you can last.">
-  <title data-en="Reverse Snake · Break Time">蛇吃贪 · 摸鱼 TIME</title>
+  <meta name="description" content="这回你是苹果。看准蛇头，躲过扑咬，看看你能撑多久。" data-en-content="The apple gets a turn in Reverse Snake. Dodge the hungry snake and see how long you can last." data-ja-content="今回は自分がリンゴ！迫りくるヘビをギリギリでかわして何秒生き残れる？" data-ko-content="이번엔 네가 사과다! 달려드는 뱀을 아슬하게 피해 얼마나 버틸 수 있을까?">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Break Time · 摸鱼 TIME">
+  <meta property="og:url" content="https://moyutime.work/casual/snake/">
+  <meta property="og:title" content="Reverse Snake · Free Browser Game">
+  <meta property="og:description" content="You’re the apple. Bait the hungry snake, dodge at the last second, and see how long you can survive.">
+  <meta property="og:image" content="https://moyutime.work/casual/snake/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reverse Snake · Free Browser Game">
+  <meta name="twitter:description" content="You’re the apple. Bait the hungry snake, dodge at the last second, and see how long you can survive.">
+  <meta name="twitter:image" content="https://moyutime.work/casual/snake/og-card.jpg">
+  <title data-en="Reverse Snake · Break Time" data-ja="逆スネーク · サボりTIME" data-ko="역스네이크 · 딴짓 TIME">蛇吃贪 · 摸鱼 TIME</title>
+  <link rel="canonical" href="https://moyutime.work/casual/snake/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Reverse Snake (蛇吃贪)",
+    "alternateName": ["蛇吃贪", "Reverse Snake", "逆スネーク", "역스네이크"],
+    "url": "https://moyutime.work/casual/snake/",
+    "image": "https://moyutime.work/casual/snake/og-card.jpg",
+    "description": "Free instant browser arcade twist on classic Snake where you play as the apple, baiting the hungry snake and dodging at the last second.",
+    "genre": ["Casual", "Arcade"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web Browser (iOS, Android, Windows, macOS)",
+    "inLanguage": ["zh-CN", "en", "ja", "ko"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Break Time · 摸鱼 TIME", "url": "https://moyutime.work/", "sameAs": ["https://x.com/Eames1ang"] }
+  }
+  </script>
   <link rel="stylesheet" href="../../shared/3d/shell.css">
   <link rel="stylesheet" href="snake.css">
   <script src="../../language.js" defer></script>
@@ -14,16 +46,18 @@
 </head>
 <body class="snake-page" data-game-id="snake">
   <main class="moyu-game snake-game" data-phase="loading">
-    <div id="snake-board" class="moyu-game-stage" role="application" aria-label="蛇吃贪" data-en-aria-label="Reverse Snake"></div>
+    <div id="snake-board" class="moyu-game-stage" role="application" aria-label="蛇吃贪" data-en-aria-label="Reverse Snake" data-ja-aria-label="逆スネーク" data-ko-aria-label="역스네이크"></div>
 
     <div class="lang-switch moyu-game-lang" data-language-select>
-      <button class="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言" data-en-aria-label="Language">
+      <button class="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言" data-en-aria-label="Language" data-ja-aria-label="言語" data-ko-aria-label="언어">
         <span class="lang-label">简体中文</span>
         <svg class="lang-caret" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5"/></svg>
       </button>
       <div class="lang-menu" role="menu" hidden>
         <button class="lang-option is-selected" type="button" role="menuitemradio" data-lang="zh-CN" aria-checked="true">简体中文</button>
         <button class="lang-option" type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="ja" aria-checked="false">日本語</button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="ko" aria-checked="false">한국어</button>
       </div>
     </div>
 
@@ -35,17 +69,17 @@
     <!-- Minimal floating HUD during gameplay (no exit button, no prose) -->
     <div class="moyu-game-hud" aria-live="off">
       <div class="moyu-hud-scores">
-        <div class="moyu-hud-pill" aria-label="得分" data-en-aria-label="Score">
+        <div class="moyu-hud-pill" aria-label="得分" data-en-aria-label="Score" data-ja-aria-label="スコア" data-ko-aria-label="점수">
           <span id="snake-score">000</span>
         </div>
-        <div class="moyu-hud-pill is-sub" aria-label="最高分" data-en-aria-label="Best">
+        <div class="moyu-hud-pill is-sub" aria-label="最高分" data-en-aria-label="Best" data-ja-aria-label="ベスト" data-ko-aria-label="최고 기록">
           <span aria-hidden="true">🏆</span>
           <span id="snake-best">000</span>
         </div>
       </div>
       <div class="moyu-hud-actions">
-        <button id="game-mute-btn" class="moyu-hud-icon" type="button" aria-label="声音" data-en-aria-label="Sound" aria-pressed="false">🔊</button>
-        <button id="game-pause-btn" class="moyu-hud-icon" type="button" aria-label="暂停" data-en-aria-label="Pause" hidden>⏸</button>
+        <button id="game-mute-btn" class="moyu-hud-icon" type="button" aria-label="声音" data-en-aria-label="Sound" data-ja-aria-label="サウンド" data-ko-aria-label="소리" aria-pressed="false">🔊</button>
+        <button id="game-pause-btn" class="moyu-hud-icon" type="button" aria-label="暂停" data-en-aria-label="Pause" data-ja-aria-label="一時停止" data-ko-aria-label="일시정지" hidden>⏸</button>
       </div>
     </div>
 
@@ -55,7 +89,7 @@
         <div class="snake-splash-cover" aria-hidden="true">
           <img src="cover.webp" alt="" width="144" height="144">
         </div>
-        <h1 id="snake-splash-title" class="moyu-card-title" data-en="Reverse Snake">蛇吃贪</h1>
+        <h1 id="snake-splash-title" class="moyu-card-title" data-en="Reverse Snake" data-ja="逆スネーク" data-ko="역스네이크">蛇吃贪</h1>
         <div id="game-loading" class="moyu-loader" role="status">
           <div class="moyu-loader-track"><div class="moyu-loader-bar"></div></div>
         </div>
@@ -63,21 +97,21 @@
     </section>
 
     <!-- 2. Minimal Pause Overlay -->
-    <section id="game-pause-overlay" class="moyu-overlay" aria-label="暂停" data-en-aria-label="Paused" hidden>
+    <section id="game-pause-overlay" class="moyu-overlay" aria-label="暂停" data-en-aria-label="Paused" data-ja-aria-label="一時停止" data-ko-aria-label="일시정지" hidden>
       <div class="moyu-card">
         <div class="moyu-actions-inline is-icon-row">
-          <button id="game-resume-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="继续" data-en-aria-label="Resume">
+          <button id="game-resume-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="继续" data-en-aria-label="Resume" data-ja-aria-label="再開" data-ko-aria-label="계속하기">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M7.5 5.25 19.25 12 7.5 18.75z"/>
             </svg>
           </button>
-          <button id="game-pause-restart-btn" class="moyu-cta is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again">
+          <button id="game-pause-restart-btn" class="moyu-cta is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again" data-ja-aria-label="もう一回" data-ko-aria-label="다시 하기">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
               <path d="M3 3v5h5"/>
             </svg>
           </button>
-          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home">
+          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home" data-ja-aria-label="ホームへ" data-ko-aria-label="홈으로">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 10.5 12 3l9 7.5"/>
               <path d="M5.5 9.5V20h13V9.5"/>
@@ -88,26 +122,26 @@
     </section>
 
     <!-- 3. Ultra-Minimal Result Overlay (Score + Compact Board + Icon-Only Replay / X / Home) -->
-    <section id="game-result-overlay" class="moyu-overlay" aria-label="成绩" data-en-aria-label="Result" hidden>
+    <section id="game-result-overlay" class="moyu-overlay" aria-label="成绩" data-en-aria-label="Result" data-ja-aria-label="リザルト" data-ko-aria-label="결과" hidden>
       <div class="moyu-card">
-        <span id="snake-record-badge" class="moyu-result-badge" hidden data-en="NEW BEST">新纪录</span>
+        <span id="snake-record-badge" class="moyu-result-badge" hidden data-en="NEW BEST" data-ja="自己ベスト" data-ko="신기록">新纪录</span>
         <div id="snake-final-score" class="moyu-result-score">0</div>
         <div class="moyu-result-meta">
           <span>🏆 <b id="snake-final-best">0</b></span>
           <span>⚡ <b id="snake-final-dodges">0</b></span>
         </div>
-        <div class="moyu-mini-board" aria-label="在线总榜" data-en-aria-label="Top 3">
+        <div class="moyu-mini-board" aria-label="在线总榜" data-en-aria-label="Top 3" data-ja-aria-label="トップ3" data-ko-aria-label="TOP 3">
           <ol id="snake-leaderboard-entries" class="leaderboard-list" role="list"></ol>
           <p id="snake-leaderboard-status" role="status"></p>
         </div>
         <div class="moyu-actions-inline is-icon-row">
-          <button id="game-retry-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again">
+          <button id="game-retry-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again" data-ja-aria-label="もう一回" data-ko-aria-label="다시 하기">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
               <path d="M3 3v5h5"/>
             </svg>
           </button>
-          <button id="game-share-btn" class="moyu-cta is-icon" type="button" data-share-mode="x" aria-label="分享到 X" data-en-aria-label="Share on X">
+          <button id="game-share-btn" class="moyu-cta is-icon" type="button" data-share-mode="x" aria-label="分享到 X" data-en-aria-label="Share on X" data-ja-aria-label="Xでシェア" data-ko-aria-label="X에 공유">
             <svg class="moyu-icon-main" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
             </svg>
@@ -115,7 +149,7 @@
               <path d="M5 13l4 4L19 7"/>
             </svg>
           </button>
-          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home">
+          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home" data-ja-aria-label="ホームへ" data-ko-aria-label="홈으로">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 10.5 12 3l9 7.5"/>
               <path d="M5.5 9.5V20h13V9.5"/>

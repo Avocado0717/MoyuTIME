@@ -12,9 +12,9 @@
 
 const MIN_SPLASH_MS = 380;
 
-function t(zh, en) {
+function t(zh, en, ja, ko) {
   if (typeof window !== 'undefined' && window.siteLanguage?.text) {
-    return window.siteLanguage.text(zh, en);
+    return window.siteLanguage.text(zh, en, ja, ko);
   }
   return zh;
 }
@@ -144,7 +144,7 @@ export function createGameShell({
     if (!shareButton) return;
     shareButton.removeAttribute('data-copied');
     const label = shareButton.querySelector('[data-share-label]');
-    if (label) label.textContent = t('分享', 'Share');
+    if (label) label.textContent = t('分享', 'Share', 'シェア', '공유');
   }
 
   async function handleShare() {
@@ -160,8 +160,8 @@ export function createGameShell({
       const label = shareButton.querySelector('[data-share-label]');
       if (label) {
         label.textContent = outcome === 'copied'
-          ? t('已复制', 'Copied!')
-          : t('已分享', 'Shared!');
+          ? t('已复制', 'Copied!', 'コピー済', '복사됨')
+          : t('已分享', 'Shared!', 'シェア済', '공유됨');
       }
       shareButton.setAttribute('data-copied', 'true');
       clearTimeout(shareResetTimer);

@@ -19,7 +19,7 @@ const isCoverMode = new URLSearchParams(window.location.search).has('cover');
 const translate = siteLanguage.text;
 const leaderboard = createGameLeaderboard({
   gameId: 'flight',
-  scoreUnit: value => translate(' 道云门', value === 1 ? ' gate cleared' : ' gates cleared'),
+  scoreUnit: value => translate(' 道云门', value === 1 ? ' gate cleared' : ' gates cleared', ' ゲート突破', '개 통과'),
 });
 
 const RECORD_KEY = 'moyu-time.flight.best';
@@ -62,29 +62,39 @@ function buildShareText(pts, closeCalls, rank, record) {
   const icon = avatar === 'turtle' ? '🐢' : '🐷';
   const closeZh = closeCalls > 0 ? `（惊险擦边 ${closeCalls} 次）` : '';
   const closeEn = closeCalls > 0 ? ` (${closeCalls} close calls)` : '';
+  const closeJa = closeCalls > 0 ? `（ギリ通過${closeCalls}回）` : '';
+  const closeKo = closeCalls > 0 ? ` (아슬통과 ${closeCalls}회)` : '';
   const gateEn = pts === 1 ? 'gate' : 'gates';
 
   if (rank === 1 && pts > 0) {
     return translate(
       `${icon} 我在「摸鱼 TIME · 大飞猪」飞过 ${pts} 道云门${closeZh}，冲上在线总榜第 1 名！👑 来试试你能飞多远？`,
-      `${icon} I cleared ${pts} cloud ${gateEn}${closeEn} in When Pigs Fly on Break Time — #1 on the global leaderboard! 👑 Can you beat it?`
+      `${icon} I cleared ${pts} cloud ${gateEn}${closeEn} in When Pigs Fly on Break Time — #1 on the global leaderboard! 👑 Can you beat it?`,
+      `${icon}「サボりTIME・とべ！ブタ」で雲ゲート ${pts} 突破${closeJa}、世界1位！👑 どこまで飛べる？`,
+      `${icon} [딴짓 TIME · 날아라 돼지] 구름 문 ${pts}개 돌파${closeKo}, 글로벌 1위! 👑 기록 깰 사람?`,
     );
   }
   if ((rank === 2 || rank === 3) && pts > 0) {
     return translate(
       `${icon} 我在「摸鱼 TIME · 大飞猪」飞过 ${pts} 道云门${closeZh}，冲进在线总榜第 ${rank} 名！🔥 来挑战一下？`,
-      `${icon} I cleared ${pts} cloud ${gateEn}${closeEn} in When Pigs Fly on Break Time — #${rank} on the global leaderboard! 🔥 Think you can top it?`
+      `${icon} I cleared ${pts} cloud ${gateEn}${closeEn} in When Pigs Fly on Break Time — #${rank} on the global leaderboard! 🔥 Think you can top it?`,
+      `${icon}「サボりTIME・とべ！ブタ」で雲ゲート ${pts} 突破${closeJa}、世界${rank}位！🔥 抜いてみて！`,
+      `${icon} [딴짓 TIME · 날아라 돼지] 구름 문 ${pts}개 돌파${closeKo}, 글로벌 ${rank}위! 🔥 도전!`,
     );
   }
   if (record && pts > 0) {
     return translate(
       `${icon} 我在「摸鱼 TIME · 大飞猪」刷出新纪录 ${pts} 道云门${closeZh}！☁️ 你能飞过几道？`,
-      `${icon} New personal best: ${pts} cloud ${gateEn}${closeEn} in When Pigs Fly on Break Time! ☁️ How far can you fly?`
+      `${icon} New personal best: ${pts} cloud ${gateEn}${closeEn} in When Pigs Fly on Break Time! ☁️ How far can you fly?`,
+      `${icon}「サボりTIME・とべ！ブタ」自己ベスト ${pts} 突破${closeJa}！☁️ 豚も飛べるんだわ`,
+      `${icon} [딴짓 TIME · 날아라 돼지] 신기록 ${pts}개 돌파${closeKo}! ☁️ 돼지도 난다`,
     );
   }
   return translate(
     `${icon} 我在「摸鱼 TIME · 大飞猪」飞过 ${pts} 道云门${closeZh}！☁️ 来看看你能飞多远？`,
-    `${icon} I cleared ${pts} cloud ${gateEn}${closeEn} in When Pigs Fly on Break Time! ☁️ How far can you fly?`
+    `${icon} I cleared ${pts} cloud ${gateEn}${closeEn} in When Pigs Fly on Break Time! ☁️ How far can you fly?`,
+    `${icon}「サボりTIME・とべ！ブタ」で雲ゲート ${pts} 突破${closeJa}！☁️ あなたは何個いける？`,
+    `${icon} [딴짓 TIME · 날아라 돼지] 구름 문 ${pts}개 돌파${closeKo}! ☁️ 몇 개까지 갈 수 있음?`,
   );
 }
 
@@ -99,7 +109,12 @@ const shell = createGameShell({
     const pts = round.score;
     const rank = leaderboard.getRank(pts);
     return {
-      title: translate('大飞猪 · 摸鱼 TIME', 'When Pigs Fly · Break Time'),
+      title: translate(
+        '大飞猪 · 摸鱼 TIME',
+        'When Pigs Fly · Break Time',
+        'とべ！ブタ · サボりTIME',
+        '날아라 돼지 · 딴짓 TIME',
+      ),
       text: buildShareText(pts, round.closeCalls, rank, isRecord),
       url: getShareUrl(),
       mode: 'x',
@@ -163,7 +178,7 @@ function frame(timestamp) {
     }
     if (cleared.closeCall) {
       sfx.play('win');
-      renderer.fxClear(round, true, translate('险！+1', 'CLOSE! +1'));
+      renderer.fxClear(round, true, translate('险！+1', 'CLOSE! +1', 'ギリ！+1', '아슬! +1'));
     } else {
       sfx.play('boing');
       renderer.fxClear(round, false, '+1');
@@ -174,7 +189,7 @@ function frame(timestamp) {
     mode = 'impact';
     cancelAnimationFrame(frameId);
     sfx.play('fail');
-    renderer.fxImpact(round, translate('砰！', 'BONK!'));
+    renderer.fxImpact(round, translate('砰！', 'BONK!', 'ゴンッ！', '퍽!'));
 
     isRecord = round.score > startingBest;
     if (round.score > 0) saveBest(round.score);

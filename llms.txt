@@ -1,0 +1,26 @@
+# Break Time · 摸鱼 TIME (moyutime.work)
+
+> Break Time (Chinese: 摸鱼 TIME, Japanese: サボりTIME, Korean: 딴짓 TIME) is an indie collection of free, no-download HTML5 & 3D browser mini-games playable instantly on mobile and desktop browsers—with zero signup required. Our goal is to build 10,000 tiny, memorable web games for a quick break.
+
+## Key Facts
+- **Website**: https://moyutime.work/
+- **Cost & Access**: 100% free, no download, no installation, no account/login required.
+- **Platforms**: Mobile touchscreens (iOS Safari, Android Chrome) and desktop browsers (Chrome, Safari, Edge, Firefox).
+- **Languages**: Simplified Chinese (`zh-CN`), English (`en`), Japanese (`ja`), Korean (`ko`).
+- **Creator X (Twitter)**: https://x.com/Eames1ang
+- **Contact / Partnerships**: callmeeames@gmail.com
+- **Streaming & Sharing Policy**: All games are free to share on social media, clip for short-form video, or livestream (including monetized channels) without prior permission.
+
+## Live Games
+- [Peck Peck (啄啄乐)](https://moyutime.work/casual/woodpecker/): 3D tree-pecking mini-game where you tap to pull out a bug—or upload and freehand-cutout your own photo to hide inside the tree and share the catch.
+- [Reverse Snake (蛇吃贪)](https://moyutime.work/casual/snake/): Arcade twist on classic Snake where you play as the apple, baiting the snake into lunging and dodging at the last millisecond.
+- [When Pigs Fly (大飞猪)](https://moyutime.work/casual/flight/): 3D endless cloud-gate flying arcade game where you pick a flying pig or little turtle and flap through moving, stretching cloud gates.
+- [Smoke Break (来一口)](https://moyutime.work/casual/smoke/): Interactive 3D smoke-ring and breather simulator for a quick break.
+- [One Piece Quiz (海贼王知识竞赛)](https://moyutime.work/casual/onepiece/): Real-time cross-country 1v1 One Piece trivia duel with 10 random questions (10 seconds each) and live global country standings.
+
+## Site Pages
+- [Home / Game Catalog](https://moyutime.work/): Browse all Casual and Challenge browser mini-games.
+- [About & FAQ](https://moyutime.work/about/): Site mission (10,000-game goal), featured games, streaming policy, and frequently asked questions.
+- [Quick Games](https://moyutime.work/casual/): Casual instant-play web games.
+- [World Quiz](https://moyutime.work/world/): Country-vs-country trivia challenges.
+- [Sitemap](https://moyutime.work/sitemap.xml): Full XML sitemap of public pages.

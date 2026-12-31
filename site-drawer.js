@@ -55,7 +55,12 @@
     const registryUrl = new URL("game-registry.json", document.currentScript?.src || window.location.href);
     const renderCounters = (total) => {
       const label = typeof siteLanguage !== "undefined"
-        ? siteLanguage.text(`共 ${total} / ${GOAL} 款小游戏`, `${total} of ${GOAL} games`)
+        ? siteLanguage.text(
+          `共 ${total} / ${GOAL} 款小游戏`,
+          `${total} of ${GOAL} games`,
+          `全 ${total} / ${GOAL} 本`,
+          `총 ${total} / ${GOAL}개 게임`,
+        )
         : `${total} / ${GOAL}`;
       for (const el of totalCounters) {
         el.innerHTML = `<span class="count-current">${total}</span><span class="count-goal"> / ${GOAL}</span>`;

@@ -7,6 +7,10 @@ import handler from '../server/functions/onepiece-match.mjs';
 import questions from '../server/data/onepiece-questions.json' with { type: 'json' };
 import englishPrompts from '../server/data/onepiece-prompts.en.json' with { type: 'json' };
 import englishLabels from '../server/data/onepiece-options.en.json' with { type: 'json' };
+import japanesePrompts from '../server/data/onepiece-prompts.ja.json' with { type: 'json' };
+import japaneseLabels from '../server/data/onepiece-options.ja.json' with { type: 'json' };
+import koreanPrompts from '../server/data/onepiece-prompts.ko.json' with { type: 'json' };
+import koreanLabels from '../server/data/onepiece-options.ko.json' with { type: 'json' };
 import { countryLeaderboard } from '../server/lib/onepiece-standings.mjs';
 
 function setup(t, random = 0) {
@@ -258,6 +262,31 @@ test('English covers every prompt and choice without giving away a choice', () =
   }
 });
 
+test('Japanese and Korean cover every prompt and choice without giving away a choice', () => {
+  assert.equal(Object.keys(japanesePrompts).length, questions.length);
+  assert.equal(Object.keys(koreanPrompts).length, questions.length);
+  for (const q of questions) {
+    const promptJa = japanesePrompts[q.id];
+    const promptKo = koreanPrompts[q.id];
+    assert.ok(promptJa?.endsWith('？'), `${q.id} JA prompt should end with ？`);
+    assert.ok(promptKo?.endsWith('?') && !/\p{Script=Han}/u.test(promptKo), `${q.id} KO prompt invalid`);
+
+    const labelsJa = q.options.map(label => japaneseLabels[label]);
+    const labelsKo = q.options.map(label => koreanLabels[label]);
+    assert.equal(new Set(labelsJa).size, 4, `${q.id} JA options not distinct`);
+    assert.equal(new Set(labelsKo).size, 4, `${q.id} KO options not distinct`);
+
+    for (const label of labelsJa) {
+      assert.ok(label?.trim(), `${q.id} empty JA label`);
+      assert.ok(!promptJa.toLowerCase().includes(label.toLowerCase()), `${q.id} JA hints at ${label}`);
+    }
+    for (const label of labelsKo) {
+      assert.ok(label?.trim() && !/\p{Script=Han}/u.test(label), `${q.id} invalid KO label`);
+      assert.ok(!promptKo.toLowerCase().includes(label.toLowerCase()), `${q.id} KO hints at ${label}`);
+    }
+  }
+});
+
 test('the last bank entry can lead a match, and zero pictures need no preparation downloads', async t => {
   const indices = questions.map((q, i) => q.image ? null : i).filter(i => i !== null).slice(-10).reverse();
   let call = 0;
@@ -272,7 +301,13 @@ test('the last bank entry can lead a match, and zero pictures need no preparatio
   const { question } = await b(move);
   assert.equal(question.id, questions.at(-1).id);
   assert.equal(question.promptEn, englishPrompts[question.id]);
-  for (const choice of question.options) assert.equal(choice.labelEn, englishLabels[choice.label]);
+  assert.equal(question.promptJa, japanesePrompts[question.id]);
+  assert.equal(question.promptKo, koreanPrompts[question.id]);
+  for (const choice of question.options) {
+    assert.equal(choice.labelEn, englishLabels[choice.label]);
+    assert.equal(choice.labelJa, japaneseLabels[choice.label]);
+    assert.equal(choice.labelKo, koreanLabels[choice.label]);
+  }
 });
 
 test('a skipped last question shows the early finisher their own score', async t => {

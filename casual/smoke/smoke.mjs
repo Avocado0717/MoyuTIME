@@ -283,28 +283,38 @@ function buildShareText(state) {
   const puffEn = puffs === 1 ? 'puff' : 'puffs';
   const ringZh = rings > 0 ? `、吐出 ${rings} 个烟圈` : '';
   const ringEn = rings > 0 ? ` and ${rings} smoke ${rings === 1 ? 'ring' : 'rings'}` : '';
+  const ringJa = rings > 0 ? `（煙の輪${rings}個）` : '';
+  const ringKo = rings > 0 ? ` (도넛 ${rings}개)` : '';
 
   if (puffs === 0) {
     return translate(
       `🚬 我在「摸鱼 TIME · 来一口」一口没吸，静静看它自己燃完 💨 顶级发呆摸鱼！`,
-      `🚬 Didn't take a single puff — just watched it burn all the way down in Smoke Break on Break Time 💨`
+      `🚬 Didn't take a single puff — just watched it burn all the way down in Smoke Break on Break Time 💨`,
+      `🚬「サボりTIME・一服しよ」で一口も吸わず燃え尽きるのを眺めた💨 虚無サボり極めた`,
+      `🚬 [딴짓 TIME · 담탐] 한 모금도 안 빨고 다 타는 거 구경함💨 멍때리기 만렙`,
     );
   }
   if (maxLit >= 5) {
     return translate(
       `🚬 我在「摸鱼 TIME · 来一口」一口气同时点了 ${maxLit} 根，猛吸 ${puffs} 口${ringZh} 💨 来歇一小会儿？`,
-      `🚬 Lit ${maxLit} cigarettes at once for ${puffs} ${puffEn}${ringEn} in Smoke Break on Break Time 💨 Need a breather?`
+      `🚬 Lit ${maxLit} cigarettes at once for ${puffs} ${puffEn}${ringEn} in Smoke Break on Break Time 💨 Need a breather?`,
+      `🚬「サボりTIME・一服しよ」で一気に ${maxLit} 本同時点火、${puffs} 吸い${ringJa}💨 ヤバい休憩`,
+      `🚬 [딴짓 TIME · 담탐] 한 번에 ${maxLit}개비 동시 점화, ${puffs}모금${ringKo}💨 폭주 담탐`,
     );
   }
   if (totalLit >= 2) {
     return translate(
       `🚬 我在「摸鱼 TIME · 来一口」连抽 ${totalLit} 根、吸了 ${puffs} 口${ringZh}，摸鱼充电完成 💨 你也来歇一小会儿？`,
-      `🚬 Went through ${totalLit} cigarettes and ${puffs} ${puffEn}${ringEn} in Smoke Break on Break Time 💨 Take five?`
+      `🚬 Went through ${totalLit} cigarettes and ${puffs} ${puffEn}${ringEn} in Smoke Break on Break Time 💨 Take five?`,
+      `🚬「サボりTIME・一服しよ」で ${totalLit} 本・${puffs} 吸い${ringJa}、充電完了💨 一服する？`,
+      `🚬 [딴짓 TIME · 담탐] ${totalLit}개비 연타 ${puffs}모금${ringKo}, 충전 완료💨 잠깐 쉴래?`,
     );
   }
   return translate(
     `🚬 我在「摸鱼 TIME · 来一口」慢慢吸完 ${puffs} 口${ringZh}，歇了一小会儿 💨 忙里偷闲来一口？`,
-    `🚬 Took ${puffs} slow ${puffEn}${ringEn} in Smoke Break on Break Time 💨 Need a minute?`
+    `🚬 Took ${puffs} slow ${puffEn}${ringEn} in Smoke Break on Break Time 💨 Need a minute?`,
+    `🚬「サボりTIME・一服しよ」でまったり ${puffs} 吸い${ringJa}💨 ちょっと休憩しよ？`,
+    `🚬 [딴짓 TIME · 담탐] 여유롭게 ${puffs}모금${ringKo}💨 잠깐 숨 돌릴래?`,
   );
 }
 
@@ -317,7 +327,12 @@ const shell = createGameShell({
   onResume: () => resumeSession(),
   onRestart: () => startSession({ auto: false }),
   getSharePayload: () => ({
-    title: translate('来一口 · 摸鱼 TIME', 'Smoke Break · Break Time'),
+    title: translate(
+      '来一口 · 摸鱼 TIME',
+      'Smoke Break · Break Time',
+      '一服しよ · サボりTIME',
+      '담탐 · 딴짓 TIME',
+    ),
     text: buildShareText(round),
     url: getShareUrl(),
     mode: 'x',
@@ -377,7 +392,7 @@ function syncHud() {
 
 function syncResultCard() {
   setText(finalPuffsLabel, round.puffs);
-  setText(finalUnitLabel, translate('口', round.puffs === 1 ? 'PUFF' : 'PUFFS'));
+  setText(finalUnitLabel, translate('口', round.puffs === 1 ? 'PUFF' : 'PUFFS', '吸い', '모금'));
   setText(finalLitLabel, round.totalLit);
   setText(finalMaxLabel, round.maxLit);
   if (finalRingsWrap && finalRingsLabel) {

@@ -1289,7 +1289,7 @@ export function createWoodpeckerStage(container, { coverMode = false } = {}) {
   /**
    * Capture a crisp 1080x1080 square social-share PNG card straight from the live WebGL stage.
    */
-  function captureShareCanvas({ isEn = false } = {}) {
+  function captureShareCanvas({ isEn = false, pillText } = {}) {
     stage.renderer.render(stage.scene, stage.camera);
     const src = stage.canvas;
 
@@ -1312,12 +1312,12 @@ export function createWoodpeckerStage(container, { coverMode = false } = {}) {
     ctx.fillStyle = grad;
     ctx.fillRect(0, size - 170, size, 170);
 
-    const pillText = isEn
+    const labelText = pillText || (isEn
       ? 'Peck Peck · Break Time'
-      : '啄啄乐 · 摸鱼 TIME';
+      : '啄啄乐 · 摸鱼 TIME');
 
-    ctx.font = '800 34px -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif';
-    const textWidth = ctx.measureText(pillText).width;
+    ctx.font = '800 34px -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Segoe UI", sans-serif';
+    const textWidth = ctx.measureText(labelText).width;
     const pillW = Math.min(size - 80, textWidth + 72);
     const pillH = 72;
     const pillX = (size - pillW) / 2;
@@ -1335,7 +1335,7 @@ export function createWoodpeckerStage(container, { coverMode = false } = {}) {
     ctx.fillStyle = '#16202e';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(pillText, size / 2, pillY + pillH / 2 + 2);
+    ctx.fillText(labelText, size / 2, pillY + pillH / 2 + 2);
     ctx.restore();
 
     return out;

@@ -29,3 +29,11 @@
 - **自动语言适配与右上角手动切换**：页面默认按访问者 IP 自动展示中文或英文（通过 `language.js` + `data-en` / `siteLanguage.text`），并在首页与所有小游戏页面的**相同右上角位置**提供手动语言切换选项（`[data-language-select]`），手动切换后持久生效且不被 IP 自动探测覆盖。
 - **游玩次数统计**：游戏游玩次数统一按页面打开次数统计。新增游戏页设置 `data-game-id` 并加载共享 `play-count.js`，不要在点击、长按或开局事件里重复加数。
 - **匿名榜单规则**：所有游戏榜单统一隐藏玩家编号、名称和其他身份信息。仅自己的成绩行使用加深底色，并在行内标注「你」（英文「You」）。
+
+## 4. SEO & GEO 与站点同步规范
+
+所有新上线或重构的小游戏必须同时满足 `.agents/skills/new-game-seo-geo/SKILL.md` 中的清单（均为 `<head>` 隐藏元信息或后台文件，不增加页面视觉负担）：
+
+- 游戏页 `<head>` 补齐四语 `description`、`canonical`、OG/Twitter Card（配 `1200x630` `og-card.jpg`）及 `VideoGame` JSON-LD。
+- 同步更新 `game-registry.json`、`index.html`（卡片 + `ItemList` JSON-LD）、`about/index.html`（内链 + `ItemList` JSON-LD）、`sitemap.xml` 与 `llms.txt`。
+- 保持 `robots.txt`、`sitemap.xml`、`llms.txt`、`404.html` 在 `scripts/build.mjs` 打包清单内，并通过 `npm run build:pages && node --test tests/*.test.mjs` 验证。

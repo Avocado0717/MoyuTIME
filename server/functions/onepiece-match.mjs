@@ -4,6 +4,10 @@ import { countryLeaderboard, rankingStatus, recordCountryMatch } from '../lib/on
 import questions from '../data/onepiece-questions.json' with { type: 'json' };
 import englishPrompts from '../data/onepiece-prompts.en.json' with { type: 'json' };
 import englishLabels from '../data/onepiece-options.en.json' with { type: 'json' };
+import japanesePrompts from '../data/onepiece-prompts.ja.json' with { type: 'json' };
+import japaneseLabels from '../data/onepiece-options.ja.json' with { type: 'json' };
+import koreanPrompts from '../data/onepiece-prompts.ko.json' with { type: 'json' };
+import koreanLabels from '../data/onepiece-options.ko.json' with { type: 'json' };
 
 const lobbyKey = 'lobby';
 const emptyLobby = { waiting: [], matches: {}, players: {} };
@@ -52,8 +56,17 @@ function isFinished(match, now) {
 
 function questionView({ correct, options, ...question }) {
   return {
-    ...question, promptEn: englishPrompts[question.id],
-    options: options.map((label, i) => ({ value: bankValues[i], label, labelEn: englishLabels[label] })),
+    ...question,
+    promptEn: englishPrompts[question.id],
+    promptJa: japanesePrompts[question.id],
+    promptKo: koreanPrompts[question.id],
+    options: options.map((label, i) => ({
+      value: bankValues[i],
+      label,
+      labelEn: englishLabels[label],
+      labelJa: japaneseLabels[label],
+      labelKo: koreanLabels[label],
+    })),
   };
 }
 
@@ -72,6 +85,14 @@ function reviewQuestion(q, mine, theirs) {
     en: {
       prompt: englishPrompts[q.id], correct: englishLabels[correct],
       yours: englishLabels[yours] ?? null, theirs: englishLabels[other] ?? null,
+    },
+    ja: {
+      prompt: japanesePrompts[q.id], correct: japaneseLabels[correct],
+      yours: japaneseLabels[yours] ?? null, theirs: japaneseLabels[other] ?? null,
+    },
+    ko: {
+      prompt: koreanPrompts[q.id], correct: koreanLabels[correct],
+      yours: koreanLabels[yours] ?? null, theirs: koreanLabels[other] ?? null,
     },
   };
 }

@@ -9,9 +9,9 @@ function createGameLeaderboard({ gameId, scoreUnit }) {
   const status = document.querySelector(`#${gameId}-leaderboard-status`);
   const { text } = siteLanguage;
   const medals = [
-    ['🏅', '第一名', 'First place'],
-    ['🥈', '第二名', 'Second place'],
-    ['🥉', '第三名', 'Third place'],
+    ['🏅', '第一名', 'First place', '1位', '1위'],
+    ['🥈', '第二名', 'Second place', '2位', '2위'],
+    ['🥉', '第三名', 'Third place', '3位', '3위'],
   ];
 
   let token;
@@ -57,7 +57,7 @@ function createGameLeaderboard({ gameId, scoreUnit }) {
   }
 
   function renderBoard() {
-    entries.replaceChildren(...medals.map(([symbol, zh, en], index) => {
+    entries.replaceChildren(...medals.map(([symbol, zh, en, ja, ko], index) => {
       const player = data?.entries[index];
       const entry = document.createElement('li');
       const medal = document.createElement('span');
@@ -68,15 +68,15 @@ function createGameLeaderboard({ gameId, scoreUnit }) {
       medal.className = 'leaderboard-rank';
       points.className = 'leaderboard-score';
       medal.setAttribute('role', 'img');
-      medal.setAttribute('aria-label', text(zh, en));
+      medal.setAttribute('aria-label', text(zh, en, ja, ko));
       medal.textContent = symbol;
       you.className = 'leaderboard-you';
-      you.textContent = text('你', 'You');
+      you.textContent = text('你', 'You', '自分', '나');
       points.textContent = player?.score ?? '—';
       unit.className = 'visually-hidden';
       unit.textContent = player
         ? scoreUnit(player.score)
-        : text(' 暂无成绩', ' No score yet');
+        : text(' 暂无成绩', ' No score yet', ' 記録なし', ' 기록 없음');
       points.append(unit);
       entry.toggleAttribute('data-you', Boolean(player?.isYou));
       if (player?.isYou) entry.append(medal, points, you);
@@ -87,11 +87,11 @@ function createGameLeaderboard({ gameId, scoreUnit }) {
 
   function renderStatus() {
     if (failed && pending !== null) {
-      status.textContent = text('等待同步', 'Sync pending');
+      status.textContent = text('等待同步', 'Sync pending', '同期待ち', '동기화 대기');
     } else if (failed) {
-      status.textContent = text('暂时无法更新', 'Update unavailable');
+      status.textContent = text('暂时无法更新', 'Update unavailable', '更新できません', '업데이트 불가');
     } else if (!data) {
-      status.textContent = text('读取中…', 'Loading…');
+      status.textContent = text('读取中…', 'Loading…', '読込中…', '불러오는 중…');
     } else {
       status.textContent = '';
     }

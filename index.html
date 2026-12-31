@@ -4,9 +4,51 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" data-en-content="Break Time — instant browser games." content="摸鱼 TIME，打开即玩的网页小游戏合集。">
-  <title data-en="Break Time">摸鱼 TIME</title>
+  <meta name="description" data-en-content="Break Time — instant browser games." data-ja-content="サボりTIME — 開いてすぐ遊べるブラウザミニゲーム集。" data-ko-content="딴짓 TIME — 켜자마자 바로 하는 웹 미니게임 모음." content="摸鱼 TIME，打开即玩的网页小游戏合集。">
+  <link rel="canonical" href="https://moyutime.work/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Break Time · 摸鱼 TIME">
+  <meta property="og:url" content="https://moyutime.work/">
+  <meta property="og:title" content="Break Time · 摸鱼 TIME — Free Browser Mini-Games">
+  <meta property="og:description" content="Instant no-download browser mini-games for a quick break: Peck Peck, Reverse Snake, When Pigs Fly, One Piece Quiz & Smoke Break.">
+  <meta property="og:image" content="https://moyutime.work/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Break Time · 摸鱼 TIME — Free Browser Mini-Games">
+  <meta name="twitter:description" content="Instant no-download browser mini-games for a quick break: Peck Peck, Reverse Snake, When Pigs Fly, One Piece Quiz & Smoke Break.">
+  <meta name="twitter:image" content="https://moyutime.work/og-card.jpg">
+  <title data-en="Break Time" data-ja="サボりTIME" data-ko="딴짓 TIME">摸鱼 TIME</title>
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://moyutime.work/#website",
+        "name": "Break Time · 摸鱼 TIME",
+        "alternateName": ["Break Time", "摸鱼 TIME", "サボりTIME", "딴짓 TIME"],
+        "url": "https://moyutime.work/",
+        "inLanguage": ["zh-CN", "en", "ja", "ko"],
+        "description": "Free, no-download HTML5 and 3D browser mini-games playable instantly on mobile and desktop.",
+        "sameAs": ["https://x.com/Eames1ang"]
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://moyutime.work/#catalog",
+        "name": "Break Time Instant Browser Mini-Games",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Peck Peck (啄啄乐)", "url": "https://moyutime.work/casual/woodpecker/" },
+          { "@type": "ListItem", "position": 2, "name": "Reverse Snake (蛇吃贪)", "url": "https://moyutime.work/casual/snake/" },
+          { "@type": "ListItem", "position": 3, "name": "One Piece Quiz (海贼王知识竞赛)", "url": "https://moyutime.work/casual/onepiece/" },
+          { "@type": "ListItem", "position": 4, "name": "When Pigs Fly (大飞猪)", "url": "https://moyutime.work/casual/flight/" },
+          { "@type": "ListItem", "position": 5, "name": "Smoke Break (来一口)", "url": "https://moyutime.work/casual/smoke/" }
+        ]
+      }
+    ]
+  }
+  </script>
   <script src="language.js" defer></script>
   <script src="site-drawer.js" defer></script>
   <script src="play-count.js" defer></script>
@@ -16,7 +58,7 @@
   <header class="site-header top-bar-header">
     <div class="top-bar">
       <div class="top-bar-left">
-        <button class="menu-btn" type="button" data-sidebar-toggle aria-controls="site-sidebar" aria-expanded="false" aria-label="菜单" data-en-aria-label="Menu">
+        <button class="menu-btn" type="button" data-sidebar-toggle aria-controls="site-sidebar" aria-expanded="false" aria-label="菜单" data-en-aria-label="Menu" data-ja-aria-label="メニュー" data-ko-aria-label="메뉴">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="6.5" x2="20" y2="6.5"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -24,16 +66,18 @@
           </svg>
         </button>
       </div>
-      <a class="brand top-bar-brand" href="./" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span data-en="Break Time">摸鱼 TIME</span></a>
+      <a class="brand top-bar-brand" href="./" data-en-aria-label="Break Time home" data-ja-aria-label="サボりTIME ホーム" data-ko-aria-label="딴짓 TIME 홈" aria-label="摸鱼 TIME 首页"><span data-en="Break Time" data-ja="サボりTIME" data-ko="딴짓 TIME">摸鱼 TIME</span></a>
       <div class="top-bar-right">
         <div class="lang-switch" data-language-select>
-          <button class="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言" data-en-aria-label="Language">
+          <button class="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言" data-en-aria-label="Language" data-ja-aria-label="言語" data-ko-aria-label="언어">
             <span class="lang-label">简体中文</span>
             <svg class="lang-caret" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5"/></svg>
           </button>
           <div class="lang-menu" role="menu" hidden>
             <button class="lang-option is-selected" type="button" role="menuitemradio" data-lang="zh-CN" aria-checked="true">简体中文</button>
             <button class="lang-option" type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button>
+            <button class="lang-option" type="button" role="menuitemradio" data-lang="ja" aria-checked="false">日本語</button>
+            <button class="lang-option" type="button" role="menuitemradio" data-lang="ko" aria-checked="false">한국어</button>
           </div>
         </div>
       </div>
@@ -41,7 +85,7 @@
   </header>
 
   <div id="site-sidebar-backdrop" class="site-sidebar-backdrop" hidden></div>
-  <aside id="site-sidebar" class="site-sidebar" aria-label="侧边栏导航" data-en-aria-label="Site navigation" aria-hidden="true">
+  <aside id="site-sidebar" class="site-sidebar" aria-label="侧边栏导航" data-en-aria-label="Site navigation" data-ja-aria-label="メニュー" data-ko-aria-label="사이트 메뉴" aria-hidden="true">
     <nav class="sidebar-section">
       <ul class="sidebar-nav">
         <li>
@@ -49,7 +93,7 @@
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
               <polygon points="7,5 19,12 7,19"></polygon>
             </svg>
-            <span data-en="Break Time">摸鱼 TIME</span>
+            <span data-en="Break Time" data-ja="サボりTIME" data-ko="딴짓 TIME">摸鱼 TIME</span>
           </a>
         </li>
         <li>
@@ -59,7 +103,16 @@
               <line x1="12" y1="11" x2="12" y2="16"></line>
               <circle cx="12" cy="8" r="0.6" fill="currentColor"></circle>
             </svg>
-            <span data-en="About this site">关于本站</span>
+            <span data-en="About this site" data-ja="このサイトについて" data-ko="사이트 소개">关于本站</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/Eames1ang" class="sidebar-link" target="_blank" rel="noopener noreferrer" aria-label="访问 X 主页 @Eames1ang" data-en-aria-label="Visit X profile @Eames1ang" data-ja-aria-label="X プロフィール @Eames1ang を開く" data-ko-aria-label="X 프로필 @Eames1ang 열기">
+            <svg viewBox="-1 -1 26 26" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+            </svg>
+            <span data-en="Follow on X" data-ja="公式 X" data-ko="공식 X">X 主页</span>
+            <span class="sidebar-link-ext" aria-hidden="true">↗</span>
           </a>
         </li>
       </ul>
@@ -68,30 +121,30 @@
     <hr class="sidebar-divider">
 
     <div class="sidebar-meta">
-      <p class="sidebar-notice" data-en="Games on this site are OK to share on social media and to stream.">本站小游戏欢迎在社交媒体分享与直播游玩</p>
-      <p class="sidebar-copy" data-en="© 2026 Break Time">© 2026 摸鱼 TIME</p>
+      <p class="sidebar-notice" data-en="Games on this site are OK to share on social media and to stream." data-ja="SNS投稿・実況配信ぜんぶOK！" data-ko="SNS 공유·방송 플레이 모두 환영!">本站小游戏欢迎在社交媒体分享与直播游玩</p>
+      <p class="sidebar-copy" data-en="© 2026 Break Time" data-ja="© 2026 サボりTIME" data-ko="© 2026 딴짓 TIME">© 2026 摸鱼 TIME</p>
       <p class="sidebar-contact">
-        <span data-en="Partnerships: ">合作邮箱：</span><a href="mailto:callmeeames@gmail.com">callmeeames@gmail.com</a>
+        <span data-en="Partnerships: " data-ja="コラボ・連絡先：" data-ko="제휴 문의: ">合作邮箱：</span><a href="mailto:callmeeames@gmail.com">callmeeames@gmail.com</a>
       </p>
     </div>
   </aside>
 
   <main class="catalog-shell home-main">
-    <section class="home-controls" data-en-aria-label="Browse games" aria-label="浏览游戏">
-      <div class="category-tabs" role="tablist" data-en-aria-label="Game categories" aria-label="游戏分类">
-        <button class="category-tab" type="button" role="tab" id="tab-casual" data-category="casual" aria-selected="true" aria-controls="home-game-grid" data-en="Casual">休闲</button>
-        <button class="category-tab" type="button" role="tab" id="tab-challenge" data-category="challenge" aria-selected="false" aria-controls="home-game-grid" data-en="Challenge">挑战</button>
+    <section class="home-controls" data-en-aria-label="Browse games" data-ja-aria-label="ゲームを探す" data-ko-aria-label="게임 둘러보기" aria-label="浏览游戏">
+      <div class="category-tabs" role="tablist" data-en-aria-label="Game categories" data-ja-aria-label="カテゴリー" data-ko-aria-label="카테고리" aria-label="游戏分类">
+        <button class="category-tab" type="button" role="tab" id="tab-casual" data-category="casual" aria-selected="true" aria-controls="home-game-grid" data-en="Casual" data-ja="カジュアル" data-ko="캐주얼">休闲</button>
+        <button class="category-tab" type="button" role="tab" id="tab-challenge" data-category="challenge" aria-selected="false" aria-controls="home-game-grid" data-en="Challenge" data-ja="チャレンジ" data-ko="챌린지">挑战</button>
       </div>
 
       <div class="home-toolbar">
-        <div class="sort-pills" data-group="casual" role="group" data-en-aria-label="Sort casual games" aria-label="休闲排序">
-          <button class="sort-pill" type="button" data-sort="popular" aria-pressed="true" data-en="Popular">热门</button>
-          <button class="sort-pill" type="button" data-sort="newest" aria-pressed="false" data-en="Newest">最新</button>
-          <button class="sort-pill" type="button" data-sort="oldest" aria-pressed="false" data-en="Oldest">最早</button>
+        <div class="sort-pills" data-group="casual" role="group" data-en-aria-label="Sort casual games" data-ja-aria-label="並び替え" data-ko-aria-label="정렬" aria-label="休闲排序">
+          <button class="sort-pill" type="button" data-sort="popular" aria-pressed="true" data-en="Popular" data-ja="人気" data-ko="인기">热门</button>
+          <button class="sort-pill" type="button" data-sort="newest" aria-pressed="false" data-en="Newest" data-ja="新着" data-ko="최신">最新</button>
+          <button class="sort-pill" type="button" data-sort="oldest" aria-pressed="false" data-en="Oldest" data-ja="古い順" data-ko="오래된순">最早</button>
         </div>
-        <div class="sort-pills" data-group="challenge" role="group" data-en-aria-label="Challenge modes" aria-label="挑战类型" hidden>
-          <button class="sort-pill" type="button" data-subcategory="daily" aria-pressed="false" data-en="Daily">每日</button>
-          <button class="sort-pill" type="button" data-subcategory="duel" aria-pressed="true" data-en="Duel">对战</button>
+        <div class="sort-pills" data-group="challenge" role="group" data-en-aria-label="Challenge modes" data-ja-aria-label="チャレンジモード" data-ko-aria-label="챌린지 모드" aria-label="挑战类型" hidden>
+          <button class="sort-pill" type="button" data-subcategory="daily" aria-pressed="false" data-en="Daily" data-ja="デイリー" data-ko="데일리">每日</button>
+          <button class="sort-pill" type="button" data-subcategory="duel" aria-pressed="true" data-en="Duel" data-ja="対戦" data-ko="대전">对战</button>
         </div>
         <div class="toolbar-meta">
           <span class="category-count" id="category-count" aria-live="polite"><span class="count-current">5</span><span class="count-goal"> / 10000</span></span>
@@ -105,8 +158,8 @@
           <img src="casual/woodpecker/cover.webp" alt="" width="512" height="512">
         </div>
         <div class="home-card-body">
-          <h2 data-en="Peck Peck">啄啄乐</h2>
-          <span class="home-card-plays" aria-label="0 次访问" data-en-aria-label="0 visits"><span class="plays-icon" aria-hidden="true">▷</span><span class="plays-value">—</span></span>
+          <h2 data-en="Peck Peck" data-ja="コンコン鳥" data-ko="콕콕 딱따구리">啄啄乐</h2>
+          <span class="home-card-plays" aria-label="0 次访问" data-en-aria-label="0 visits" data-ja-aria-label="0 プレイ" data-ko-aria-label="0회 플레이"><span class="plays-icon" aria-hidden="true">▷</span><span class="plays-value">—</span></span>
         </div>
       </a>
 
@@ -115,16 +168,16 @@
           <img src="casual/snake/cover.webp" alt="" width="512" height="512">
         </div>
         <div class="home-card-body">
-          <h2 data-en="Reverse Snake">蛇吃贪</h2>
-          <span class="home-card-plays" aria-label="0 次访问" data-en-aria-label="0 visits"><span class="plays-icon" aria-hidden="true">▷</span><span class="plays-value">—</span></span>
+          <h2 data-en="Reverse Snake" data-ja="逆スネーク" data-ko="역스네이크">蛇吃贪</h2>
+          <span class="home-card-plays" aria-label="0 次访问" data-en-aria-label="0 visits" data-ja-aria-label="0 プレイ" data-ko-aria-label="0회 플레이"><span class="plays-icon" aria-hidden="true">▷</span><span class="plays-value">—</span></span>
         </div>
       </a>
 
       <a class="home-card" data-game-id="onepiece" data-category="challenge" data-subcategory="duel" data-order="2" href="casual/onepiece/">
         <div class="card-art art-onepiece" aria-hidden="true"></div>
         <div class="home-card-body">
-          <h2 data-en="One Piece Quiz">海贼王知识竞赛</h2>
-          <span class="home-card-plays" aria-label="0 次访问" data-en-aria-label="0 visits"><span class="plays-icon" aria-hidden="true">▷</span><span class="plays-value">—</span></span>
+          <h2 data-en="One Piece Quiz" data-ja="ワンピースクイズ" data-ko="원피스 퀴즈">海贼王知识竞赛</h2>
+          <span class="home-card-plays" aria-label="0 次访问" data-en-aria-label="0 visits" data-ja-aria-label="0 プレイ" data-ko-aria-label="0회 플레이"><span class="plays-icon" aria-hidden="true">▷</span><span class="plays-value">—</span></span>
         </div>
       </a>
 
@@ -133,8 +186,8 @@
           <img src="casual/flight/cover.webp" alt="" width="512" height="512">
         </div>
         <div class="home-card-body">
-          <h2 data-en="When Pigs Fly">大飞猪</h2>
-          <span class="home-card-plays" aria-label="0 次访问" data-en-aria-label="0 visits"><span class="plays-icon" aria-hidden="true">▷</span><span class="plays-value">—</span></span>
+          <h2 data-en="When Pigs Fly" data-ja="とべ！ブタ" data-ko="날아라 돼지">大飞猪</h2>
+          <span class="home-card-plays" aria-label="0 次访问" data-en-aria-label="0 visits" data-ja-aria-label="0 プレイ" data-ko-aria-label="0회 플레이"><span class="plays-icon" aria-hidden="true">▷</span><span class="plays-value">—</span></span>
         </div>
       </a>
 
@@ -143,12 +196,12 @@
           <img src="casual/smoke/cover.webp" alt="" width="512" height="512">
         </div>
         <div class="home-card-body">
-          <h2 data-en="Smoke Break">来一口</h2>
-          <span class="home-card-plays" aria-label="0 次访问" data-en-aria-label="0 visits"><span class="plays-icon" aria-hidden="true">▷</span><span class="plays-value">—</span></span>
+          <h2 data-en="Smoke Break" data-ja="一服しよ" data-ko="담탐">来一口</h2>
+          <span class="home-card-plays" aria-label="0 次访问" data-en-aria-label="0 visits" data-ja-aria-label="0 プレイ" data-ko-aria-label="0회 플레이"><span class="plays-icon" aria-hidden="true">▷</span><span class="plays-value">—</span></span>
         </div>
       </a>
     </div>
-    <p class="home-empty" id="home-empty" hidden data-en="Coming soon">敬请期待</p>
+    <p class="home-empty" id="home-empty" hidden data-en="Coming soon" data-ja="準備中…" data-ko="준비 중…">敬请期待</p>
   </main>
 </body>
 </html>

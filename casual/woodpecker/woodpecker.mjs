@@ -31,11 +31,16 @@ const cropConfirmBtn = document.querySelector('#woodpecker-crop-confirm');
 
 const isCoverMode = new URLSearchParams(window.location.search).has('cover');
 const translate = window.siteLanguage?.text
-  ? (zh, en) => window.siteLanguage.text(zh, en)
+  ? (zh, en, ja, ko) => window.siteLanguage.text(zh, en, ja, ko)
   : (zh) => zh;
 
-function isEnglish() {
-  return window.siteLanguage?.get?.() === 'en';
+function shareTitle() {
+  return translate(
+    '啄啄乐 · 摸鱼 TIME',
+    'Peck Peck · Break Time',
+    'コンコン鳥 · サボりTIME',
+    '콕콕 딱따구리 · 딴짓 TIME',
+  );
 }
 
 /**
@@ -669,7 +674,9 @@ function shareUrl() {
 function buildShareCaption() {
   return translate(
     '看看我啄出了什么！🪵🐦🐛',
-    'Look what I pecked out! 🪵🐦🐛'
+    'Look what I pecked out! 🪵🐦🐛',
+    '木からとんでもないの引っこ抜いた🪵🐦🐛',
+    '나무에서 뭘 뽑아낸 거지?! 🪵🐦🐛',
   );
 }
 
@@ -731,7 +738,7 @@ function downloadBlob(blob, filename) {
 }
 
 async function captureCurrentSnapshot() {
-  const canvas = renderer.captureShareCanvas({ isEn: isEnglish() });
+  const canvas = renderer.captureShareCanvas({ pillText: shareTitle() });
   const blob = await canvasToBlob(canvas);
   const file = blob ? new File([blob], 'woodpecker-catch.png', { type: 'image/png' }) : null;
   return { blob, file };
@@ -767,7 +774,7 @@ async function executeOneClickPhotoShare() {
       if (navigator.canShare({ files: [snapshot.file] })) {
         await navigator.share({
           files: [snapshot.file],
-          title: translate('啄啄乐 · 摸鱼 TIME', 'Peck Peck · Break Time'),
+          title: shareTitle(),
           text: fullText,
         });
         flashButtonCheck(comboShareBtn, (id) => { comboShareResetTimer = id; }, comboShareResetTimer);
@@ -810,7 +817,7 @@ async function shareXViaNativeSheet() {
     if (snapshot?.file && navigator.canShare({ files: [snapshot.file] })) {
       await navigator.share({
         files: [snapshot.file],
-        title: translate('啄啄乐 · 摸鱼 TIME', 'Peck Peck · Break Time'),
+        title: shareTitle(),
         text: fullText,
       });
       flashButtonCheck(xShareBtn, (id) => { xShareResetTimer = id; }, xShareResetTimer);
@@ -845,7 +852,7 @@ function jumpToXComposer() {
 
   let canvas = null;
   try {
-    canvas = renderer.captureShareCanvas({ isEn: isEnglish() });
+    canvas = renderer.captureShareCanvas({ pillText: shareTitle() });
   } catch {
     canvas = null;
   }

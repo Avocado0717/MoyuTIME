@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="description" data-en-content="A 3D virtual smoke break for when you need a minute." content="来一口是摸鱼 TIME 的 3D 抽烟解压小游戏。歇一小会儿。">
+  <meta name="description" data-en-content="A 3D virtual smoke break for when you need a minute." data-ja-content="ちょっと一息つきたいときの3Dバーチャル一服ゲーム。" data-ko-content="잠깐 숨 돌리고 싶을 때 즐기는 3D 가상 담탐 게임." content="来一口是摸鱼 TIME 的 3D 抽烟解压小游戏。歇一小会儿。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Break Time · 摸鱼 TIME">
   <meta property="og:url" content="https://moyutime.work/casual/smoke/">
@@ -16,7 +16,27 @@
   <meta name="twitter:title" content="Smoke Break · Free Browser Game">
   <meta name="twitter:description" content="A 3D virtual cigarette break in your browser—hold to inhale, blow smoke rings, or light up to 24 at once.">
   <meta name="twitter:image" content="https://moyutime.work/casual/smoke/og-card.jpg">
-  <title data-en="Smoke Break · Break Time">来一口 · 摸鱼 TIME</title>
+  <title data-en="Smoke Break · Break Time" data-ja="一服しよ · サボりTIME" data-ko="담탐 · 딴짓 TIME">来一口 · 摸鱼 TIME</title>
+  <link rel="canonical" href="https://moyutime.work/casual/smoke/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Smoke Break (来一口)",
+    "alternateName": ["来一口", "Smoke Break", "一服しよ", "담탐"],
+    "url": "https://moyutime.work/casual/smoke/",
+    "image": "https://moyutime.work/casual/smoke/og-card.jpg",
+    "description": "Free interactive 3D virtual smoke-ring and breather simulator playable right in your mobile or desktop browser.",
+    "genre": ["Casual", "Simulation", "3D"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web Browser (iOS, Android, Windows, macOS)",
+    "inLanguage": ["zh-CN", "en", "ja", "ko"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Break Time · 摸鱼 TIME", "url": "https://moyutime.work/", "sameAs": ["https://x.com/Eames1ang"] }
+  }
+  </script>
   <link rel="stylesheet" href="../../shared/3d/shell.css">
   <link rel="stylesheet" href="smoke.css">
   <script src="../../language.js" defer></script>
@@ -25,16 +45,18 @@
 </head>
 <body class="smoke-page" data-game-id="smoke">
   <main class="moyu-game smoke-game" data-phase="loading">
-    <div id="smoke-board" class="moyu-game-stage" role="application" tabindex="0" aria-label="来一口：按住吸气，松手吐烟" data-en-aria-label="Smoke Break: Hold to inhale, release to exhale"></div>
+    <div id="smoke-board" class="moyu-game-stage" role="application" tabindex="0" aria-label="来一口：按住吸气，松手吐烟" data-en-aria-label="Smoke Break: Hold to inhale, release to exhale" data-ja-aria-label="一服しよ：長押しで吸って、離して吐く" data-ko-aria-label="담탐: 꾹 눌러 들이마시고 떼서 내쉬기"></div>
 
     <div class="lang-switch moyu-game-lang" data-language-select>
-      <button class="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言" data-en-aria-label="Language">
+      <button class="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言" data-en-aria-label="Language" data-ja-aria-label="言語" data-ko-aria-label="언어">
         <span class="lang-label">简体中文</span>
         <svg class="lang-caret" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5"/></svg>
       </button>
       <div class="lang-menu" role="menu" hidden>
         <button class="lang-option is-selected" type="button" role="menuitemradio" data-lang="zh-CN" aria-checked="true">简体中文</button>
         <button class="lang-option" type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="ja" aria-checked="false">日本語</button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="ko" aria-checked="false">한국어</button>
       </div>
     </div>
 
@@ -49,28 +71,28 @@
     <!-- Minimal floating HUD during gameplay (no exit button, no prose) -->
     <div class="moyu-game-hud" aria-live="off">
       <div class="moyu-hud-scores">
-        <div class="moyu-hud-pill smoke-timer-pill" aria-label="剩余时间" data-en-aria-label="Time left">
+        <div class="moyu-hud-pill smoke-timer-pill" aria-label="剩余时间" data-en-aria-label="Time left" data-ja-aria-label="残り時間" data-ko-aria-label="남은 시간">
           <span class="smoke-ember-dot" aria-hidden="true"></span>
           <span id="smoke-time">1:00</span>
         </div>
-        <div id="smoke-count-pill" class="moyu-hud-pill is-sub smoke-count-pill" aria-label="同点根数" data-en-aria-label="Lit count" hidden>
+        <div id="smoke-count-pill" class="moyu-hud-pill is-sub smoke-count-pill" aria-label="同点根数" data-en-aria-label="Lit count" data-ja-aria-label="同時本数" data-ko-aria-label="동시 개비 수" hidden>
           <span aria-hidden="true">×</span><span id="smoke-count">1</span>
         </div>
       </div>
       <div class="moyu-hud-actions">
-        <button id="game-mute-btn" class="moyu-hud-icon" type="button" aria-label="声音" data-en-aria-label="Sound" aria-pressed="false">🔊</button>
-        <button id="game-pause-btn" class="moyu-hud-icon" type="button" aria-label="暂停" data-en-aria-label="Pause" hidden>⏸</button>
+        <button id="game-mute-btn" class="moyu-hud-icon" type="button" aria-label="声音" data-en-aria-label="Sound" data-ja-aria-label="サウンド" data-ko-aria-label="소리" aria-pressed="false">🔊</button>
+        <button id="game-pause-btn" class="moyu-hud-icon" type="button" aria-label="暂停" data-en-aria-label="Pause" data-ja-aria-label="一時停止" data-ko-aria-label="일시정지" hidden>⏸</button>
       </div>
     </div>
 
     <!-- Minimal bottom controls (hold anywhere on stage to inhale) -->
     <div class="smoke-bottom-ui">
-      <div id="smoke-first-cue" class="smoke-first-cue" data-en="Hold to puff">按住吸一口</div>
+      <div id="smoke-first-cue" class="smoke-first-cue" data-en="Hold to puff" data-ja="長押しで一服" data-ko="꾹 눌러 한 모금">按住吸一口</div>
       <div class="smoke-dock">
-        <button id="smoke-add-btn" class="smoke-pill-btn" type="button" aria-label="加一根" data-en-aria-label="Light another">
+        <button id="smoke-add-btn" class="smoke-pill-btn" type="button" aria-label="加一根" data-en-aria-label="Light another" data-ja-aria-label="もう1本足す" data-ko-aria-label="한 개비 추가">
           <span class="smoke-btn-icon" aria-hidden="true">+1</span>
         </button>
-        <button id="smoke-replace-btn" class="smoke-pill-btn" type="button" aria-label="换一支" data-en-aria-label="Fresh cigarette">
+        <button id="smoke-replace-btn" class="smoke-pill-btn" type="button" aria-label="换一支" data-en-aria-label="Fresh cigarette" data-ja-aria-label="新しいのに交換" data-ko-aria-label="새 개비로 교체">
           <svg class="smoke-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
             <path d="M3 3v5h5"/>
@@ -85,7 +107,7 @@
         <div class="smoke-splash-cover" aria-hidden="true">
           <img src="cover.webp" alt="" width="144" height="144">
         </div>
-        <h1 id="smoke-splash-title" class="moyu-card-title" data-en="Smoke Break">来一口</h1>
+        <h1 id="smoke-splash-title" class="moyu-card-title" data-en="Smoke Break" data-ja="一服しよ" data-ko="담탐">来一口</h1>
         <div id="game-loading" class="moyu-loader" role="status">
           <div class="moyu-loader-track"><div class="moyu-loader-bar"></div></div>
         </div>
@@ -93,21 +115,21 @@
     </section>
 
     <!-- 2. Minimal Pause Overlay -->
-    <section id="game-pause-overlay" class="moyu-overlay" aria-label="暂停" data-en-aria-label="Paused" hidden>
+    <section id="game-pause-overlay" class="moyu-overlay" aria-label="暂停" data-en-aria-label="Paused" data-ja-aria-label="一時停止" data-ko-aria-label="일시정지" hidden>
       <div class="moyu-card">
         <div class="moyu-actions-inline is-icon-row">
-          <button id="game-resume-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="继续" data-en-aria-label="Resume">
+          <button id="game-resume-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="继续" data-en-aria-label="Resume" data-ja-aria-label="再開" data-ko-aria-label="계속하기">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M7.5 5.25 19.25 12 7.5 18.75z"/>
             </svg>
           </button>
-          <button id="game-pause-restart-btn" class="moyu-cta is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again">
+          <button id="game-pause-restart-btn" class="moyu-cta is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again" data-ja-aria-label="もう一回" data-ko-aria-label="다시 하기">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
               <path d="M3 3v5h5"/>
             </svg>
           </button>
-          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home">
+          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home" data-ja-aria-label="ホームへ" data-ko-aria-label="홈으로">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 10.5 12 3l9 7.5"/>
               <path d="M5.5 9.5V20h13V9.5"/>
@@ -118,26 +140,26 @@
     </section>
 
     <!-- 3. Ultra-Minimal Result Overlay (Session Stats + Icon-Only Replay / X Share / Home) -->
-    <section id="game-result-overlay" class="moyu-overlay" aria-label="已燃尽" data-en-aria-label="Burnt out" hidden>
+    <section id="game-result-overlay" class="moyu-overlay" aria-label="已燃尽" data-en-aria-label="Burnt out" data-ja-aria-label="吸い切った" data-ko-aria-label="다 탔다" hidden>
       <div class="moyu-card">
-        <span class="moyu-result-badge smoke-done-badge" data-en="BURNT OUT">已燃尽</span>
+        <span class="moyu-result-badge smoke-done-badge" data-en="BURNT OUT" data-ja="吸い切った" data-ko="다 탔다">已燃尽</span>
         <div class="smoke-result-hero">
           <span id="smoke-final-puffs" class="moyu-result-score">0</span>
-          <span id="smoke-final-unit" class="smoke-result-unit" data-en="PUFFS">口</span>
+          <span id="smoke-final-unit" class="smoke-result-unit" data-en="PUFFS" data-ja="吸い" data-ko="모금">口</span>
         </div>
         <div class="moyu-result-meta">
-          <span aria-label="总支数" data-en-aria-label="Cigarettes">🚬 <b id="smoke-final-lit">1</b></span>
-          <span aria-label="最高同点" data-en-aria-label="Max lit at once">🔥 ×<b id="smoke-final-max">1</b></span>
-          <span id="smoke-final-rings-wrap" aria-label="烟圈" data-en-aria-label="Smoke rings" hidden>⭕ <b id="smoke-final-rings">0</b></span>
+          <span aria-label="总支数" data-en-aria-label="Cigarettes" data-ja-aria-label="合計本数" data-ko-aria-label="총 개비 수">🚬 <b id="smoke-final-lit">1</b></span>
+          <span aria-label="最高同点" data-en-aria-label="Max lit at once" data-ja-aria-label="最大同時点火" data-ko-aria-label="최대 동시 점화">🔥 ×<b id="smoke-final-max">1</b></span>
+          <span id="smoke-final-rings-wrap" aria-label="烟圈" data-en-aria-label="Smoke rings" data-ja-aria-label="煙の輪" data-ko-aria-label="도넛" hidden>⭕ <b id="smoke-final-rings">0</b></span>
         </div>
         <div class="moyu-actions-inline is-icon-row">
-          <button id="game-retry-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="再来一根" data-en-aria-label="Light Another">
+          <button id="game-retry-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="再来一根" data-en-aria-label="Light Another" data-ja-aria-label="もう1本" data-ko-aria-label="한 대 더">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
               <path d="M3 3v5h5"/>
             </svg>
           </button>
-          <button id="game-share-btn" class="moyu-cta is-icon" type="button" data-share-mode="x" aria-label="分享到 X" data-en-aria-label="Share on X">
+          <button id="game-share-btn" class="moyu-cta is-icon" type="button" data-share-mode="x" aria-label="分享到 X" data-en-aria-label="Share on X" data-ja-aria-label="Xでシェア" data-ko-aria-label="X에 공유">
             <svg class="moyu-icon-main" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
             </svg>
@@ -145,7 +167,7 @@
               <path d="M5 13l4 4L19 7"/>
             </svg>
           </button>
-          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home">
+          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home" data-ja-aria-label="ホームへ" data-ko-aria-label="홈으로">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 10.5 12 3l9 7.5"/>
               <path d="M5.5 9.5V20h13V9.5"/>

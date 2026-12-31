@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="description" data-en-content="Pick a pig or a turtle and flap through an endless run of cloud gates. Every flight is different." content="选飞天猪或小乌龟，拍一下就飞高一点，挑战每局都不同的无尽云门。">
+  <meta name="description" data-en-content="Pick a pig or a turtle and flap through an endless run of cloud gates. Every flight is different." data-ja-content="ブタかカメを選んでタップで羽ばたけ！毎回ちがう雲のゲートを飛び抜けろ。" data-ko-content="돼지나 거북이를 골라 탭으로 날아올라라! 매판 달라지는 끝없는 구름 문 돌파." content="选飞天猪或小乌龟，拍一下就飞高一点，挑战每局都不同的无尽云门。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Break Time · 摸鱼 TIME">
   <meta property="og:url" content="https://moyutime.work/casual/flight/">
@@ -16,7 +16,27 @@
   <meta name="twitter:title" content="When Pigs Fly · Free Browser Game">
   <meta name="twitter:description" content="Over-the-shoulder 3D Flappy Bird where you pilot a chubby pig (or a turtle) through moving cloud gates.">
   <meta name="twitter:image" content="https://moyutime.work/casual/flight/og-card.jpg">
-  <title data-en="When Pigs Fly · Break Time">大飞猪 · 摸鱼 TIME</title>
+  <title data-en="When Pigs Fly · Break Time" data-ja="とべ！ブタ · サボりTIME" data-ko="날아라 돼지 · 딴짓 TIME">大飞猪 · 摸鱼 TIME</title>
+  <link rel="canonical" href="https://moyutime.work/casual/flight/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "When Pigs Fly (大飞猪)",
+    "alternateName": ["大飞猪", "When Pigs Fly", "とべ！ブタ", "날아라 돼지"],
+    "url": "https://moyutime.work/casual/flight/",
+    "image": "https://moyutime.work/casual/flight/og-card.jpg",
+    "description": "Free 3D endless cloud-gate flying browser game where you pick a flying pig or little turtle and flap through moving, stretching cloud gates.",
+    "genre": ["Casual", "Arcade", "3D"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web Browser (iOS, Android, Windows, macOS)",
+    "inLanguage": ["zh-CN", "en", "ja", "ko"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Break Time · 摸鱼 TIME", "url": "https://moyutime.work/", "sameAs": ["https://x.com/Eames1ang"] }
+  }
+  </script>
   <link rel="stylesheet" href="../../shared/3d/shell.css">
   <link rel="stylesheet" href="flight.css">
   <script src="../../language.js" defer></script>
@@ -26,33 +46,35 @@
 </head>
 <body class="flight-page" data-game-id="flight">
   <main class="moyu-game flight-game" data-phase="loading">
-    <div id="flight-board" class="moyu-game-stage" role="application" aria-label="大飞猪" data-en-aria-label="When Pigs Fly"></div>
+    <div id="flight-board" class="moyu-game-stage" role="application" aria-label="大飞猪" data-en-aria-label="When Pigs Fly" data-ja-aria-label="とべ！ブタ" data-ko-aria-label="날아라 돼지"></div>
 
     <div class="lang-switch moyu-game-lang" data-language-select>
-      <button class="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言" data-en-aria-label="Language">
+      <button class="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言" data-en-aria-label="Language" data-ja-aria-label="言語" data-ko-aria-label="언어">
         <span class="lang-label">简体中文</span>
         <svg class="lang-caret" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5"/></svg>
       </button>
       <div class="lang-menu" role="menu" hidden>
         <button class="lang-option is-selected" type="button" role="menuitemradio" data-lang="zh-CN" aria-checked="true">简体中文</button>
         <button class="lang-option" type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="ja" aria-checked="false">日本語</button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="ko" aria-checked="false">한국어</button>
       </div>
     </div>
 
     <!-- Minimal floating HUD during gameplay -->
     <div class="moyu-game-hud" aria-live="off">
       <div class="moyu-hud-scores">
-        <div class="moyu-hud-pill" aria-label="得分" data-en-aria-label="Score">
+        <div class="moyu-hud-pill" aria-label="得分" data-en-aria-label="Score" data-ja-aria-label="スコア" data-ko-aria-label="점수">
           <span id="flight-score">0</span>
         </div>
-        <div class="moyu-hud-pill is-sub" aria-label="最高分" data-en-aria-label="Best">
+        <div class="moyu-hud-pill is-sub" aria-label="最高分" data-en-aria-label="Best" data-ja-aria-label="ベスト" data-ko-aria-label="최고 기록">
           <span aria-hidden="true">🏆</span>
           <span id="flight-best">0</span>
         </div>
       </div>
       <div class="moyu-hud-actions">
-        <button id="game-mute-btn" class="moyu-hud-icon" type="button" aria-label="声音" data-en-aria-label="Sound" aria-pressed="false">🔊</button>
-        <button id="game-pause-btn" class="moyu-hud-icon" type="button" aria-label="暂停" data-en-aria-label="Pause" hidden>⏸</button>
+        <button id="game-mute-btn" class="moyu-hud-icon" type="button" aria-label="声音" data-en-aria-label="Sound" data-ja-aria-label="サウンド" data-ko-aria-label="소리" aria-pressed="false">🔊</button>
+        <button id="game-pause-btn" class="moyu-hud-icon" type="button" aria-label="暂停" data-en-aria-label="Pause" data-ja-aria-label="一時停止" data-ko-aria-label="일시정지" hidden>⏸</button>
       </div>
     </div>
 
@@ -62,21 +84,21 @@
         <div class="flight-splash-cover" aria-hidden="true">
           <img src="cover.webp" alt="" width="144" height="144">
         </div>
-        <h1 id="flight-splash-title" class="moyu-card-title" data-en="When Pigs Fly">大飞猪</h1>
+        <h1 id="flight-splash-title" class="moyu-card-title" data-en="When Pigs Fly" data-ja="とべ！ブタ" data-ko="날아라 돼지">大飞猪</h1>
 
-        <div class="flight-pilots" data-pilot-picker role="radiogroup" aria-label="选择角色" data-en-aria-label="Pick pilot">
+        <div class="flight-pilots" data-pilot-picker role="radiogroup" aria-label="选择角色" data-en-aria-label="Pick pilot" data-ja-aria-label="キャラ選択" data-ko-aria-label="캐릭터 선택">
           <label class="flight-pilot">
             <input class="visually-hidden" type="radio" name="flight-avatar-splash" value="pig" checked>
             <span class="flight-pilot-pill">
               <img src="pig.webp" alt="" width="32" height="32">
-              <span data-en="Pig">飞天猪</span>
+              <span data-en="Pig" data-ja="ブタ" data-ko="돼지">飞天猪</span>
             </span>
           </label>
           <label class="flight-pilot">
             <input class="visually-hidden" type="radio" name="flight-avatar-splash" value="turtle">
             <span class="flight-pilot-pill">
               <img src="turtle.webp" alt="" width="32" height="32">
-              <span data-en="Turtle">小乌龟</span>
+              <span data-en="Turtle" data-ja="カメ" data-ko="거북이">小乌龟</span>
             </span>
           </label>
         </div>
@@ -84,26 +106,26 @@
         <div id="game-loading" class="moyu-loader" role="status">
           <div class="moyu-loader-track"><div class="moyu-loader-bar"></div></div>
         </div>
-        <button id="game-start" class="moyu-cta is-primary" type="button" hidden data-en="▶ Play">▶ 开始</button>
+        <button id="game-start" class="moyu-cta is-primary" type="button" hidden data-en="▶ Play" data-ja="▶ スタート" data-ko="▶ 시작">▶ 开始</button>
       </div>
     </section>
 
     <!-- 2. Minimal Pause Overlay -->
-    <section id="game-pause-overlay" class="moyu-overlay" aria-label="暂停" data-en-aria-label="Paused" hidden>
+    <section id="game-pause-overlay" class="moyu-overlay" aria-label="暂停" data-en-aria-label="Paused" data-ja-aria-label="一時停止" data-ko-aria-label="일시정지" hidden>
       <div class="moyu-card">
         <div class="moyu-actions-inline is-icon-row">
-          <button id="game-resume-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="继续" data-en-aria-label="Resume">
+          <button id="game-resume-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="继续" data-en-aria-label="Resume" data-ja-aria-label="再開" data-ko-aria-label="계속하기">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M7.5 5.25 19.25 12 7.5 18.75z"/>
             </svg>
           </button>
-          <button id="game-pause-restart-btn" class="moyu-cta is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again">
+          <button id="game-pause-restart-btn" class="moyu-cta is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again" data-ja-aria-label="もう一回" data-ko-aria-label="다시 하기">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
               <path d="M3 3v5h5"/>
             </svg>
           </button>
-          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home">
+          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home" data-ja-aria-label="ホームへ" data-ko-aria-label="홈으로">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 10.5 12 3l9 7.5"/>
               <path d="M5.5 9.5V20h13V9.5"/>
@@ -114,42 +136,42 @@
     </section>
 
     <!-- 3. Ultra-Minimal Result Overlay -->
-    <section id="game-result-overlay" class="moyu-overlay" aria-label="成绩" data-en-aria-label="Result" hidden>
+    <section id="game-result-overlay" class="moyu-overlay" aria-label="成绩" data-en-aria-label="Result" data-ja-aria-label="リザルト" data-ko-aria-label="결과" hidden>
       <div class="moyu-card">
-        <span id="flight-record-badge" class="moyu-result-badge" hidden data-en="NEW BEST">新纪录</span>
+        <span id="flight-record-badge" class="moyu-result-badge" hidden data-en="NEW BEST" data-ja="自己ベスト" data-ko="신기록">新纪录</span>
         <div id="flight-final-score" class="moyu-result-score">0</div>
         <div class="moyu-result-meta">
           <span>🏆 <b id="flight-final-best">0</b></span>
           <span>⚡ <b id="flight-final-closecalls">0</b></span>
         </div>
-        <div class="moyu-mini-board" aria-label="在线总榜" data-en-aria-label="Top 3">
+        <div class="moyu-mini-board" aria-label="在线总榜" data-en-aria-label="Top 3" data-ja-aria-label="トップ3" data-ko-aria-label="TOP 3">
           <ol id="flight-leaderboard-entries" class="leaderboard-list" role="list"></ol>
           <p id="flight-leaderboard-status" role="status"></p>
         </div>
-        <div class="flight-pilots is-compact" data-pilot-picker role="radiogroup" aria-label="选择角色" data-en-aria-label="Pick pilot">
+        <div class="flight-pilots is-compact" data-pilot-picker role="radiogroup" aria-label="选择角色" data-en-aria-label="Pick pilot" data-ja-aria-label="キャラ選択" data-ko-aria-label="캐릭터 선택">
           <label class="flight-pilot">
             <input class="visually-hidden" type="radio" name="flight-avatar-result" value="pig" checked>
             <span class="flight-pilot-pill">
               <img src="pig.webp" alt="" width="28" height="28">
-              <span data-en="Pig">飞天猪</span>
+              <span data-en="Pig" data-ja="ブタ" data-ko="돼지">飞天猪</span>
             </span>
           </label>
           <label class="flight-pilot">
             <input class="visually-hidden" type="radio" name="flight-avatar-result" value="turtle">
             <span class="flight-pilot-pill">
               <img src="turtle.webp" alt="" width="28" height="28">
-              <span data-en="Turtle">小乌龟</span>
+              <span data-en="Turtle" data-ja="カメ" data-ko="거북이">小乌龟</span>
             </span>
           </label>
         </div>
         <div class="moyu-actions-inline is-icon-row">
-          <button id="game-retry-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again">
+          <button id="game-retry-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again" data-ja-aria-label="もう一回" data-ko-aria-label="다시 하기">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
               <path d="M3 3v5h5"/>
             </svg>
           </button>
-          <button id="game-share-btn" class="moyu-cta is-icon" type="button" data-share-mode="x" aria-label="分享到 X" data-en-aria-label="Share on X">
+          <button id="game-share-btn" class="moyu-cta is-icon" type="button" data-share-mode="x" aria-label="分享到 X" data-en-aria-label="Share on X" data-ja-aria-label="Xでシェア" data-ko-aria-label="X에 공유">
             <svg class="moyu-icon-main" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
             </svg>
@@ -157,7 +179,7 @@
               <path d="M5 13l4 4L19 7"/>
             </svg>
           </button>
-          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home">
+          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home" data-ja-aria-label="ホームへ" data-ko-aria-label="홈으로">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 10.5 12 3l9 7.5"/>
               <path d="M5.5 9.5V20h13V9.5"/>

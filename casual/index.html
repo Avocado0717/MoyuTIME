@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" data-en-content="Play Peck Peck, Reverse Snake, When Pigs Fly, or Smoke Break. Take a little break." content="随时玩个小游戏放松一下，包括啄啄乐、蛇吃贪、大飞猪和来一口。">
-  <title data-en="Quick Games · Break Time">放松一下 · 摸鱼 TIME</title>
+  <meta name="description" data-en-content="Play Peck Peck, Reverse Snake, When Pigs Fly, or Smoke Break. Take a little break." data-ja-content="コンコン鳥、逆スネーク、とべ！ブタ、一服しよ。ちょっとサボってリフレッシュ。" data-ko-content="콕콕 딱따구리, 역스네이크, 날아라 돼지, 담탐. 잠깐 딴짓하고 쉬어가세요." content="随时玩个小游戏放松一下，包括啄啄乐、蛇吃贪、大飞猪和来一口。">
+  <title data-en="Quick Games · Break Time" data-ja="カジュアル · サボりTIME" data-ko="캐주얼 · 딴짓 TIME">放松一下 · 摸鱼 TIME</title>
   <link rel="stylesheet" href="../style.css">
   <script src="../language.js" defer></script>
   <script src="../site-drawer.js" defer></script>
@@ -15,7 +15,7 @@
   <header class="site-header top-bar-header">
     <div class="top-bar">
       <div class="top-bar-left">
-        <button class="menu-btn" type="button" data-sidebar-toggle aria-controls="site-sidebar" aria-expanded="false" aria-label="菜单" data-en-aria-label="Menu">
+        <button class="menu-btn" type="button" data-sidebar-toggle aria-controls="site-sidebar" aria-expanded="false" aria-label="菜单" data-en-aria-label="Menu" data-ja-aria-label="メニュー" data-ko-aria-label="메뉴">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="6.5" x2="20" y2="6.5"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -23,16 +23,18 @@
           </svg>
         </button>
       </div>
-      <a class="brand top-bar-brand" href="../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span data-en="Break Time">摸鱼 TIME</span></a>
+      <a class="brand top-bar-brand" href="../" data-en-aria-label="Break Time home" data-ja-aria-label="サボりTIME ホーム" data-ko-aria-label="딴짓 TIME 홈" aria-label="摸鱼 TIME 首页"><span data-en="Break Time" data-ja="サボりTIME" data-ko="딴짓 TIME">摸鱼 TIME</span></a>
       <div class="top-bar-right">
         <div class="lang-switch" data-language-select>
-          <button class="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言" data-en-aria-label="Language">
+          <button class="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言" data-en-aria-label="Language" data-ja-aria-label="言語" data-ko-aria-label="언어">
             <span class="lang-label">简体中文</span>
             <svg class="lang-caret" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5"/></svg>
           </button>
           <div class="lang-menu" role="menu" hidden>
             <button class="lang-option is-selected" type="button" role="menuitemradio" data-lang="zh-CN" aria-checked="true">简体中文</button>
             <button class="lang-option" type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button>
+            <button class="lang-option" type="button" role="menuitemradio" data-lang="ja" aria-checked="false">日本語</button>
+            <button class="lang-option" type="button" role="menuitemradio" data-lang="ko" aria-checked="false">한국어</button>
           </div>
         </div>
       </div>
@@ -40,29 +42,30 @@
   </header>
 
   <div id="site-sidebar-backdrop" class="site-sidebar-backdrop" hidden></div>
-  <aside id="site-sidebar" class="site-sidebar" aria-label="侧边栏导航" data-en-aria-label="Site navigation" aria-hidden="true">
+  <aside id="site-sidebar" class="site-sidebar" aria-label="侧边栏导航" data-en-aria-label="Site navigation" data-ja-aria-label="メニュー" data-ko-aria-label="사이트 메뉴" aria-hidden="true">
     <nav class="sidebar-section">
       <ul class="sidebar-nav">
-        <li><a href="../" class="sidebar-link is-brand"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><polygon points="7,5 19,12 7,19"></polygon></svg><span data-en="Break Time">摸鱼 TIME</span></a></li>
-        <li><a href="../about/" class="sidebar-link"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="11" x2="12" y2="16"></line><circle cx="12" cy="8" r="0.6" fill="currentColor"></circle></svg><span data-en="About this site">关于本站</span></a></li>
+        <li><a href="../" class="sidebar-link is-brand"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><polygon points="7,5 19,12 7,19"></polygon></svg><span data-en="Break Time" data-ja="サボりTIME" data-ko="딴짓 TIME">摸鱼 TIME</span></a></li>
+        <li><a href="../about/" class="sidebar-link"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="11" x2="12" y2="16"></line><circle cx="12" cy="8" r="0.6" fill="currentColor"></circle></svg><span data-en="About this site" data-ja="このサイトについて" data-ko="사이트 소개">关于本站</span></a></li>
+        <li><a href="https://x.com/Eames1ang" class="sidebar-link" target="_blank" rel="noopener noreferrer" aria-label="访问 X 主页 @Eames1ang" data-en-aria-label="Visit X profile @Eames1ang" data-ja-aria-label="X プロフィール @Eames1ang を開く" data-ko-aria-label="X 프로필 @Eames1ang 열기"><svg viewBox="-1 -1 26 26" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg><span data-en="Follow on X" data-ja="公式 X" data-ko="공식 X">X 主页</span><span class="sidebar-link-ext" aria-hidden="true">↗</span></a></li>
       </ul>
     </nav>
     <hr class="sidebar-divider">
     <div class="sidebar-meta">
-      <p class="sidebar-notice" data-en="Games on this site are OK to share on social media and to stream.">本站小游戏欢迎在社交媒体分享与直播游玩</p>
-      <p class="sidebar-copy" data-en="© 2026 Break Time">© 2026 摸鱼 TIME</p>
-      <p class="sidebar-contact"><span data-en="Partnerships: ">合作邮箱：</span><a href="mailto:callmeeames@gmail.com">callmeeames@gmail.com</a></p>
+      <p class="sidebar-notice" data-en="Games on this site are OK to share on social media and to stream." data-ja="SNS投稿・実況配信ぜんぶOK！" data-ko="SNS 공유·방송 플레이 모두 환영!">本站小游戏欢迎在社交媒体分享与直播游玩</p>
+      <p class="sidebar-copy" data-en="© 2026 Break Time" data-ja="© 2026 サボりTIME" data-ko="© 2026 딴짓 TIME">© 2026 摸鱼 TIME</p>
+      <p class="sidebar-contact"><span data-en="Partnerships: " data-ja="コラボ・連絡先：" data-ko="제휴 문의: ">合作邮箱：</span><a href="mailto:callmeeames@gmail.com">callmeeames@gmail.com</a></p>
     </div>
   </aside>
 
   <main class="catalog-shell catalog">
-    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" aria-label="当前位置"><a href="../" data-en="Home">首页</a><span aria-hidden="true">/</span><span aria-current="page" data-en="Quick Games">放松一下</span></nav>
+    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" data-ja-aria-label="パンくず" data-ko-aria-label="경로" aria-label="当前位置"><a href="../" data-en="Home" data-ja="ホーム" data-ko="홈">首页</a><span aria-hidden="true">/</span><span aria-current="page" data-en="Quick Games" data-ja="カジュアル" data-ko="캐주얼">放松一下</span></nav>
     <section class="catalog-intro" aria-labelledby="page-title">
       <div class="catalog-heading-row">
-        <h1 id="page-title" data-en="Quick Games">放松一下</h1>
+        <h1 id="page-title" data-en="Quick Games" data-ja="カジュアル" data-ko="캐주얼">放松一下</h1>
         <span class="category-count" data-total-game-count><span class="count-current">5</span><span class="count-goal"> / 10000</span></span>
       </div>
-      <p data-en="Play a little. Go again whenever you like.">随便玩玩，想重来就重来。</p>
+      <p data-en="Play a little. Go again whenever you like." data-ja="さくっと遊んで、何度でもリトライ。" data-ko="가볍게 한 판, 질릴 때까지 리트라이.">随便玩玩，想重来就重来。</p>
     </section>
 
     <div class="card-grid" data-game-catalog>
@@ -71,7 +74,7 @@
           <img src="woodpecker/cover.webp" alt="" width="512" height="512">
         </div>
         <div class="card-body">
-          <div><h2 data-en="Peck Peck">啄啄乐</h2><p data-en="Peck the tree to pull out a bug—and replace it with your own photo.">猛啄树干啄出虫子，上传照片替换虫子被叼着分享。</p></div>
+          <div><h2 data-en="Peck Peck" data-ja="コンコン鳥" data-ko="콕콕 딱따구리">啄啄乐</h2><p data-en="Peck the tree to pull out a bug—and replace it with your own photo." data-ja="木を連打して虫を引っこ抜け！自分の写真も咥えさせてシェアできる。" data-ko="나무를 광클해 벌레를 뽑아라! 내 사진으로 바꿔 물리고 공유까지.">猛啄树干啄出虫子，上传照片替换虫子被叼着分享。</p></div>
           <span class="card-arrow" aria-hidden="true">→</span>
         </div>
       </a>
@@ -81,7 +84,7 @@
           <img src="snake/cover.webp" alt="" width="512" height="512">
         </div>
         <div class="card-body">
-          <div><h2 data-en="Reverse Snake">蛇吃贪</h2><p data-en="You’re the apple. Bait the snake, then dodge at the last second.">这回你是苹果。引蛇扑过来，最后一刻再闪开。</p></div>
+          <div><h2 data-en="Reverse Snake" data-ja="逆スネーク" data-ko="역스네이크">蛇吃贪</h2><p data-en="You’re the apple. Bait the snake, then dodge at the last second." data-ja="今回は自分がリンゴ。ヘビを誘ってギリギリでかわせ！" data-ko="이번엔 네가 사과다. 뱀을 유인해서 아슬하게 피해라!">这回你是苹果。引蛇扑过来，最后一刻再闪开。</p></div>
           <span class="card-arrow" aria-hidden="true">→</span>
         </div>
       </a>
@@ -92,8 +95,8 @@
         </div>
         <div class="card-body">
           <div>
-            <h2 data-en="When Pigs Fly">大飞猪</h2>
-            <p data-en="Pick a pig or a turtle and flap your way through the clouds.">选飞天猪或小乌龟，挑战无尽云门。</p>
+            <h2 data-en="When Pigs Fly" data-ja="とべ！ブタ" data-ko="날아라 돼지">大飞猪</h2>
+            <p data-en="Pick a pig or a turtle and flap your way through the clouds." data-ja="ブタかカメを選んで、雲のゲートを飛び抜けろ！" data-ko="돼지나 거북이를 골라 끝없는 구름 문을 뚫어라!">选飞天猪或小乌龟，挑战无尽云门。</p>
           </div>
           <span class="card-arrow" aria-hidden="true">→</span>
         </div>
@@ -105,8 +108,8 @@
         </div>
         <div class="card-body">
           <div>
-            <h2 data-en="Smoke Break">来一口</h2>
-            <p data-en="Take a breather.">歇一小会儿</p>
+            <h2 data-en="Smoke Break" data-ja="一服しよ" data-ko="담탐">来一口</h2>
+            <p data-en="Take a breather." data-ja="ちょっと一息。" data-ko="잠깐 숨 좀 돌리자.">歇一小会儿</p>
           </div>
           <span class="card-arrow" aria-hidden="true">→</span>
         </div>

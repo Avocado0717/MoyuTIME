@@ -76,6 +76,8 @@
     const label = siteLanguage.text(
       `${count.toLocaleString()} 次访问`,
       `${count.toLocaleString()} visits`,
+      `${count.toLocaleString()} プレイ`,
+      `${count.toLocaleString()}회 플레이`,
     );
     plays.setAttribute('aria-label', label);
   }
@@ -149,7 +151,12 @@
       const total = allCards.length;
       const goal = 10000;
       countEl.innerHTML = `<span class="count-current">${total}</span><span class="count-goal"> / ${goal}</span>`;
-      countEl.setAttribute('aria-label', siteLanguage.text(`共 ${total} / ${goal} 款小游戏`, `${total} of ${goal} games`));
+      countEl.setAttribute('aria-label', siteLanguage.text(
+        `共 ${total} / ${goal} 款小游戏`,
+        `${total} of ${goal} games`,
+        `全 ${total} / ${goal} 本`,
+        `총 ${total} / ${goal}개 게임`,
+      ));
     }
   }
 

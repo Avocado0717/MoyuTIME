@@ -19,7 +19,7 @@ const resumeButton = document.querySelector('#game-resume-btn');
 const translate = siteLanguage.text;
 const leaderboard = createGameLeaderboard({
   gameId: 'snake',
-  scoreUnit: value => translate(' 分', value === 1 ? ' point' : ' points'),
+  scoreUnit: value => translate(' 分', value === 1 ? ' point' : ' points', ' 点', '점'),
 });
 
 const bestKey = 'moyu-snake-best';
@@ -66,28 +66,38 @@ function getShareUrl() {
 function buildShareText(pts, dodges, rank, isRecord) {
   const dodgeZh = dodges > 0 ? `（惊险闪避 ${dodges} 次）` : '';
   const dodgeEn = dodges > 0 ? ` (${dodges} close calls)` : '';
+  const dodgeJa = dodges > 0 ? `（ギリ回避${dodges}回）` : '';
+  const dodgeKo = dodges > 0 ? ` (아슬회피 ${dodges}회)` : '';
 
   if (rank === 1 && pts > 0) {
     return translate(
       `🍎 我在「摸鱼 TIME · 蛇吃贪」拿了 ${pts} 分${dodgeZh}，冲上在线总榜第 1 名！👑 来试试你能撑多久？`,
-      `🍎 I scored ${pts}${dodgeEn} in Reverse Snake on Break Time — #1 on the global leaderboard! 👑 Can you beat it?`
+      `🍎 I scored ${pts}${dodgeEn} in Reverse Snake on Break Time — #1 on the global leaderboard! 👑 Can you beat it?`,
+      `🍎「サボりTIME・逆スネーク」で ${pts} 点${dodgeJa}、世界1位キター！👑 越えられる？`,
+      `🍎 [딴짓 TIME · 역스네이크] ${pts}점${dodgeKo}으로 글로벌 1위 찍음! 👑 이길 수 있냐?`,
     );
   }
   if ((rank === 2 || rank === 3) && pts > 0) {
     return translate(
       `🍎 我在「摸鱼 TIME · 蛇吃贪」拿了 ${pts} 分${dodgeZh}，冲进在线总榜第 ${rank} 名！🔥 来挑战一下？`,
-      `🍎 I scored ${pts}${dodgeEn} in Reverse Snake on Break Time — #${rank} on the global leaderboard! 🔥 Think you can top it?`
+      `🍎 I scored ${pts}${dodgeEn} in Reverse Snake on Break Time — #${rank} on the global leaderboard! 🔥 Think you can top it?`,
+      `🍎「サボりTIME・逆スネーク」で ${pts} 点${dodgeJa}、世界${rank}位！🔥 挑戦求む！`,
+      `🍎 [딴짓 TIME · 역스네이크] ${pts}점${dodgeKo}으로 글로벌 ${rank}위! 🔥 도전해봐!`,
     );
   }
   if (isRecord && pts > 0) {
     return translate(
       `🍎 我在「摸鱼 TIME · 蛇吃贪」刷出新纪录 ${pts} 分${dodgeZh}！🐍 这回苹果躲大眼蛇，你能撑多久？`,
-      `🍎 New personal best: ${pts} points${dodgeEn} in Reverse Snake on Break Time! 🐍 See how long you can dodge the snake!`
+      `🍎 New personal best: ${pts} points${dodgeEn} in Reverse Snake on Break Time! 🐍 See how long you can dodge the snake!`,
+      `🍎「サボりTIME・逆スネーク」自己ベスト ${pts} 点${dodgeJa}！🐍 リンゴ側ムズすぎｗ`,
+      `🍎 [딴짓 TIME · 역스네이크] 신기록 ${pts}점${dodgeKo}! 🐍 사과로 살아남기 빡세네`,
     );
   }
   return translate(
     `🍎 我在「摸鱼 TIME · 蛇吃贪」拿了 ${pts} 分${dodgeZh}！🐍 你能躲过这只大眼蛇多久？`,
-    `🍎 I scored ${pts}${dodgeEn} in Reverse Snake on Break Time! 🐍 How long can you outrun the googly-eyed snake?`
+    `🍎 I scored ${pts}${dodgeEn} in Reverse Snake on Break Time! 🐍 How long can you outrun the googly-eyed snake?`,
+    `🍎「サボりTIME・逆スネーク」で ${pts} 点${dodgeJa}！🐍 このヘビから何秒逃げられる？`,
+    `🍎 [딴짓 TIME · 역스네이크] ${pts}점${dodgeKo}! 🐍 왕눈이 뱀한테 얼마나 버틸 수 있음?`,
   );
 }
 
@@ -103,7 +113,12 @@ const shell = createGameShell({
     const pts = score(round);
     const rank = leaderboard.getRank(pts);
     return {
-      title: translate('蛇吃贪 · 摸鱼 TIME', 'Reverse Snake · Break Time'),
+      title: translate(
+        '蛇吃贪 · 摸鱼 TIME',
+        'Reverse Snake · Break Time',
+        '逆スネーク · サボりTIME',
+        '역스네이크 · 딴짓 TIME',
+      ),
       text: buildShareText(pts, round.dodges, rank, record),
       url: getShareUrl(),
       mode: 'x',
@@ -213,7 +228,7 @@ function frame(time) {
   if (!round.alive) {
     if (prevAlive) {
       sfx.play('fail');
-      renderer.fxEaten(round.player, translate('咔嚓！', 'CHOMP!'));
+      renderer.fxEaten(round.player, translate('咔嚓！', 'CHOMP!', 'ガブッ！', '와작!'));
     }
     const points = score(round);
     record = points > best;

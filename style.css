@@ -1255,6 +1255,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
   color: var(--ink);
 }
 
+.sidebar-link-ext {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+}
+
 .sidebar-divider {
   width: 100%;
   height: 1px;
@@ -1417,6 +1425,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
   max-width: 720px;
   padding-top: 28px;
   padding-bottom: 56px;
+  display: grid;
+  gap: 20px;
 }
 
 .about-card {
@@ -1435,6 +1445,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
   font-size: clamp(24px, 4vw, 32px);
   line-height: 1.2;
   letter-spacing: -.03em;
+}
+
+.about-card h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -.02em;
 }
 
 .about-card p {
@@ -1460,6 +1477,98 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
   border-top: 1px solid var(--rule);
   font-size: 13px;
   color: var(--muted);
+}
+
+.about-meta-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.about-game-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.about-game-list li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: #faf9fb;
+}
+
+.about-game-list a {
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.about-game-list a:hover {
+  text-decoration: underline;
+}
+
+.about-game-list span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.about-faq-list {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.about-faq-item {
+  display: grid;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.about-faq-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.about-faq-item dt {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.about-faq-item dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.about-tags {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.about-tags li {
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: #faf9fb;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 @media (max-width: 480px) {

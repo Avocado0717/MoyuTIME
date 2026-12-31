@@ -10,6 +10,11 @@ const output = new URL('dist/', root);
 const outputPath = fileURLToPath(output);
 const siteFiles = [
   'index.html',
+  '404.html',
+  'og-card.jpg',
+  'robots.txt',
+  'sitemap.xml',
+  'llms.txt',
   'style.css',
   'game.js',
   'game-leaderboard.js',

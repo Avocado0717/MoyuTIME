@@ -2,7 +2,7 @@ import { countryCodes, minimumRankedGames } from './country-rules.mjs';
 
 (() => {
   const $ = id => document.getElementById(id);
-  const t = (zh, en) => siteLanguage.text(zh, en);
+  const t = (zh, en, ja, ko) => siteLanguage.text(zh, en, ja, ko);
   const endpoint = '/.netlify/functions/onepiece-match';
   const form = $('quiz-form');
   const options = $('quiz-options');
@@ -18,7 +18,13 @@ import { countryCodes, minimumRankedGames } from './country-rules.mjs';
   const standingsDialog = $('standings-dialog');
   const flagIndices = new Map(countryCodes.map((code, index) => [code, index]));
   const flagColumns = 16;
-  const rankNames = { 三等兵: 'Seaman Recruit', 少尉: 'Ensign', 上校: 'Captain', 中将: 'Vice Admiral', 大将: 'Admiral' };
+  const rankNames = {
+    三等兵: { en: 'Seaman Recruit', ja: '三等兵', ko: '삼등병' },
+    少尉: { en: 'Ensign', ja: '少尉', ko: '소위' },
+    上校: { en: 'Captain', ja: '大佐', ko: '대령' },
+    中将: { en: 'Vice Admiral', ja: '中将', ko: '중장' },
+    大将: { en: 'Admiral', ja: '大将', ko: '대장' },
+  };
 
   let game = { phase: 'idle' };
   let serverOffset = 0;
@@ -52,15 +58,18 @@ import { countryCodes, minimumRankedGames } from './country-rules.mjs';
   const authorization = 'Bearer ' + playerToken();
 
   function regionName(code) {
-    return code ? regionNames.of(code) : t('未识别', 'Unknown');
+    return code ? regionNames.of(code) : t('未识别', 'Unknown', '不明', '알 수 없음');
   }
 
   function renderCountryRules() {
-    regionNames = new Intl.DisplayNames(t('zh-CN', 'en'), { type: 'region' });
-    shortNames = new Intl.DisplayNames(t('zh-CN', 'en'), { type: 'region', style: 'short' });
+    const locale = siteLanguage.current();
+    regionNames = new Intl.DisplayNames(locale, { type: 'region' });
+    shortNames = new Intl.DisplayNames(locale, { type: 'region', style: 'short' });
     $('standings-rules').textContent = t(
       `至少 ${minimumRankedGames} 场有效对局后上榜。排位分 =（比赛积分 + 5）÷（场次 + 10）× 100。`,
       `Ranked after ${minimumRankedGames} eligible games. Rating = (points + 5) ÷ (games + 10) × 100.`,
+      `${minimumRankedGames}戦以上でランクイン。レート = (勝ち点 + 5) ÷ (試合数 + 10) × 100`,
+      `유효 경기 ${minimumRankedGames}판 이상부터 순위 반영. 레이팅 = (승점 + 5) ÷ (경기 + 10) × 100`,
     );
   }
 
@@ -93,7 +102,7 @@ import { countryCodes, minimumRankedGames } from './country-rules.mjs';
 
   function renderLeaderboard() {
     const top = $('standings-top');
-    const rating = new Intl.NumberFormat(t('zh-CN', 'en'), {
+    const rating = new Intl.NumberFormat(siteLanguage.current(), {
       minimumFractionDigits: 1, maximumFractionDigits: 1,
     });
     const leaders = (leaderboard ?? []).filter(entry => entry.rank !== null).slice(0, 3);
@@ -108,7 +117,7 @@ import { countryCodes, minimumRankedGames } from './country-rules.mjs';
       const rank = entry?.rank ?? i + 1;
       medal.textContent = medals[rank - 1] ?? symbol;
       medal.setAttribute('role', 'img');
-      medal.setAttribute('aria-label', t(`第 ${rank} 名`, `Rank ${rank}`));
+      medal.setAttribute('aria-label', t(`第 ${rank} 名`, `Rank ${rank}`, `${rank}位`, `${rank}위`));
       const points = document.createElement('strong');
       points.className = 'leaderboard-score';
       points.textContent = entry ? rating.format(entry.score) : '—';
@@ -122,8 +131,8 @@ import { countryCodes, minimumRankedGames } from './country-rules.mjs';
     const ownCountry = game.yourCountry;
     table.hidden = !leaderboard?.length;
     status.textContent = leaderboard
-      ? leaderboard.length ? '' : t('还没有计入总榜的对局。', 'No eligible games yet.')
-      : failed ? t('暂时无法读取总榜。', 'Standings are temporarily unavailable.') : t('正在读取总榜…', 'Loading standings…');
+      ? leaderboard.length ? '' : t('还没有计入总榜的对局。', 'No eligible games yet.', 'まだ集計対象の試合がありません。', '아직 집계된 경기가 없습니다.')
+      : failed ? t('暂时无法读取总榜。', 'Standings are temporarily unavailable.', 'ランキングを読み込めません。', '순위를 불러올 수 없습니다.') : t('正在读取总榜…', 'Loading standings…', 'ランキング読込中…', '순위 불러오는 중…');
     if (!leaderboard?.length) return;
 
     $('standings-rows').replaceChildren(...leaderboard.map(entry => {
@@ -135,7 +144,7 @@ import { countryCodes, minimumRankedGames } from './country-rules.mjs';
       if (ownCountry === entry.country) {
         const you = document.createElement('span');
         you.className = 'onepiece-you';
-        you.textContent = t('你', 'You');
+        you.textContent = t('你', 'You', '自分', '나');
         name.append(you);
       }
       row.insertCell().textContent = entry.rank ?? '—';
@@ -151,7 +160,7 @@ import { countryCodes, minimumRankedGames } from './country-rules.mjs';
     const { question, matchId, index } = game;
     const key = matchId + ':' + index;
     $('submit-label').textContent = index + 1 === game.total
-      ? t('交卷', 'Finish') : t('提交并下一题', 'Submit & continue');
+      ? t('交卷', 'Finish', '回答完了', '제출 완료') : t('提交并下一题', 'Submit & continue', '次へ', '다음 문제');
     // Switching language changes labels in place, preserving the selected radio and the timer.
     if (questionKey === key) return;
     questionKey = key;
@@ -166,9 +175,9 @@ import { countryCodes, minimumRankedGames } from './country-rules.mjs';
 
   function translateQuestion() {
     const { question } = game;
-    $('question-title').textContent = t(question.prompt, question.promptEn);
-    question.options.forEach(({ label, labelEn }, i) => {
-      choices.children[i].lastElementChild.textContent = t(label, labelEn);
+    $('question-title').textContent = t(question.prompt, question.promptEn, question.promptJa, question.promptKo);
+    question.options.forEach(({ label, labelEn, labelJa, labelKo }, i) => {
+      choices.children[i].lastElementChild.textContent = t(label, labelEn, labelJa, labelKo);
     });
   }
 
@@ -177,7 +186,7 @@ import { countryCodes, minimumRankedGames } from './country-rules.mjs';
     if (reviewKey === key) return;
     reviewKey = key;
     $('result-review').replaceChildren(...game.review.map((item, i) => {
-      const q = t(item, item.en);
+      const q = t(item, item.en, item.ja, item.ko);
       const row = document.createElement('li');
       const title = document.createElement('strong');
       title.textContent = (i + 1) + '. ' + q.prompt;
@@ -185,18 +194,21 @@ import { countryCodes, minimumRankedGames } from './country-rules.mjs';
       if (item.image) {
         const image = document.createElement('img');
         image.src = item.image;
-        image.alt = t('题目图片', 'Question image');
+        image.alt = t('题目图片', 'Question image', '問題画像', '문제 이미지');
         image.draggable = false;
         row.append(image);
       }
-      for (const [label, answer] of [[t('你', 'You'), q.yours], [t('对手', 'Opponent'), q.theirs]]) {
+      for (const [label, answer] of [
+        [t('你', 'You', '自分', '나'), q.yours],
+        [t('对手', 'Opponent', '相手', '상대'), q.theirs],
+      ]) {
         const choice = document.createElement('span');
-        choice.textContent = label + ' · ' + (answer ?? t('超时', 'Timeout')) + (answer === q.correct ? ' ✓' : ' ✗');
+        choice.textContent = label + ' · ' + (answer ?? t('超时', 'Timeout', '時間切れ', '시간 초과')) + (answer === q.correct ? ' ✓' : ' ✗');
         choice.className = answer === q.correct ? 'is-correct' : 'is-wrong';
         row.append(choice);
       }
       const correct = document.createElement('span');
-      correct.textContent = t('正确答案 · ', 'Answer · ') + q.correct;
+      correct.textContent = t('正确答案 · ', 'Answer · ', '正解 · ', '정답 · ') + q.correct;
       row.append(correct);
       return row;
     }));
@@ -222,7 +234,7 @@ import { countryCodes, minimumRankedGames } from './country-rules.mjs';
     const path = inRound && game.question.image;
     if (path && quizImage.getAttribute('src') !== path) quizImage.src = path;
     quizImage.hidden = !path;
-    quizImage.alt = t('题目图片', 'Question image');
+    quizImage.alt = t('题目图片', 'Question image', '問題画像', '문제 이미지');
     $('quiz-chart').hidden = Boolean(path);
     $('quiz-visual').hidden = !path && !['idle', 'queued', 'preparing'].includes(game.phase);
   }
@@ -242,52 +254,52 @@ import { countryCodes, minimumRankedGames } from './country-rules.mjs';
       return;
     }
     const seconds = Math.max(0, Math.ceil((game.deadline - estimatedServerTime()) / 1000));
-    const label = t(seconds + ' 秒', seconds + 's');
+    const label = t(seconds + ' 秒', seconds + 's', seconds + '秒', seconds + '초');
     if ($('quiz-seconds').textContent !== label) $('quiz-seconds').textContent = label;
     options.disabled = busy || seconds === 0;
     submit.disabled = options.disabled || !form.elements.answer?.value;
   }
 
   function statusText() {
-    if (failed) return t('连接暂时中断，正在重试。', 'Connection interrupted. Retrying…');
-    if (busy) return t('正在同步…', 'Syncing…');
-    if (!ready) return t('正在连接对战服务…', 'Connecting to matchmaking…');
+    if (failed) return t('连接暂时中断，正在重试。', 'Connection interrupted. Retrying…', '接続が切れました。再接続中…', '연결이 끊겼습니다. 재시도 중…');
+    if (busy) return t('正在同步…', 'Syncing…', '同期中…', '동기화 중…');
+    if (!ready) return t('正在连接对战服务…', 'Connecting to matchmaking…', 'マッチングサーバーに接続中…', '매칭 서버 연결 중…');
     if (game.phase === 'queued') {
-      return t('正在等待来自其他国家或地区的玩家…', 'Waiting for a player from another country or region…');
+      return t('正在等待来自其他国家或地区的玩家…', 'Waiting for a player from another country or region…', '海外の対戦相手を待っています…', '다른 국가 상대를 기다리는 중…');
     }
     if (game.phase === 'preparing') {
-      if (imageFailed) return t('题图加载失败，正在等待本局结束。', 'The question image failed to load. Waiting for the round to close.');
-      if (game.ready) return t('题目已就绪，等待对手。', 'Question ready. Waiting for your opponent.');
-      return t('已匹配到对手，正在准备题目…', 'Opponent found. Preparing the question…');
+      if (imageFailed) return t('题图加载失败，正在等待本局结束。', 'The question image failed to load. Waiting for the round to close.', '画像の読み込みに失敗しました。終了待ち…', '이미지 로딩 실패. 라운드 종료 대기 중…');
+      if (game.ready) return t('题目已就绪，等待对手。', 'Question ready. Waiting for your opponent.', '準備OK！相手を待っています。', '준비 완료! 상대를 기다리는 중.');
+      return t('已匹配到对手，正在准备题目…', 'Opponent found. Preparing the question…', 'マッチング成立！問題を準備中…', '상대 매칭 완료! 문제 준비 중…');
     }
     if (game.phase === 'round') {
-      if (!roundStarted()) return t('双方已就绪，即将开始。', 'Both players are ready. Starting soon.');
+      if (!roundStarted()) return t('双方已就绪，即将开始。', 'Both players are ready. Starting soon.', '準備完了！まもなく開始！', '양쪽 준비 완료! 곧 시작합니다!');
       return '';
     }
     if (game.phase === 'waiting' || game.phase === 'result') return '';
     if (!game.connectionCountry) {
-      return t('无法识别当前网络的国家或地区，暂时无法匹配。', 'Your network’s country or region could not be detected. Matchmaking is unavailable.');
+      return t('无法识别当前网络的国家或地区，暂时无法匹配。', 'Your network’s country or region could not be detected. Matchmaking is unavailable.', '国・地域を判定できないためマッチングできません。', '국가/지역을 확인할 수 없어 매칭이 불가합니다.');
     }
-    if (notice === 'expired') return t('暂未找到来自其他国家或地区的玩家，可以再试一次。', 'No player from another country or region was found. Try again.');
+    if (notice === 'expired') return t('暂未找到来自其他国家或地区的玩家，可以再试一次。', 'No player from another country or region was found. Try again.', '対戦相手が見つかりませんでした。もう一回！', '상대를 찾지 못했습니다. 다시 시도해보세요.');
     return '';
   }
 
   function rankingNote(ranking) {
     switch (ranking) {
-      case 'counted': return t('本局已计入国家和地区总榜。', 'This match counts toward the country and region standings.');
-      case 'same-country': return t('双方代表同一国家或地区，本局只记对战比分。', 'Both players represented the same country or region. Only the match result is recorded.');
-      case 'incomplete': return t('有玩家未交卷，本局只记对战比分。', 'A player did not submit an answer. Only the match result is recorded.');
-      default: return t('有玩家的国家或地区未能识别，本局只记对战比分。', 'A player’s country or region could not be detected. Only the match result is recorded.');
+      case 'counted': return t('本局已计入国家和地区总榜。', 'This match counts toward the country and region standings.', 'この試合は国別ランキングに反映されます。', '이 경기는 국가별 순위에 반영됩니다.');
+      case 'same-country': return t('双方代表同一国家或地区，本局只记对战比分。', 'Both players represented the same country or region. Only the match result is recorded.', '同じ国・地域同士のためランキング対象外です。', '같은 국가 대결이라 순위에는 반영되지 않습니다.');
+      case 'incomplete': return t('有玩家未交卷，本局只记对战比分。', 'A player did not submit an answer. Only the match result is recorded.', '未回答のためランキング対象外です。', '미제출 플레이어가 있어 순위에 반영되지 않습니다.');
+      default: return t('有玩家的国家或地区未能识别，本局只记对战比分。', 'A player’s country or region could not be detected. Only the match result is recorded.', '国・地域不明のためランキング対象外です。', '국가 확인 불가로 순위에 반영되지 않습니다.');
     }
   }
 
   function resultReason(reason) {
     switch (reason) {
-      case 'speed': return t('双方得分相同，总用时更短的一方获胜。', 'Scores were equal. Lower total time won.');
-      case 'order': return t('总分和用时相同，按服务器确认顺序判胜。', 'Submission times were identical. The first accepted answer won.');
-      case 'timeout': return t('仅一方提交过答案，作答方获胜。', 'Only one player submitted in time and won.');
-      case 'no-answers': return t('双方均未提交答案。', 'Neither player submitted in time.');
-      case 'load-timeout': return t('双方未能在限时内准备好题目。', 'Both players could not get the question ready in time.');
+      case 'speed': return t('双方得分相同，总用时更短的一方获胜。', 'Scores were equal. Lower total time won.', '同点！合計タイムが速い方の勝ち。', '동점! 더 빨리 푼 쪽이 승리.');
+      case 'order': return t('总分和用时相同，按服务器确认顺序判胜。', 'Submission times were identical. The first accepted answer won.', '完全同タイム！先に確定した方の勝ち。', '완전 동률! 먼저 제출된 쪽이 승리.');
+      case 'timeout': return t('仅一方提交过答案，作答方获胜。', 'Only one player submitted in time and won.', '片方のみ回答したため勝利。', '한쪽만 답안을 제출해 승리.');
+      case 'no-answers': return t('双方均未提交答案。', 'Neither player submitted in time.', '双方とも時間切れでした。', '양쪽 모두 시간 초과.');
+      case 'load-timeout': return t('双方未能在限时内准备好题目。', 'Both players could not get the question ready in time.', '時間内に準備が完了しませんでした。', '제한 시간 내 준비가 완료되지 않았습니다.');
       default: return '';
     }
   }
@@ -295,7 +307,7 @@ import { countryCodes, minimumRankedGames } from './country-rules.mjs';
   function timeLabel(time) {
     if (time == null) return '—';
     const seconds = (time / 1000).toFixed(3);
-    return t(`${seconds} 秒`, `${seconds}s`);
+    return t(`${seconds} 秒`, `${seconds}s`, `${seconds}秒`, `${seconds}초`);
   }
 
   function render() {
@@ -309,7 +321,10 @@ import { countryCodes, minimumRankedGames } from './country-rules.mjs';
     $('quiz-clock').hidden = !inRound;
     const rank = inRound && game.question.rank;
     $('quiz-rank').hidden = !rank;
-    if (rank) $('quiz-rank').textContent = t(rank, rankNames[rank] ?? rank);
+    if (rank) {
+      const rankMap = rankNames[rank];
+      $('quiz-rank').textContent = rankMap ? t(rank, rankMap.en, rankMap.ja, rankMap.ko) : rank;
+    }
     renderImage(inRound);
     if (inRound) renderQuestion();
     $('quiz-waiting').hidden = phase !== 'waiting';
@@ -321,9 +336,9 @@ import { countryCodes, minimumRankedGames } from './country-rules.mjs';
     if (inRound || phase === 'waiting') {
       const n = inRound ? game.index + 1 : game.total;
       $('quiz-position').textContent = inRound
-        ? t(`第 ${n} / ${game.total} 题`, `Question ${n} / ${game.total}`)
-        : t(`已完成 ${n} / ${game.total}`, `Finished ${n} / ${game.total}`);
-      $('quiz-opponent-progress').textContent = t('对手已完成 ', 'Opponent finished ') + game.opponentIndex + ' / ' + game.total;
+        ? t(`第 ${n} / ${game.total} 题`, `Question ${n} / ${game.total}`, `第${n}問 / ${game.total}`, `${n} / ${game.total}번 문제`)
+        : t(`已完成 ${n} / ${game.total}`, `Finished ${n} / ${game.total}`, `完了 ${n} / ${game.total}`, `완료 ${n} / ${game.total}`);
+      $('quiz-opponent-progress').textContent = t('对手已完成 ', 'Opponent finished ', '相手 ', '상대 ') + game.opponentIndex + ' / ' + game.total;
     }
     $('country-field').hidden = matched || finished;
     if (yourCountry !== undefined) renderCountry('quiz-country', yourCountry);
@@ -342,13 +357,13 @@ import { countryCodes, minimumRankedGames } from './country-rules.mjs';
     options.disabled = !inRound || busy;
     if (finished) {
       const outcome = game.outcome ?? (yourScore > opponentScore ? 'win' : yourScore < opponentScore ? 'loss' : 'void');
-      $('result-title').textContent = outcome === 'win' ? t('你赢了！', 'You win!')
-        : outcome === 'loss' ? t('对手获胜', 'Opponent wins')
-          : game.outcome === 'void' ? t('本局作废', 'Round void') : t('本局结束', 'Round over');
+      $('result-title').textContent = outcome === 'win' ? t('你赢了！', 'You win!', '勝利！', '승리!')
+        : outcome === 'loss' ? t('对手获胜', 'Opponent wins', '敗北…', '패배…')
+          : game.outcome === 'void' ? t('本局作废', 'Round void', '無効試合', '무효 경기') : t('本局结束', 'Round over', '試合終了', '경기 종료');
       $('your-score').textContent = yourScore;
       $('opponent-score').textContent = opponentScore;
-      renderCountry('your-result-label', yourCountry, t('你 · ', 'You · '));
-      renderCountry('opponent-result-label', opponentCountry, t('对手 · ', 'Opponent · '));
+      renderCountry('your-result-label', yourCountry, t('你 · ', 'You · ', '自分 · ', '나 · '));
+      renderCountry('opponent-result-label', opponentCountry, t('对手 · ', 'Opponent · ', '相手 · ', '상대 · '));
       $('your-time').textContent = timeLabel(game.yourTime);
       $('opponent-time').textContent = timeLabel(game.opponentTime);
       renderReview();
@@ -356,7 +371,7 @@ import { countryCodes, minimumRankedGames } from './country-rules.mjs';
       $('result-reason').textContent = reason;
       $('result-reason').hidden = !reason;
       $('result-ranking').textContent = game.outcome === 'void'
-        ? t('本局不计入总榜。', 'This round does not count toward the standings.')
+        ? t('本局不计入总榜。', 'This round does not count toward the standings.', 'この試合はランキング対象外です。', '이 경기는 순위에 반영되지 않습니다.')
         : rankingNote(game.ranking);
     }
 

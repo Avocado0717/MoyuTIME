@@ -3,8 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" data-en-content="Compete in a live One Piece quiz with 10 random questions and 10 seconds per question." content="跨国匹配对手，同答随机 10 道《海贼王》知识题，每题 10 秒，交卷即看分。">
-  <title data-en="One Piece Quiz · Break Time">海贼王知识竞赛 · 摸鱼 TIME</title>
+  <meta name="description" data-en-content="Compete in a live One Piece quiz with 10 random questions and 10 seconds per question." data-ja-content="世界とリアルタイム対戦！ワンピース知識クイズ、ランダム10問・1問10秒。" data-ko-content="전 세계 유저와 실시간 원피스 퀴즈 대결! 랜덤 10문제, 문제당 10초." content="跨国匹配对手，同答随机 10 道《海贼王》知识题，每题 10 秒，交卷即看分。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Break Time · 摸鱼 TIME">
+  <meta property="og:url" content="https://moyutime.work/casual/onepiece/">
+  <meta property="og:title" content="One Piece Quiz Duel · Free Browser Game">
+  <meta property="og:description" content="Compete in a live One Piece trivia duel with 10 random questions and 10 seconds per question.">
+  <meta property="og:image" content="https://moyutime.work/casual/onepiece/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="One Piece Quiz Duel · Free Browser Game">
+  <meta name="twitter:description" content="Compete in a live One Piece trivia duel with 10 random questions and 10 seconds per question.">
+  <meta name="twitter:image" content="https://moyutime.work/casual/onepiece/og-card.jpg">
+  <title data-en="One Piece Quiz · Break Time" data-ja="ワンピースクイズ · サボりTIME" data-ko="원피스 퀴즈 · 딴짓 TIME">海贼王知识竞赛 · 摸鱼 TIME</title>
+  <link rel="canonical" href="https://moyutime.work/casual/onepiece/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "One Piece Quiz (海贼王知识竞赛)",
+    "alternateName": ["海贼王知识竞赛", "One Piece Quiz", "ワンピースクイズ", "원피스 퀴즈"],
+    "url": "https://moyutime.work/casual/onepiece/",
+    "image": "https://moyutime.work/casual/onepiece/og-card.jpg",
+    "description": "Free real-time cross-country 1v1 One Piece trivia duel with 10 random questions, 10 seconds per question, and live global country standings.",
+    "genre": ["Trivia", "Quiz", "Multiplayer"],
+    "playMode": "MultiPlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web Browser (iOS, Android, Windows, macOS)",
+    "inLanguage": ["zh-CN", "en", "ja", "ko"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Break Time · 摸鱼 TIME", "url": "https://moyutime.work/", "sameAs": ["https://x.com/Eames1ang"] }
+  }
+  </script>
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="onepiece.css?v=world-ten">
   <script src="../../language.js" defer></script>
@@ -16,7 +48,7 @@
   <header class="site-header top-bar-header">
     <div class="top-bar">
       <div class="top-bar-left">
-        <button class="menu-btn" type="button" data-sidebar-toggle aria-controls="site-sidebar" aria-expanded="false" aria-label="菜单" data-en-aria-label="Menu">
+        <button class="menu-btn" type="button" data-sidebar-toggle aria-controls="site-sidebar" aria-expanded="false" aria-label="菜单" data-en-aria-label="Menu" data-ja-aria-label="メニュー" data-ko-aria-label="메뉴">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="6.5" x2="20" y2="6.5"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -24,16 +56,18 @@
           </svg>
         </button>
       </div>
-      <a class="brand top-bar-brand" href="../../" data-en-aria-label="Break Time home" aria-label="摸鱼 TIME 首页"><span data-en="Break Time">摸鱼 TIME</span></a>
+      <a class="brand top-bar-brand" href="../../" data-en-aria-label="Break Time home" data-ja-aria-label="サボりTIME ホーム" data-ko-aria-label="딴짓 TIME 홈" aria-label="摸鱼 TIME 首页"><span data-en="Break Time" data-ja="サボりTIME" data-ko="딴짓 TIME">摸鱼 TIME</span></a>
       <div class="top-bar-right">
         <div class="lang-switch" data-language-select>
-          <button class="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言" data-en-aria-label="Language">
+          <button class="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言" data-en-aria-label="Language" data-ja-aria-label="言語" data-ko-aria-label="언어">
             <span class="lang-label">简体中文</span>
             <svg class="lang-caret" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5"/></svg>
           </button>
           <div class="lang-menu" role="menu" hidden>
             <button class="lang-option is-selected" type="button" role="menuitemradio" data-lang="zh-CN" aria-checked="true">简体中文</button>
             <button class="lang-option" type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button>
+            <button class="lang-option" type="button" role="menuitemradio" data-lang="ja" aria-checked="false">日本語</button>
+            <button class="lang-option" type="button" role="menuitemradio" data-lang="ko" aria-checked="false">한국어</button>
           </div>
         </div>
       </div>
@@ -41,7 +75,7 @@
   </header>
 
   <div id="site-sidebar-backdrop" class="site-sidebar-backdrop" hidden></div>
-  <aside id="site-sidebar" class="site-sidebar" aria-label="侧边栏导航" data-en-aria-label="Site navigation" aria-hidden="true">
+  <aside id="site-sidebar" class="site-sidebar" aria-label="侧边栏导航" data-en-aria-label="Site navigation" data-ja-aria-label="メニュー" data-ko-aria-label="사이트 메뉴" aria-hidden="true">
     <nav class="sidebar-section">
       <ul class="sidebar-nav">
         <li>
@@ -49,7 +83,7 @@
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
               <polygon points="7,5 19,12 7,19"></polygon>
             </svg>
-            <span data-en="Break Time">摸鱼 TIME</span>
+            <span data-en="Break Time" data-ja="サボりTIME" data-ko="딴짓 TIME">摸鱼 TIME</span>
           </a>
         </li>
         <li>
@@ -59,7 +93,16 @@
               <line x1="12" y1="11" x2="12" y2="16"></line>
               <circle cx="12" cy="8" r="0.6" fill="currentColor"></circle>
             </svg>
-            <span data-en="About this site">关于本站</span>
+            <span data-en="About this site" data-ja="このサイトについて" data-ko="사이트 소개">关于本站</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/Eames1ang" class="sidebar-link" target="_blank" rel="noopener noreferrer" aria-label="访问 X 主页 @Eames1ang" data-en-aria-label="Visit X profile @Eames1ang" data-ja-aria-label="X プロフィール @Eames1ang を開く" data-ko-aria-label="X 프로필 @Eames1ang 열기">
+            <svg viewBox="-1 -1 26 26" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+            </svg>
+            <span data-en="Follow on X" data-ja="公式 X" data-ko="공식 X">X 主页</span>
+            <span class="sidebar-link-ext" aria-hidden="true">↗</span>
           </a>
         </li>
       </ul>
@@ -68,26 +111,26 @@
     <hr class="sidebar-divider">
 
     <div class="sidebar-meta">
-      <p class="sidebar-notice" data-en="Games on this site are OK to share on social media and to stream.">本站小游戏欢迎在社交媒体分享与直播游玩</p>
-      <p class="sidebar-copy" data-en="© 2026 Break Time">© 2026 摸鱼 TIME</p>
+      <p class="sidebar-notice" data-en="Games on this site are OK to share on social media and to stream." data-ja="SNS投稿・実況配信ぜんぶOK！" data-ko="SNS 공유·방송 플레이 모두 환영!">本站小游戏欢迎在社交媒体分享与直播游玩</p>
+      <p class="sidebar-copy" data-en="© 2026 Break Time" data-ja="© 2026 サボりTIME" data-ko="© 2026 딴짓 TIME">© 2026 摸鱼 TIME</p>
       <p class="sidebar-contact">
-        <span data-en="Partnerships: ">合作邮箱：</span><a href="mailto:callmeeames@gmail.com">callmeeames@gmail.com</a>
+        <span data-en="Partnerships: " data-ja="コラボ・連絡先：" data-ko="제휴 문의: ">合作邮箱：</span><a href="mailto:callmeeames@gmail.com">callmeeames@gmail.com</a>
       </p>
     </div>
   </aside>
 
   <main class="catalog-shell onepiece-shell">
-    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" aria-label="当前位置">
-      <a href="../../index.html" data-en="Home">首页</a><span aria-hidden="true">/</span><a href="../../world/" data-en="Which Country Knows … Best?">全世界最懂...的国家</a>
+    <nav class="breadcrumb" data-en-aria-label="Breadcrumb" data-ja-aria-label="パンくず" data-ko-aria-label="경로" aria-label="当前位置">
+      <a href="../../index.html" data-en="Home" data-ja="ホーム" data-ko="홈">首页</a><span aria-hidden="true">/</span><a href="../../world/" data-en="Which Country Knows … Best?" data-ja="世界一詳しい国はどこ？" data-ko="어느 나라가 제일 잘 알까?">全世界最懂...的国家</a>
     </nav>
     <header class="onepiece-heading">
       <div>
-        <h1><span data-en="One Piece">海贼王</span><span data-en="Quiz">知识竞赛</span></h1>
-        <p data-en="10 random questions · 10 seconds each">随机 10 题，每题 10 秒，交卷即看分。</p>
+        <h1><span data-en="One Piece" data-ja="ワンピース" data-ko="원피스">海贼王</span><span data-en="Quiz" data-ja="クイズ" data-ko="퀴즈">知识竞赛</span></h1>
+        <p data-en="10 random questions · 10 seconds each" data-ja="ランダム10問・1問10秒・すぐ採点" data-ko="랜덤 10문제 · 문제당 10초 · 즉시 채점">随机 10 题，每题 10 秒，交卷即看分。</p>
       </div>
       <button id="standings-open" class="onepiece-standings-open" type="button" aria-haspopup="dialog" aria-controls="standings-dialog" aria-labelledby="standings-open-label" aria-describedby="standings-top" disabled>
         <span class="onepiece-standings-open-line">
-          <span id="standings-open-label" data-en="Global Top 3">国家总榜</span><span aria-hidden="true">↗</span>
+          <span id="standings-open-label" data-en="Global Top 3" data-ja="国別トップ3" data-ko="국가 TOP 3">国家总榜</span><span aria-hidden="true">↗</span>
         </span>
         <span id="standings-top" class="onepiece-standings-top" role="list"></span>
       </button>
@@ -108,35 +151,35 @@
 
       <div class="onepiece-content">
         <div class="onepiece-hud">
-          <h2 id="quiz-title" data-en="Online duel">在线对战</h2>
+          <h2 id="quiz-title" data-en="Online duel" data-ja="オンライン対戦" data-ko="실시간 대결">在线对战</h2>
           <span id="quiz-rank" class="onepiece-question-rank" hidden></span>
-          <span id="quiz-clock" class="onepiece-score" hidden><span data-en="Time left">剩余</span> <strong id="quiz-seconds" role="timer">10 秒</strong></span>
+          <span id="quiz-clock" class="onepiece-score" hidden><span data-en="Time left" data-ja="残り" data-ko="남은 시간">剩余</span> <strong id="quiz-seconds" role="timer">10 秒</strong></span>
         </div>
         <div id="country-field" class="onepiece-country">
-          <span data-en="Playing for">代表国家或地区</span>
-          <strong id="quiz-country" role="status" data-en="Detecting…">识别中…</strong>
-          <span class="onepiece-country-note" data-en="Set automatically from your connection's IP location.">按当前网络的 IP 归属地自动锁定。</span>
+          <span data-en="Playing for" data-ja="代表国・地域" data-ko="대표 국가">代表国家或地区</span>
+          <strong id="quiz-country" role="status" data-en="Detecting…" data-ja="判定中…" data-ko="확인 중…">识别中…</strong>
+          <span class="onepiece-country-note" data-en="Set automatically from your connection's IP location." data-ja="接続元のIPから自動で決まります。" data-ko="현재 IP 위치로 자동 설정됩니다.">按当前网络的 IP 归属地自动锁定。</span>
         </div>
         <div id="quiz-matchup" class="onepiece-matchup" hidden>
           <span id="match-your-country"></span>
-          <span data-en="vs.">对阵</span>
+          <span data-en="vs." data-ja="vs" data-ko="vs">对阵</span>
           <span id="match-opponent-country"></span>
         </div>
         <div id="quiz-progress" class="onepiece-progress" hidden>
           <strong id="quiz-position"></strong><span id="quiz-opponent-progress"></span>
         </div>
         <div id="quiz-waiting" class="onepiece-lobby" tabindex="-1" hidden>
-          <h3><span data-en="Your score">你的得分</span> <strong id="waiting-score"></strong></h3>
-          <p><span data-en="Total time">总用时</span> <strong id="waiting-time"></strong></p>
-          <p data-en="The result and answers will appear automatically when your opponent finishes.">对手完成后，这里会自动显示胜负和逐题答案。</p>
+          <h3><span data-en="Your score" data-ja="あなたのスコア" data-ko="내 점수">你的得分</span> <strong id="waiting-score"></strong></h3>
+          <p><span data-en="Total time" data-ja="合計タイム" data-ko="총 소요 시간">总用时</span> <strong id="waiting-time"></strong></p>
+          <p data-en="The result and answers will appear automatically when your opponent finishes." data-ja="相手が終わると勝敗と正解が自動で表示されます。" data-ko="상대가 끝내면 승패와 정답이 자동으로 뜹니다.">对手完成后，这里会自动显示胜负和逐题答案。</p>
         </div>
         <div id="quiz-lobby" class="onepiece-lobby">
-          <h3 data-en="Find an opponent">寻找对手</h3>
-          <p data-en="You get the same 10 questions. Play at your own pace and see your score as soon as you finish.">双方同答随机抽出的 10 道题。提交后直接进入下一题，不用等对手。</p>
-          <p data-en="Earn 1 point per correct answer. Each question expires after 10 seconds. Faster total time breaks a tie.">每题 10 秒，答对得 1 分。超时自动跳题，同分时总用时更短的一方获胜。</p>
-          <p data-en="Match with a player from a different country or region. Wait up to 60 seconds.">仅匹配来自不同国家或地区的玩家，最多等待 60 秒。</p>
-          <button id="quiz-join" class="onepiece-button" type="button" disabled><span data-en="Start matchmaking">开始匹配</span><span aria-hidden="true">→</span></button>
-          <button id="quiz-cancel" class="onepiece-button onepiece-secondary" type="button" hidden data-en="Cancel matchmaking">取消匹配</button>
+          <h3 data-en="Find an opponent" data-ja="対戦相手を探す" data-ko="상대 찾기">寻找对手</h3>
+          <p data-en="You get the same 10 questions. Play at your own pace and see your score as soon as you finish." data-ja="同じランダム10問に挑戦。自分のペースで答えて終わったら即スコア確認。" data-ko="같은 랜덤 10문제로 대결! 내 속도로 풀고 끝나자마자 점수 확인.">双方同答随机抽出的 10 道题。提交后直接进入下一题，不用等对手。</p>
+          <p data-en="Earn 1 point per correct answer. Each question expires after 10 seconds. Faster total time breaks a tie." data-ja="1問10秒・正解で1点。同点なら合計タイムが速い方が勝ち！" data-ko="문제당 10초, 정답 1점! 동점이면 더 빨리 푼 쪽이 승리.">每题 10 秒，答对得 1 分。超时自动跳题，同分时总用时更短的一方获胜。</p>
+          <p data-en="Match with a player from a different country or region. Wait up to 60 seconds." data-ja="別の国・地域のプレイヤーとマッチング（最大60秒）。" data-ko="다른 국가 유저와 매칭됩니다 (최대 60초 대기).">仅匹配来自不同国家或地区的玩家，最多等待 60 秒。</p>
+          <button id="quiz-join" class="onepiece-button" type="button" disabled><span data-en="Start matchmaking" data-ja="マッチング開始" data-ko="매칭 시작">开始匹配</span><span aria-hidden="true">→</span></button>
+          <button id="quiz-cancel" class="onepiece-button onepiece-secondary" type="button" hidden data-en="Cancel matchmaking" data-ja="キャンセル" data-ko="매칭 취소">取消匹配</button>
         </div>
         <form id="quiz-form" hidden>
           <fieldset id="quiz-options">
@@ -156,7 +199,7 @@
           </dl>
           <p id="result-reason"></p>
           <p id="result-ranking" class="onepiece-ranking-note"></p>
-          <button id="quiz-replay" class="onepiece-button" type="button"><span data-en="Find an opponent again">再匹配一次</span><span aria-hidden="true">↻</span></button>
+          <button id="quiz-replay" class="onepiece-button" type="button"><span data-en="Find an opponent again" data-ja="もう1戦！" data-ko="한 판 더!">再匹配一次</span><span aria-hidden="true">↻</span></button>
           <ol id="result-review" class="onepiece-review"></ol>
         </div>
         <p id="quiz-feedback" class="onepiece-feedback" role="status" aria-atomic="true" tabindex="-1"></p>
@@ -174,27 +217,27 @@
 
     <dialog id="standings-dialog" class="onepiece-standings" aria-labelledby="standings-heading">
       <header class="onepiece-standings-header">
-        <h2 id="standings-heading" data-en="All-time country standings">国家和地区总榜</h2>
+        <h2 id="standings-heading" data-en="All-time country standings" data-ja="国・地域ランキング" data-ko="국가별 전체 순위">国家和地区总榜</h2>
         <form method="dialog">
-          <button class="onepiece-standings-close" type="submit" aria-label="关闭总榜" data-en-aria-label="Close standings" autofocus>×</button>
+          <button class="onepiece-standings-close" type="submit" aria-label="关闭总榜" data-en-aria-label="Close standings" data-ja-aria-label="閉じる" data-ko-aria-label="닫기" autofocus>×</button>
         </form>
       </header>
-      <p data-en="Games count when both players submit at least one answer and represent different countries or regions. Wins earn 1 point. Historical draws are worth 0.5 points.">双方都至少交过一题的跨国家或地区对局才计入总榜。胜得 1 分，负得 0 分，历史平局仍计 0.5 分。</p>
+      <p data-en="Games count when both players submit at least one answer and represent different countries or regions. Wins earn 1 point. Historical draws are worth 0.5 points." data-ja="異なる国・地域同士で双方が1問以上回答した試合が集計対象。勝ち1点・引き分け0.5点。" data-ko="서로 다른 국가 유저가 1문제 이상 제출한 경기만 집계됩니다. 승 1점, 무 0.5점.">双方都至少交过一题的跨国家或地区对局才计入总榜。胜得 1 分，负得 0 分，历史平局仍计 0.5 分。</p>
       <p id="standings-rules"></p>
       <p id="standings-status" role="status"></p>
       <table id="standings-table" hidden>
         <thead>
           <tr>
-            <th scope="col" data-en="Rank">排名</th>
-            <th scope="col" data-en="Country or region">国家或地区</th>
-            <th scope="col" data-en="Games">场次</th>
-            <th scope="col" data-en="W / D / L">胜 / 平 / 负</th>
-            <th scope="col" data-en="Rating">排位分</th>
+            <th scope="col" data-en="Rank" data-ja="順位" data-ko="순위">排名</th>
+            <th scope="col" data-en="Country or region" data-ja="国・地域" data-ko="국가/지역">国家或地区</th>
+            <th scope="col" data-en="Games" data-ja="試合" data-ko="경기">场次</th>
+            <th scope="col" data-en="W / D / L" data-ja="勝 / 分 / 敗" data-ko="승 / 무 / 패">胜 / 平 / 负</th>
+            <th scope="col" data-en="Rating" data-ja="レート" data-ko="레이팅">排位分</th>
           </tr>
         </thead>
         <tbody id="standings-rows"></tbody>
       </table>
-      <p class="onepiece-flag-credit"><span data-en="Flag icons">国旗图标</span> <a href="https://github.com/jdecked/twemoji">Twemoji</a> © Twitter and contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+      <p class="onepiece-flag-credit"><span data-en="Flag icons" data-ja="国旗アイコン" data-ko="국기 아이콘">国旗图标</span> <a href="https://github.com/jdecked/twemoji">Twemoji</a> © Twitter and contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
     </dialog>
   </main>
 </body>

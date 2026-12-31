@@ -5,10 +5,12 @@
   if (!grid) return;
 
   function pageViewsLabel(count) {
-    const isEnglish = document.documentElement.lang === 'en';
-    return isEnglish
-      ? `${count.toLocaleString()} visits`
-      : `${count.toLocaleString()} 次访问`;
+    return siteLanguage.text(
+      `${count.toLocaleString()} 次访问`,
+      `${count.toLocaleString()} visits`,
+      `${count.toLocaleString()} プレイ`,
+      `${count.toLocaleString()}회 플레이`,
+    );
   }
 
   function updateCards(counts) {
