@@ -103,6 +103,7 @@ export function createGameShell({
   onPause = () => {},
   onResume = () => {},
   onRestart = () => {},
+  shareResult = shareGameResult,
   getSharePayload = () => ({
     title: document.title,
     text: document.title,
@@ -155,7 +156,7 @@ export function createGameShell({
     }
     const payload = getSharePayload();
     const mode = shareButton.dataset.shareMode || payload.mode || 'x';
-    const outcome = await shareGameResult({ ...payload, mode });
+    const outcome = await shareResult({ ...payload, mode });
     if (outcome === 'copied' || outcome === 'shared') {
       const label = shareButton.querySelector('[data-share-label]');
       if (label) {

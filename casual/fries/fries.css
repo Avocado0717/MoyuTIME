@@ -1,0 +1,140 @@
+.fries-splash-cover img { border-radius: 28%; }
+.controls, #tip, #mood {
+  position: absolute;
+  z-index: 6;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.fries-game:not([data-phase="playing"]) :is(.controls,#tip,#mood) { display: none; }
+.controls {
+  bottom: max(4dvh,env(safe-area-inset-bottom));
+  left: max(4vw,env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  gap: clamp(8px,1.2vw,16px);
+  pointer-events: none;
+}
+.controls button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-width: 64px;
+  height: 58px;
+  padding: 0 16px;
+  font: 900 29px/1 system-ui;
+  border-radius: 20px;
+  border: 2px solid #203639;
+  background: #fffaf0;
+  color: #172e32;
+  box-shadow: 0 4px 0 #203639;
+  touch-action: none;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.controls button:is(:active,.pressed) { transform: translateY(3px); box-shadow: 0 1px 0 #203639; }
+.controls kbd { font: 700 13px/1 system-ui; opacity: .7; }
+.controls svg { display: block; pointer-events: none; width: 30px; }
+.controls button:not(#steal) svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#steal { width: 64px; height: 64px; padding: 0; border-radius: 50%; background: #ffd453; }
+#steal svg { width: 64%; }
+.controls button.focus { background: #ffdc5e; }
+#steal.focus { background: #ffe578; box-shadow: 0 4px #203639,0 0 0 5px #fff7; }
+#left.dodge { background: #e73721; color:white; animation: throb .25s alternate infinite; }
+#tip, #mood {
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+  font-weight: 900;
+  color: #143145;
+  text-align: center;
+  border: 2px solid #203639;
+  box-shadow: 0 3px #173b4330;
+  white-space: nowrap;
+}
+#tip { padding: .4em .85em; background:#fff8e4; border-radius: 18px; font-size:clamp(14px,2.5dvh,21px); }
+#mood {
+  min-width: 44px;
+  padding: 3px 11px 6px;
+  line-height: 1;
+  font-size: clamp(21px,4dvh,31px);
+  background: #bcf099;
+  border-radius: 20px 20px 5px 20px;
+}
+#mood[data-level="1"] { background:#ffdb59; }
+#mood[data-level="2"] { background:#ff985f; }
+#mood[data-level="3"] { background:#e73721; color:white; animation: throb .23s alternate infinite; }
+@keyframes throb { to { scale: 1.08; } }
+@media (max-aspect-ratio: 7/5), (pointer:coarse), (max-height:500px) {
+  .controls {
+    --inset: max(6vw, calc(10px + env(safe-area-inset-left)), calc(10px + env(safe-area-inset-right)));
+    --size: clamp(58px, 17vw, 76px);
+    left: var(--inset);
+    right: var(--inset);
+    bottom: max(6dvh, calc(14px + env(safe-area-inset-bottom)));
+    justify-content: center;
+    gap: clamp(14px, 4.5vw, 24px);
+  }
+  .controls kbd { display:none; }
+  .controls button { min-width: 0; width: var(--size); height: var(--size); padding: 0; }
+  .controls button:not(#steal) svg { width: 50%; }
+  #steal { width: calc(var(--size) + 10px); height: calc(var(--size) + 10px); }
+}
+@media (max-height: 500px) {
+  .controls { --size: clamp(46px,13dvh,58px); bottom: max(12px, calc(6px + env(safe-area-inset-bottom))); }
+  .controls button { border-radius: 16px; }
+  .moyu-card { padding:10px; gap:6px; }
+  .moyu-result-score { font-size:40px; }
+  .moyu-mini-board { padding:3px; }
+  .moyu-mini-board .leaderboard-entry { min-height:18px; }
+  #game-result-overlay .moyu-cta { width:42px; height:42px; }
+}
+@media (max-width:420px) {
+  .moyu-hud-pill { padding-inline:6px; gap:3px; font-size:14px; }
+  .moyu-hud-scores { gap:4px; }
+}
+.fries-result-row {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+}
+#gull-photo {
+  border:3px solid white;
+  outline:1px solid #20363944;
+  box-shadow:0 3px 6px #122e392a;
+  border-radius:9px;
+  transform:rotate(-5deg);
+  touch-action:manipulation;
+}
+#gull-photo img {
+  display:block;
+  border-radius:6px;
+  width:clamp(44px,10dvh,84px);
+  height:auto;
+}
+#photo-hint {
+  position:absolute;
+  bottom:max(10px,env(safe-area-inset-bottom));
+  padding:8px 14px;
+  color:white;
+  background:#183647;
+  border-radius:16px;
+  font-size:14px;
+  pointer-events:none;
+}
+#game-share-btn:disabled { opacity:.5; }
+@media(max-height:560px) {
+  #photo-hint { bottom:23%; }
+}
+@media(max-height:400px) {
+  #game-result-overlay { padding-block:6px; }
+  #game-result-overlay .moyu-card { padding-block:6px; gap:4px; }
+}

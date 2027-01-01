@@ -475,6 +475,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
   image-rendering: pixelated;
   scale: 1;
 }
+.art-fries > img,
 .art-flight > img,
 .art-smoke > img,
 .art-woodpecker > img {
@@ -489,6 +490,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #624392; outline-offs
   display: block;
   transition: transform .22s ease;
 }
+.home-card:hover .art-fries > img,
+.catalog-card:hover .art-fries > img,
 .home-card:hover .art-flight > img,
 .catalog-card:hover .art-flight > img,
 .home-card:hover .art-smoke > img,

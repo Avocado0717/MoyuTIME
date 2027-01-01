@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="扮演海鸥，在栏杆上左右蹦跳，趁大叔看海时偷吃薯条，小心他突然伸手！" data-en-content="Hop along the railing as a seagull, steal fries while the man watches the sea and dodge his grab." data-ja-content="カモメになって手すりを跳び回り、おじさんが海を見ている間にポテトを盗もう。手が伸びたら逃げて！" data-ko-content="갈매기가 되어 난간을 뛰어다니며 아저씨가 바다를 보는 틈에 감자튀김을 훔치고 손을 피하세요!">
+  <link rel="canonical" href="https://moyutime.work/casual/fries/">
+  <link rel="icon" href="cover.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Break Time · 摸鱼 TIME">
+  <meta property="og:url" content="https://moyutime.work/casual/fries/">
+  <meta property="og:title" content="Fry Me! · 3D Seagull Game">
+  <meta property="og:description" content="Hop along the railing as a seagull, steal fries while the man watches the sea and dodge his grab.">
+  <meta property="og:image" content="https://moyutime.work/casual/fries/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fry Me! · 3D Seagull Game">
+  <meta name="twitter:description" content="Hop along the railing as a seagull, steal fries while the man watches the sea and dodge his grab.">
+  <meta name="twitter:image" content="https://moyutime.work/casual/fries/og-card.jpg">
+  <title data-en="Fry Me! · Break Time" data-ja="ポテトは僕の！ · サボりTIME" data-ko="감튀는 내 거! · 딴짓 TIME">薯于我 · 摸鱼 TIME</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Fry Me! (薯于我)",
+    "alternateName": ["薯于我", "Fry Me!", "ポテトは僕の！", "감튀는 내 거!"],
+    "url": "https://moyutime.work/casual/fries/",
+    "image": "https://moyutime.work/casual/fries/og-card.jpg",
+    "description": "Play a hungry seagull and steal fries without being caught in this free 3D browser game, no download required.",
+    "genre": ["Casual", "Arcade", "3D"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web Browser (iOS, Android, Windows, macOS)",
+    "inLanguage": ["zh-CN", "en", "ja", "ko"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Break Time · 摸鱼 TIME", "url": "https://moyutime.work/", "sameAs": ["https://x.com/Eames1ang"] }
+  }
+  </script>
+  <link rel="stylesheet" href="../../shared/3d/shell.css">
+  <link rel="stylesheet" href="fries.css">
+  <script src="../../language.js" defer></script>
+  <script src="../../play-count.js" defer></script>
+  <script src="../../game-leaderboard.js" defer></script>
+  <script type="module" src="fries.mjs"></script>
+</head>
+<body class="fries-page" data-game-id="fries">
+  <main class="moyu-game fries-game" data-phase="loading">
+    <div id="fries-board" class="moyu-game-stage" role="application" aria-label="薯于我" data-en-aria-label="Fry Me!" data-ja-aria-label="ポテトは僕の！" data-ko-aria-label="감튀는 내 거!"></div>
+    <div id="mood" aria-hidden="true">···</div>
+    <div id="tip" role="status" hidden></div>
+    <div class="controls">
+      <button id="left" aria-label="左跳" data-en-aria-label="Hop left" data-ja-aria-label="左へ" data-ko-aria-label="왼쪽">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 16H5m10-10L5 16l10 10"/></svg><kbd>A</kbd>
+      </button>
+      <button id="steal" aria-label="偷薯条" data-en-aria-label="Steal fries" data-ja-aria-label="ポテトを盗む" data-ko-aria-label="감자튀김 훔치기" aria-keyshortcuts="Space">
+        <svg viewBox="0 0 48 48" aria-hidden="true" stroke="#44291b" stroke-width="2.2" stroke-linejoin="round">
+          <g fill="#ffbc29">
+            <path d="m10 26-5-17 7-2 5 17zM31 24l4-18 7 2-4 18z"/>
+            <path d="M16 26 13 4l7-1 3 21zM25 24l1-20 7 1-1 21z" fill="#ffdc58"/>
+            <path d="M21 26 20 9l7-1 1 18z"/>
+          </g>
+          <path d="M5 18h8c3 8 19 8 22 0h8l-4 25H9z" fill="#ed4534"/>
+          <path d="M16 31q5 0 8 5 3-5 8-5" fill="none" stroke="#fff6d8" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button id="right" aria-label="右跳" data-en-aria-label="Hop right" data-ja-aria-label="右へ" data-ko-aria-label="오른쪽">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h22M17 6l10 10-10 10"/></svg><kbd>D</kbd>
+      </button>
+    </div>
+    <div class="lang-switch moyu-game-lang" data-language-select>
+      <button class="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言" data-en-aria-label="Language" data-ja-aria-label="言語" data-ko-aria-label="언어">
+        <span class="lang-label">简体中文</span>
+        <svg class="lang-caret" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5"/></svg>
+      </button>
+      <div class="lang-menu" role="menu" hidden>
+        <button class="lang-option is-selected" type="button" role="menuitemradio" data-lang="zh-CN" aria-checked="true">简体中文</button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="ja" aria-checked="false">日本語</button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="ko" aria-checked="false">한국어</button>
+      </div>
+    </div>
+
+    <!-- Minimal floating HUD during gameplay -->
+    <div class="moyu-game-hud" aria-live="off">
+      <div class="moyu-hud-scores">
+        <div class="moyu-hud-pill" aria-label="得分" data-en-aria-label="Score" data-ja-aria-label="スコア" data-ko-aria-label="점수">
+          <span aria-hidden="true">🍟</span><span id="fries-score">0</span>
+        </div>
+        <div class="moyu-hud-pill is-sub" aria-label="最高分" data-en-aria-label="Best" data-ja-aria-label="ベスト" data-ko-aria-label="최고 기록">
+          <span aria-hidden="true">🏆</span>
+          <span id="fries-best">0</span>
+        </div>
+      </div>
+      <div class="moyu-hud-actions">
+        <button id="game-mute-btn" class="moyu-hud-icon" type="button" aria-label="声音" data-en-aria-label="Sound" data-ja-aria-label="サウンド" data-ko-aria-label="소리" aria-pressed="false">🔊</button>
+        <button id="game-pause-btn" class="moyu-hud-icon" type="button" aria-label="暂停" data-en-aria-label="Pause" data-ja-aria-label="一時停止" data-ko-aria-label="일시정지" hidden>⏸</button>
+      </div>
+    </div>
+
+    <!-- 1. Loading / Ready Splash Screen -->
+    <section id="game-splash" class="moyu-overlay is-splash" aria-labelledby="fries-splash-title">
+      <div class="moyu-card">
+        <div class="fries-splash-cover" aria-hidden="true">
+          <img src="cover.jpg" alt="" width="144" height="144">
+        </div>
+        <h1 id="fries-splash-title" class="moyu-card-title" data-en="Fry Me!" data-ja="ポテトは僕の！" data-ko="감튀는 내 거!">薯于我</h1>
+        <div id="game-loading" class="moyu-loader" role="status">
+          <div class="moyu-loader-track"><div class="moyu-loader-bar"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Minimal Pause Overlay -->
+    <section id="game-pause-overlay" class="moyu-overlay" aria-label="暂停" data-en-aria-label="Paused" data-ja-aria-label="一時停止" data-ko-aria-label="일시정지" hidden>
+      <div class="moyu-card">
+        <div class="moyu-actions-inline is-icon-row">
+          <button id="game-resume-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="继续" data-en-aria-label="Resume" data-ja-aria-label="再開" data-ko-aria-label="계속하기">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7.5 5.25 19.25 12 7.5 18.75z"/>
+            </svg>
+          </button>
+          <button id="game-pause-restart-btn" class="moyu-cta is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again" data-ja-aria-label="もう一回" data-ko-aria-label="다시 하기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home" data-ja-aria-label="ホームへ" data-ko-aria-label="홈으로">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5"/>
+              <path d="M5.5 9.5V20h13V9.5"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Ultra-Minimal Result Overlay -->
+    <section id="game-result-overlay" class="moyu-overlay" aria-label="成绩" data-en-aria-label="Result" data-ja-aria-label="リザルト" data-ko-aria-label="결과" hidden>
+      <div class="moyu-card">
+        <span id="fries-record-badge" class="moyu-result-badge" hidden data-en="NEW BEST" data-ja="自己ベスト" data-ko="신기록">新纪录</span>
+        <strong data-en="Caught!" data-ja="捕まった！" data-ko="잡혔다!">当场被抓！</strong>
+        <div class="fries-result-row">
+          <a id="gull-photo" hidden download aria-label="保存本局海鸥照片" data-en-aria-label="Save gull photo" data-ja-aria-label="カモメの写真を保存" data-ko-aria-label="갈매기 사진 저장">
+            <img alt="" width="80" height="80">
+          </a>
+          <div id="fries-final-score" class="moyu-result-score">0</div>
+        </div>
+        <div class="moyu-result-meta">
+          <span>🏆 <b id="fries-final-best">0</b></span>
+          <span>📦 <b id="fries-boxes">0</b></span>
+        </div>
+        <div class="moyu-mini-board" aria-label="在线总榜" data-en-aria-label="Top 3" data-ja-aria-label="トップ3" data-ko-aria-label="TOP 3">
+          <ol id="fries-leaderboard-entries" class="leaderboard-list" role="list"></ol>
+          <p id="fries-leaderboard-status" role="status"></p>
+        </div>
+        <div class="moyu-actions-inline is-icon-row">
+          <button id="game-retry-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again" data-ja-aria-label="もう一回" data-ko-aria-label="다시 하기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+          <button id="game-share-btn" class="moyu-cta is-icon" type="button" data-share-mode="x" aria-label="分享海鸥照片和成绩" data-en-aria-label="Share gull photo and score" data-ja-aria-label="カモメの写真とスコアをシェア" data-ko-aria-label="갈매기 사진과 점수 공유">
+            <svg class="moyu-icon-main" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            <svg class="moyu-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 13l4 4L19 7"/>
+            </svg>
+          </button>
+          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home" data-ja-aria-label="ホームへ" data-ko-aria-label="홈으로">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5"/>
+              <path d="M5.5 9.5V20h13V9.5"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div id="photo-hint" hidden role="status"></div>
+    </section>
+  </main>
+</body>
+</html>

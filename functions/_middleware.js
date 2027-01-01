@@ -2,6 +2,7 @@ import { d1Store } from '../cloudflare/d1-store.mjs';
 import bubbleLeaderboard from '../server/functions/bubble-leaderboard.mjs';
 import dailyLeaderboard from '../server/functions/daily-leaderboard.mjs';
 import flightLeaderboard from '../server/functions/flight-leaderboard.mjs';
+import friesLeaderboard from '../server/functions/fries-leaderboard.mjs';
 import gamePlays from '../server/functions/game-plays.mjs';
 import locale from '../server/functions/locale.mjs';
 import oddColorLeaderboard from '../server/functions/odd-color-leaderboard.mjs';
@@ -15,6 +16,7 @@ const endpoints = new Map([
   ['bubble-leaderboard', bubbleLeaderboard],
   ['daily-leaderboard', dailyLeaderboard],
   ['flight-leaderboard', flightLeaderboard],
+  ['fries-leaderboard', friesLeaderboard],
   ['game-plays', gamePlays],
   ['locale', locale],
   ['odd-color-leaderboard', oddColorLeaderboard],
