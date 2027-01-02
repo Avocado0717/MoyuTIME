@@ -64,9 +64,8 @@
   z-index: 12;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  max-width: 480px;
-  margin: 0 auto;
+  justify-content: center;
+  gap: 22px;
   padding: 0 18px;
   pointer-events: none;
   opacity: 0;
