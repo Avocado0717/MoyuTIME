@@ -19,8 +19,7 @@ const recordBadge = document.querySelector('#tetris-record-badge');
 const retryButton = document.querySelector('#game-retry-btn');
 const resumeButton = document.querySelector('#game-resume-btn');
 
-// Retro handheld mobile buttons
-const dpad = document.querySelector('#tetris-dpad');
+// Retro handheld mobile buttons (Left | Jump | Right)
 const btnLeft = document.querySelector('#tetris-btn-left');
 const btnRight = document.querySelector('#tetris-btn-right');
 const btnJump = document.querySelector('#tetris-btn-jump');
@@ -44,8 +43,10 @@ let record = false;
 
 // Input state (keyboard + multi-touch safe)
 const keys = new Set();
-let touchDir = 0; // -1 left, 0 none, 1 right
-let dpadPointerId = null;
+let leftPointerId = null;
+let rightPointerId = null;
+let leftHeldTouch = false;
+let rightHeldTouch = false;
 let jumpPointerId = null;
 let jumpHeldTouch = false;
 let jumpQueued = false;
@@ -138,8 +139,10 @@ function setText(el, val) {
 
 function clearControls() {
   keys.clear();
-  touchDir = 0;
-  dpadPointerId = null;
+  leftPointerId = null;
+  rightPointerId = null;
+  leftHeldTouch = false;
+  rightHeldTouch = false;
   jumpPointerId = null;
   jumpHeldTouch = false;
   jumpQueued = false;
@@ -149,8 +152,8 @@ function clearControls() {
 }
 
 function syncPadVisuals() {
-  const leftActive = touchDir === -1 || keys.has('ArrowLeft') || keys.has('KeyA');
-  const rightActive = touchDir === 1 || keys.has('ArrowRight') || keys.has('KeyD');
+  const leftActive = leftHeldTouch || keys.has('ArrowLeft') || keys.has('KeyA');
+  const rightActive = rightHeldTouch || keys.has('ArrowRight') || keys.has('KeyD');
   const jumpActive = jumpHeldTouch || keys.has('ArrowUp') || keys.has('KeyW') || keys.has('Space');
   btnLeft?.classList.toggle('is-pressed', leftActive);
   btnRight?.classList.toggle('is-pressed', rightActive);
@@ -249,8 +252,8 @@ function tick(now) {
   lastFrame = now;
 
   if (mode === 'playing') {
-    const left = touchDir === -1 || keys.has('ArrowLeft') || keys.has('KeyA');
-    const right = touchDir === 1 || keys.has('ArrowRight') || keys.has('KeyD');
+    const left = leftHeldTouch || keys.has('ArrowLeft') || keys.has('KeyA');
+    const right = rightHeldTouch || keys.has('ArrowRight') || keys.has('KeyD');
     const jumpHeld = jumpHeldTouch || keys.has('ArrowUp') || keys.has('KeyW') || keys.has('Space');
     const jumpPressed = jumpQueued;
     jumpQueued = false;
@@ -332,41 +335,50 @@ window.addEventListener('keyup', (e) => {
   syncPadVisuals();
 });
 
-// Slideable D-pad touch controls (left/right without lifting thumb)
-function updateDpadFromPoint(clientX) {
-  if (!dpad) return;
-  const rect = dpad.getBoundingClientRect();
-  const mid = rect.left + rect.width / 2;
-  touchDir = clientX < mid ? -1 : 1;
-  syncPadVisuals();
-}
-
-dpad?.addEventListener('pointerdown', (e) => {
+// Independent Left / Right touch buttons (multi-touch safe with centered Jump)
+btnLeft?.addEventListener('pointerdown', (e) => {
   if (mode !== 'playing') return;
   e.preventDefault();
   retroSfx.unlock();
-  dpadPointerId = e.pointerId;
-  dpad.setPointerCapture?.(e.pointerId);
-  updateDpadFromPoint(e.clientX);
+  leftPointerId = e.pointerId;
+  btnLeft.setPointerCapture?.(e.pointerId);
+  leftHeldTouch = true;
+  syncPadVisuals();
 });
 
-dpad?.addEventListener('pointermove', (e) => {
-  if (e.pointerId !== dpadPointerId) return;
-  e.preventDefault();
-  updateDpadFromPoint(e.clientX);
-});
-
-function releaseDpad(e) {
-  if (dpadPointerId === null) return;
-  if (e && e.pointerId !== undefined && e.pointerId !== dpadPointerId) return;
-  dpadPointerId = null;
-  touchDir = 0;
+function releaseLeft(e) {
+  if (leftPointerId === null) return;
+  if (e && e.pointerId !== undefined && e.pointerId !== leftPointerId) return;
+  leftPointerId = null;
+  leftHeldTouch = false;
   syncPadVisuals();
 }
 
-dpad?.addEventListener('pointerup', releaseDpad);
-dpad?.addEventListener('pointercancel', releaseDpad);
-dpad?.addEventListener('lostpointercapture', releaseDpad);
+btnLeft?.addEventListener('pointerup', releaseLeft);
+btnLeft?.addEventListener('pointercancel', releaseLeft);
+btnLeft?.addEventListener('lostpointercapture', releaseLeft);
+
+btnRight?.addEventListener('pointerdown', (e) => {
+  if (mode !== 'playing') return;
+  e.preventDefault();
+  retroSfx.unlock();
+  rightPointerId = e.pointerId;
+  btnRight.setPointerCapture?.(e.pointerId);
+  rightHeldTouch = true;
+  syncPadVisuals();
+});
+
+function releaseRight(e) {
+  if (rightPointerId === null) return;
+  if (e && e.pointerId !== undefined && e.pointerId !== rightPointerId) return;
+  rightPointerId = null;
+  rightHeldTouch = false;
+  syncPadVisuals();
+}
+
+btnRight?.addEventListener('pointerup', releaseRight);
+btnRight?.addEventListener('pointercancel', releaseRight);
+btnRight?.addEventListener('lostpointercapture', releaseRight);
 
 // Jump button touch controls
 btnJump?.addEventListener('pointerdown', (e) => {

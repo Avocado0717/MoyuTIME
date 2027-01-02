@@ -84,31 +84,20 @@
   }
 }
 
-.tetris-dpad {
-  display: inline-flex;
-  gap: 8px;
-  padding: 6px;
-  border-radius: 18px;
-  background: rgba(104, 122, 94, 0.88);
-  border: 2px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 8px 20px rgba(42, 58, 36, 0.22);
-  pointer-events: auto;
-  touch-action: none;
-}
-
 .tetris-pad-btn {
-  width: 66px;
-  height: 60px;
-  border: 0;
-  border-radius: 12px;
+  width: 74px;
+  height: 68px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 16px;
   background: #46543f;
   color: #f7f9ef;
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 900;
   line-height: 1;
   display: grid;
   place-items: center;
-  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 20px rgba(42, 58, 36, 0.28), inset 0 -4px 0 rgba(0, 0, 0, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.18);
+  pointer-events: auto;
   cursor: pointer;
   touch-action: none;
   -webkit-user-select: none;
@@ -117,9 +106,9 @@
 }
 
 .tetris-pad-btn.is-pressed {
-  transform: translateY(2px);
+  transform: translateY(3px) scale(0.96);
   background: #5c6e53;
-  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: 0 3px 10px rgba(42, 58, 36, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
 }
 
 .tetris-jump-btn {
