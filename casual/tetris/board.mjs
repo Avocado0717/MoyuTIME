@@ -33,6 +33,7 @@ export function boardRenderer(container) {
   let shakeMag = 0;
   let shakeTime = 0;
   let flashAlpha = 0;
+  let deathAnim = null;
   const particles = [];
   const popups = [];
 
@@ -151,10 +152,22 @@ export function boardRenderer(container) {
           addParticles(col + 0.5, ROWS - 0.15, col % 2 === 0 ? '#ffb347' : '#ff5268', 3, 2.8);
         }
       } else if (ev.type === 'die') {
-        triggerShake(10, 0.28);
-        flashAlpha = 0.32;
-        addParticles(ev.x, ev.y, '#ff5268', 18, 4.8);
-        addParticles(ev.x, ev.y, '#ffe566', 10, 3.6);
+        triggerShake(11, 0.34);
+        flashAlpha = 0.42;
+        addParticles(ev.x, ev.y, '#c8ed6b', 18, 5.2);
+        addParticles(ev.x, ev.y, '#8cc63f', 12, 4.4);
+        addParticles(ev.x, ev.y, '#25522c', 8, 3.6);
+        addParticles(ev.x, ev.y, '#ffe566', 10, 4.0);
+        deathAnim = {
+          t: 0,
+          x: ev.x,
+          y: ev.y,
+          pitX: ev.x,
+          pitY: ev.y - 0.12,
+          pitVx: ev.x < COLS / 2 ? 2.1 : -2.1,
+          pitVy: -7.4,
+          pitFloorY: Math.min(ROWS - 0.18, ev.y + 0.34),
+        };
       }
     }
   }
@@ -165,6 +178,7 @@ export function boardRenderer(container) {
     shakeMag = 0;
     shakeTime = 0;
     flashAlpha = 0;
+    deathAnim = null;
   }
 
   function drawPixelBlock(px, py, size, type, alpha = 1, isFalling = false) {
@@ -445,7 +459,25 @@ export function boardRenderer(container) {
       if (shakeTime === 0) shakeMag = 0;
     }
     if (flashAlpha > 0) {
-      flashAlpha = Math.max(0, flashAlpha - dt * 1.2);
+      flashAlpha = Math.max(0, flashAlpha - dt * 1.35);
+    }
+
+    if (deathAnim) {
+      deathAnim.t += dt;
+      // Bouncing avocado pit physics
+      deathAnim.pitVy += 26 * dt;
+      deathAnim.pitX = Math.max(0.35, Math.min(COLS - 0.35, deathAnim.pitX + deathAnim.pitVx * dt));
+      deathAnim.pitY += deathAnim.pitVy * dt;
+      if (deathAnim.pitY >= deathAnim.pitFloorY) {
+        deathAnim.pitY = deathAnim.pitFloorY;
+        if (Math.abs(deathAnim.pitVy) > 1.3) {
+          deathAnim.pitVy = -deathAnim.pitVy * 0.46;
+          deathAnim.pitVx *= 0.72;
+        } else {
+          deathAnim.pitVy = 0;
+          deathAnim.pitVx *= 0.85;
+        }
+      }
     }
 
     for (let i = particles.length - 1; i >= 0; i -= 1) {
@@ -691,6 +723,104 @@ export function boardRenderer(container) {
       ctx.fillText(pop.text, px, py);
     }
     ctx.globalAlpha = 1;
+
+    // 10.5 Dramatic pre-settlement death animation (spotlight + bouncing pit + ghost soul + SPLAT!)
+    if (deathAnim) {
+      const dtAnim = deathAnim.t;
+      const sxCenter = boardX + deathAnim.x * cell;
+      const syCenter = boardY + deathAnim.y * cell;
+
+      // Soft spotlight vignette highlighting the crush spot
+      const vigAlpha = Math.min(0.42, dtAnim * 1.7);
+      const grad = ctx.createRadialGradient(sxCenter, syCenter, cell * 1.1, sxCenter, syCenter, boardH * 0.72);
+      grad.addColorStop(0, 'rgba(18, 28, 16, 0)');
+      grad.addColorStop(0.45, `rgba(18, 28, 16, ${(vigAlpha * 0.38).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(18, 28, 16, ${vigAlpha.toFixed(3)})`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(boardX, boardY, boardW, boardH);
+
+      // Expanding guacamole shockwave ring (0.0s - 0.42s)
+      if (dtAnim < 0.42) {
+        const prog = dtAnim / 0.42;
+        const rad = cell * (0.4 + prog * 2.6);
+        ctx.save();
+        ctx.strokeStyle = `rgba(200, 237, 107, ${(1 - prog).toFixed(3)})`;
+        ctx.lineWidth = Math.max(2, Math.round((1 - prog) * 6));
+        ctx.beginPath();
+        ctx.arc(sxCenter, syCenter, rad, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Bouncing popped brown avocado pit
+      const pitS = Math.max(6, Math.round(cell * 0.3));
+      const ppx = Math.round(boardX + deathAnim.pitX * cell);
+      const ppy = Math.round(boardY + deathAnim.pitY * cell);
+      ctx.fillStyle = '#4e240c';
+      ctx.fillRect(ppx - Math.round(pitS / 2) - 1, ppy - Math.round(pitS / 2) - 1, pitS + 2, pitS + 2);
+      ctx.fillStyle = '#9e5324';
+      ctx.fillRect(ppx - Math.round(pitS / 2), ppy - Math.round(pitS / 2), pitS, pitS);
+      ctx.fillStyle = '#e09a64';
+      ctx.fillRect(ppx - Math.round(pitS / 2) + 2, ppy - Math.round(pitS / 2) + 2, Math.max(2, Math.floor(pitS * 0.34)), Math.max(2, Math.floor(pitS * 0.34)));
+
+      // Rising translucent avocado ghost soul with pixel halo (0.12s - 1.5s)
+      if (dtAnim > 0.12) {
+        const gProg = Math.min(1, (dtAnim - 0.12) / 1.35);
+        const gx = Math.round(sxCenter + Math.sin(dtAnim * 7) * cell * 0.28);
+        const gy = Math.round(syCenter - cell * (0.65 + gProg * 3.1));
+        const gw = Math.round(cell * 0.56);
+        const gh = Math.round(cell * 0.64);
+        const gAlpha = (1 - gProg) * 0.82;
+        if (gAlpha > 0.02) {
+          ctx.save();
+          ctx.globalAlpha = gAlpha;
+          // Halo ring
+          ctx.strokeStyle = '#fff59d';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(gx, gy - gh * 0.72, gw * 0.38, Math.max(2, gh * 0.13), 0, 0, Math.PI * 2);
+          ctx.stroke();
+          // Ghost body
+          ctx.fillStyle = '#e9f9c9';
+          ctx.fillRect(gx - Math.round(gw / 2), gy - Math.round(gh / 2), gw, gh);
+          // Wavy ghost tail notches
+          ctx.fillStyle = '#c8ed6b';
+          ctx.fillRect(gx - Math.round(gw / 2) + 2, gy + Math.round(gh / 2) - 2, Math.max(3, Math.round(gw * 0.24)), 4);
+          ctx.fillRect(gx + Math.round(gw / 2) - Math.max(3, Math.round(gw * 0.24)) - 2, gy + Math.round(gh / 2) - 2, Math.max(3, Math.round(gw * 0.24)), 4);
+          // Cute ghost eyes
+          ctx.fillStyle = '#25522c';
+          const es = Math.max(2, Math.round(cell * 0.09));
+          ctx.fillRect(gx - Math.round(gw * 0.24), gy - Math.round(gh * 0.14), es, es);
+          ctx.fillRect(gx + Math.round(gw * 0.24) - es, gy - Math.round(gh * 0.14), es, es);
+          ctx.restore();
+        }
+      }
+
+      // Elastic arcade SPLAT! stamp (0.2s+)
+      if (dtAnim > 0.2) {
+        const sProg = Math.min(1, (dtAnim - 0.2) / 0.26);
+        const overshoot = sProg < 0.7
+          ? (sProg / 0.7) * 1.18
+          : 1.18 - ((sProg - 0.7) / 0.3) * 0.18;
+        const stampY = Math.round(boardY + boardH * 0.36);
+        const stampX = Math.round(boardX + boardW / 2);
+        const fontSize = Math.max(24, Math.round(cell * 1.25));
+        ctx.save();
+        ctx.translate(stampX, stampY);
+        ctx.scale(overshoot, overshoot);
+        ctx.rotate(-0.06);
+        ctx.font = `900 ${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineWidth = Math.max(6, Math.round(fontSize * 0.22));
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#1d3b1e';
+        ctx.strokeText('SPLAT!', 0, 4);
+        ctx.fillStyle = '#d7f76c';
+        ctx.fillText('SPLAT!', 0, 0);
+        ctx.restore();
+      }
+    }
 
     // Impact flash overlay
     if (flashAlpha > 0) {

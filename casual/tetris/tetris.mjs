@@ -31,7 +31,7 @@ const leaderboard = createGameLeaderboard({
 });
 
 const bestKey = 'moyu-tetris-best';
-const SQUISH_REVEAL_MS = 650;
+const SQUISH_REVEAL_MS = 1450;
 
 let round = newRound();
 let mode = 'loading';
