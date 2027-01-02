@@ -226,6 +226,7 @@ function playEventSfx(events) {
         break;
       case 'die':
         retroSfx.play('squish');
+        retroSfx.playGameOver();
         break;
       default:
         break;

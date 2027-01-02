@@ -189,9 +189,70 @@ export function createRetroSfx() {
     triggerClip(ctx, name, speed);
   }
 
+  function playGameOver() {
+    if (muted || !ctx) return;
+    const trigger = (c) => {
+      const t0 = c.currentTime + 0.14;
+      const leadNotes = [
+        [76, 0.0, 0.19],
+        [75, 0.2, 0.19],
+        [74, 0.4, 0.19],
+        [73, 0.6, 0.56],
+      ];
+      const bassNotes = [
+        [57, 0.0, 0.19],
+        [56, 0.2, 0.19],
+        [55, 0.4, 0.19],
+        [52, 0.6, 0.56],
+      ];
+      for (let i = 0; i < leadNotes.length; i += 1) {
+        const [midi, off, dur] = leadNotes[i];
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'square';
+        const f0 = midiToHz(midi);
+        osc.frequency.setValueAtTime(f0, t0 + off);
+        if (i === leadNotes.length - 1) {
+          // Comical retro pitch-bend droop on the final "waaaah"
+          osc.frequency.exponentialRampToValueAtTime(midiToHz(midi - 2.2), t0 + off + dur);
+        }
+        gain.gain.setValueAtTime(0.001, t0 + off);
+        gain.gain.linearRampToValueAtTime(0.46, t0 + off + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + off + dur);
+        osc.connect(gain);
+        gain.connect(bgmGain || c.destination);
+        osc.start(t0 + off);
+        osc.stop(t0 + off + dur + 0.02);
+      }
+      for (let i = 0; i < bassNotes.length; i += 1) {
+        const [midi, off, dur] = bassNotes[i];
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(midiToHz(midi), t0 + off);
+        if (i === bassNotes.length - 1) {
+          osc.frequency.exponentialRampToValueAtTime(midiToHz(midi - 2), t0 + off + dur);
+        }
+        gain.gain.setValueAtTime(0.001, t0 + off);
+        gain.gain.linearRampToValueAtTime(0.52, t0 + off + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + off + dur);
+        osc.connect(gain);
+        gain.connect(bgmGain || c.destination);
+        osc.start(t0 + off);
+        osc.stop(t0 + off + dur + 0.02);
+      }
+    };
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(() => { if (!muted) trigger(ctx); }).catch(() => {});
+    } else {
+      trigger(ctx);
+    }
+  }
+
   return {
     unlock,
     play,
+    playGameOver,
     stop,
     startBgm,
     stopBgm,
