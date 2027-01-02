@@ -10,6 +10,7 @@ import onepieceMatch from '../server/functions/onepiece-match.mjs';
 import paperLeaderboard from '../server/functions/paper-leaderboard.mjs';
 import paperTimedLeaderboard from '../server/functions/paper-timed-leaderboard.mjs';
 import snakeLeaderboard from '../server/functions/snake-leaderboard.mjs';
+import tetrisLeaderboard from '../server/functions/tetris-leaderboard.mjs';
 import undercover from '../server/functions/undercover.mjs';
 
 const endpoints = new Map([
@@ -24,6 +25,7 @@ const endpoints = new Map([
   ['paper-leaderboard', paperLeaderboard],
   ['paper-timed-leaderboard', paperTimedLeaderboard],
   ['snake-leaderboard', snakeLeaderboard],
+  ['tetris-leaderboard', tetrisLeaderboard],
   ['undercover', undercover],
 ]);
 
