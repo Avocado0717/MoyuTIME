@@ -39,13 +39,14 @@
         "@id": "https://moyutime.work/#catalog",
         "name": "Break Time Instant Browser Mini-Games",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Fry Me! (薯于我)", "url": "https://moyutime.work/casual/fries/" },
-          { "@type": "ListItem", "position": 2, "name": "Ghost Draw (抽鬼牌)", "url": "https://moyutime.work/casual/ghost/" },
-          { "@type": "ListItem", "position": 3, "name": "Peck Peck (啄啄乐)", "url": "https://moyutime.work/casual/woodpecker/" },
-          { "@type": "ListItem", "position": 4, "name": "Reverse Snake (蛇吃贪)", "url": "https://moyutime.work/casual/snake/" },
-          { "@type": "ListItem", "position": 5, "name": "One Piece Quiz (海贼王知识竞赛)", "url": "https://moyutime.work/casual/onepiece/" },
-          { "@type": "ListItem", "position": 6, "name": "When Pigs Fly (大飞猪)", "url": "https://moyutime.work/casual/flight/" },
-          { "@type": "ListItem", "position": 7, "name": "Smoke Break (来一口)", "url": "https://moyutime.work/casual/smoke/" }
+          { "@type": "ListItem", "position": 1, "name": "Block & Run! (块跑)", "url": "https://moyutime.work/casual/tetris/" },
+          { "@type": "ListItem", "position": 2, "name": "Fry Me! (薯于我)", "url": "https://moyutime.work/casual/fries/" },
+          { "@type": "ListItem", "position": 3, "name": "Ghost Draw (抽鬼牌)", "url": "https://moyutime.work/casual/ghost/" },
+          { "@type": "ListItem", "position": 4, "name": "Peck Peck (啄啄乐)", "url": "https://moyutime.work/casual/woodpecker/" },
+          { "@type": "ListItem", "position": 5, "name": "Reverse Snake (蛇吃贪)", "url": "https://moyutime.work/casual/snake/" },
+          { "@type": "ListItem", "position": 6, "name": "One Piece Quiz (海贼王知识竞赛)", "url": "https://moyutime.work/casual/onepiece/" },
+          { "@type": "ListItem", "position": 7, "name": "When Pigs Fly (大飞猪)", "url": "https://moyutime.work/casual/flight/" },
+          { "@type": "ListItem", "position": 8, "name": "Smoke Break (来一口)", "url": "https://moyutime.work/casual/smoke/" }
         ]
       }
     ]
@@ -149,13 +150,23 @@
           <button class="sort-pill" type="button" data-subcategory="duel" aria-pressed="true" data-en="Duel" data-ja="対戦" data-ko="대전">对战</button>
         </div>
         <div class="toolbar-meta">
-          <span class="category-count" id="category-count" aria-live="polite"><span class="count-current">6</span><span class="count-goal"> / 10000</span></span>
+          <span class="category-count" id="category-count" aria-live="polite"><span class="count-current">7</span><span class="count-goal"> / 10000</span></span>
         </div>
       </div>
     </section>
 
     <div class="home-grid" id="home-game-grid" role="tabpanel" aria-labelledby="tab-casual">
-      <a class="home-card" data-game-id="fries" data-category="casual" data-order="0" href="casual/fries/">
+      <a class="home-card" data-game-id="tetris" data-category="casual" data-order="0" href="casual/tetris/">
+        <div class="card-art art-tetris" aria-hidden="true">
+          <img src="casual/tetris/cover.webp" alt="" width="512" height="512">
+        </div>
+        <div class="home-card-body">
+          <h2 data-en="Block & Run!" data-ja="ブロック逃げ！" data-ko="블록 런!">块跑</h2>
+          <span class="home-card-plays" aria-label="0 次访问" data-en-aria-label="0 visits" data-ja-aria-label="0 プレイ" data-ko-aria-label="0회 플레이"><span class="plays-icon" aria-hidden="true">▷</span><span class="plays-value">—</span></span>
+        </div>
+      </a>
+
+      <a class="home-card" data-game-id="fries" data-category="casual" data-order="1" href="casual/fries/">
         <div class="card-art art-fries" aria-hidden="true">
           <img src="casual/fries/cover.jpg" alt="" width="512" height="512">
         </div>
@@ -165,7 +176,7 @@
         </div>
       </a>
 
-      <a class="home-card" data-game-id="ghost" data-category="casual" data-order="1" href="casual/ghost/">
+      <a class="home-card" data-game-id="ghost" data-category="casual" data-order="2" href="casual/ghost/">
         <div class="card-art art-ghost" aria-hidden="true">
           <img src="casual/ghost/cover.webp" alt="" width="512" height="512">
         </div>
@@ -175,7 +186,7 @@
         </div>
       </a>
 
-      <a class="home-card" data-game-id="woodpecker" data-category="casual" data-order="2" href="casual/woodpecker/">
+      <a class="home-card" data-game-id="woodpecker" data-category="casual" data-order="3" href="casual/woodpecker/">
         <div class="card-art art-woodpecker" aria-hidden="true">
           <img src="casual/woodpecker/cover.webp" alt="" width="512" height="512">
         </div>
@@ -185,7 +196,7 @@
         </div>
       </a>
 
-      <a class="home-card" data-game-id="snake" data-category="casual" data-order="3" href="casual/snake/">
+      <a class="home-card" data-game-id="snake" data-category="casual" data-order="4" href="casual/snake/">
         <div class="card-art art-snake" aria-hidden="true">
           <img src="casual/snake/cover.webp" alt="" width="512" height="512">
         </div>
@@ -195,7 +206,7 @@
         </div>
       </a>
 
-      <a class="home-card" data-game-id="onepiece" data-category="challenge" data-subcategory="duel" data-order="4" href="casual/onepiece/">
+      <a class="home-card" data-game-id="onepiece" data-category="challenge" data-subcategory="duel" data-order="5" href="casual/onepiece/">
         <div class="card-art art-onepiece" aria-hidden="true"></div>
         <div class="home-card-body">
           <h2 data-en="One Piece Quiz" data-ja="ワンピースクイズ" data-ko="원피스 퀴즈">海贼王知识竞赛</h2>
@@ -203,7 +214,7 @@
         </div>
       </a>
 
-      <a class="home-card" data-game-id="flight" data-category="casual" data-order="5" href="casual/flight/">
+      <a class="home-card" data-game-id="flight" data-category="casual" data-order="6" href="casual/flight/">
         <div class="card-art art-flight" aria-hidden="true">
           <img src="casual/flight/cover.webp" alt="" width="512" height="512">
         </div>
@@ -213,7 +224,7 @@
         </div>
       </a>
 
-      <a class="home-card" data-game-id="smoke" data-category="casual" data-order="6" href="casual/smoke/">
+      <a class="home-card" data-game-id="smoke" data-category="casual" data-order="7" href="casual/smoke/">
         <div class="card-art art-smoke" aria-hidden="true">
           <img src="casual/smoke/cover.webp" alt="" width="512" height="512">
         </div>

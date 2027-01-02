@@ -1,0 +1,149 @@
+/* casual/tetris/tetris.css — Retro handheld pixel aesthetic */
+
+.tetris-page {
+  background: #e7eedd;
+  color: #243022;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.tetris-game {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.tetris-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+/* Splash cover pixel frame */
+.tetris-splash-cover {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 3px solid #7e9172;
+  box-shadow: 0 10px 26px rgba(46, 62, 42, 0.22);
+  background: #f7f9ef;
+}
+
+.tetris-splash-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+/* HUD alert tint */
+.tetris-game[data-alert="danger"] .moyu-hud-pill:first-child {
+  border-color: rgba(255, 82, 104, 0.85);
+  box-shadow: 0 0 0 2px rgba(255, 82, 104, 0.25);
+}
+
+.tetris-game[data-alert="bonus"] .moyu-hud-pill:first-child {
+  border-color: rgba(255, 224, 90, 0.9);
+  box-shadow: 0 0 0 2px rgba(255, 224, 90, 0.25);
+}
+
+/* Retro handheld bottom controls (always usable on touch/narrow viewports) */
+.tetris-controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(14px, env(safe-area-inset-bottom, 14px));
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 18px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.tetris-game[data-phase="playing"] .tetris-controls {
+  opacity: 1;
+}
+
+/* Hide bulky buttons on wide non-touch desktop monitors so viewport stays ultra-clean */
+@media (hover: hover) and (pointer: fine) and (min-width: 720px) {
+  .tetris-controls {
+    display: none;
+  }
+}
+
+.tetris-dpad {
+  display: inline-flex;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 18px;
+  background: rgba(104, 122, 94, 0.88);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 20px rgba(42, 58, 36, 0.22);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.tetris-pad-btn {
+  width: 66px;
+  height: 60px;
+  border: 0;
+  border-radius: 12px;
+  background: #46543f;
+  color: #f7f9ef;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.tetris-pad-btn.is-pressed {
+  transform: translateY(2px);
+  background: #5c6e53;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+}
+
+.tetris-jump-btn {
+  width: 76px;
+  height: 76px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff5f73 0%, #d9364c 100%);
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(217, 54, 76, 0.42), inset 0 -4px 0 rgba(120, 14, 30, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.tetris-jump-btn.is-pressed {
+  transform: translateY(3px) scale(0.96);
+  box-shadow: 0 3px 10px rgba(217, 54, 76, 0.35), inset 0 -1px 0 rgba(120, 14, 30, 0.45);
+}

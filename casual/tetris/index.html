@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="被困在俄罗斯方块棋盘里的小牛油果！踩着下落的方块往上爬、躲避硬降与消行，看看你能活多久。" data-en-content="Trapped inside a live Tetris board as a pixel avocado! Run, jump, and wall-kick past falling blocks, hard drops, and vanishing lines." data-ja-content="テトリスの盤面に閉じ込められたアボカド！降ってくるブロックや消えるラインを避けて生き残れ！" data-ko-content="테트리스 판 안에 갇힌 픽셀 아보카도! 떨어지는 블록과 사라지는 줄을 피해 최대한 오래 살아남아라!">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Break Time · 摸鱼 TIME">
+  <meta property="og:url" content="https://moyutime.work/casual/tetris/">
+  <meta property="og:title" content="Block & Run! · Free Browser Game">
+  <meta property="og:description" content="Trapped inside a live Tetris board as a pixel avocado! Dodge falling blocks, grab risky stars, and survive vanishing lines.">
+  <meta property="og:image" content="https://moyutime.work/casual/tetris/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Block & Run! · Free Browser Game">
+  <meta name="twitter:description" content="Trapped inside a live Tetris board as a pixel avocado! Dodge falling blocks, grab risky stars, and survive vanishing lines.">
+  <meta name="twitter:image" content="https://moyutime.work/casual/tetris/og-card.jpg">
+  <title data-en="Block & Run! · Break Time" data-ja="ブロック逃げ！ · サボりTIME" data-ko="블록 런! · 딴짓 TIME">块跑 · 摸鱼 TIME</title>
+  <link rel="canonical" href="https://moyutime.work/casual/tetris/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Block & Run! (块跑)",
+    "alternateName": ["块跑", "Block & Run!", "ブロック逃げ！", "블록 런!"],
+    "url": "https://moyutime.work/casual/tetris/",
+    "image": "https://moyutime.work/casual/tetris/og-card.jpg",
+    "description": "Free instant retro pixel browser game where you play as a boxy pixel avocado trapped inside a live Tetris board, dodging falling blocks, hard drops, and vanishing rows.",
+    "genre": ["Casual", "Arcade", "Platformer"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web Browser (iOS, Android, Windows, macOS)",
+    "inLanguage": ["zh-CN", "en", "ja", "ko"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Break Time · 摸鱼 TIME",
+      "url": "https://moyutime.work/",
+      "sameAs": ["https://x.com/Eames1ang"]
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="../../shared/3d/shell.css">
+  <link rel="stylesheet" href="tetris.css">
+  <script src="../../language.js" defer></script>
+  <script src="../../play-count.js" defer></script>
+  <script src="../../game-leaderboard.js" defer></script>
+  <script type="module" src="tetris.mjs"></script>
+</head>
+<body class="tetris-page" data-game-id="tetris">
+  <main class="moyu-game tetris-game" data-phase="loading">
+    <div id="tetris-board" class="moyu-game-stage" role="application" aria-label="块跑" data-en-aria-label="Block & Run!" data-ja-aria-label="ブロック逃げ！" data-ko-aria-label="블록 런!"></div>
+
+    <div class="lang-switch moyu-game-lang" data-language-select>
+      <button class="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言" data-en-aria-label="Language" data-ja-aria-label="言語" data-ko-aria-label="언어">
+        <span class="lang-label">简体中文</span>
+        <svg class="lang-caret" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5"/></svg>
+      </button>
+      <div class="lang-menu" role="menu" hidden>
+        <button class="lang-option is-selected" type="button" role="menuitemradio" data-lang="zh-CN" aria-checked="true">简体中文</button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="ja" aria-checked="false">日本語</button>
+        <button class="lang-option" type="button" role="menuitemradio" data-lang="ko" aria-checked="false">한국어</button>
+      </div>
+    </div>
+
+    <!-- Minimal floating HUD during gameplay -->
+    <div class="moyu-game-hud" aria-live="off">
+      <div class="moyu-hud-scores">
+        <div class="moyu-hud-pill" aria-label="得分" data-en-aria-label="Score" data-ja-aria-label="スコア" data-ko-aria-label="점수">
+          <span id="tetris-score">000</span>
+        </div>
+        <div class="moyu-hud-pill is-sub" aria-label="最高分" data-en-aria-label="Best" data-ja-aria-label="ベスト" data-ko-aria-label="최고 기록">
+          <span aria-hidden="true">🏆</span>
+          <span id="tetris-best">000</span>
+        </div>
+      </div>
+      <div class="moyu-hud-actions">
+        <button id="game-mute-btn" class="moyu-hud-icon" type="button" aria-label="声音" data-en-aria-label="Sound" data-ja-aria-label="サウンド" data-ko-aria-label="소리" aria-pressed="false">🔊</button>
+        <button id="game-pause-btn" class="moyu-hud-icon" type="button" aria-label="暂停" data-en-aria-label="Pause" data-ja-aria-label="一時停止" data-ko-aria-label="일시정지" hidden>⏸</button>
+      </div>
+    </div>
+
+    <!-- Retro handheld touch controls for mobile -->
+    <div class="tetris-controls" aria-hidden="false">
+      <div id="tetris-dpad" class="tetris-dpad">
+        <button id="tetris-btn-left" class="tetris-pad-btn" type="button" aria-label="向左" data-en-aria-label="Left" data-ja-aria-label="左" data-ko-aria-label="왼쪽">◀</button>
+        <button id="tetris-btn-right" class="tetris-pad-btn" type="button" aria-label="向右" data-en-aria-label="Right" data-ja-aria-label="右" data-ko-aria-label="오른쪽">▶</button>
+      </div>
+      <button id="tetris-btn-jump" class="tetris-jump-btn" type="button" aria-label="跳跃" data-en-aria-label="Jump" data-ja-aria-label="ジャンプ" data-ko-aria-label="점프">▲</button>
+    </div>
+
+    <!-- 1. Loading Splash Screen -->
+    <section id="game-splash" class="moyu-overlay is-splash" aria-labelledby="tetris-splash-title">
+      <div class="moyu-card">
+        <div class="tetris-splash-cover" aria-hidden="true">
+          <img src="cover.webp" alt="" width="140" height="140">
+        </div>
+        <h1 id="tetris-splash-title" class="moyu-card-title" data-en="Block & Run!" data-ja="ブロック逃げ！" data-ko="블록 런!">块跑</h1>
+        <div id="game-loading" class="moyu-loader" role="status">
+          <div class="moyu-loader-track"><div class="moyu-loader-bar"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Minimal Pause Overlay -->
+    <section id="game-pause-overlay" class="moyu-overlay" aria-label="暂停" data-en-aria-label="Paused" data-ja-aria-label="一時停止" data-ko-aria-label="일시정지" hidden>
+      <div class="moyu-card">
+        <div class="moyu-actions-inline is-icon-row">
+          <button id="game-resume-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="继续" data-en-aria-label="Resume" data-ja-aria-label="再開" data-ko-aria-label="계속하기">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7.5 5.25 19.25 12 7.5 18.75z"/>
+            </svg>
+          </button>
+          <button id="game-pause-restart-btn" class="moyu-cta is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again" data-ja-aria-label="もう一回" data-ko-aria-label="다시 하기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home" data-ja-aria-label="ホームへ" data-ko-aria-label="홈으로">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5"/>
+              <path d="M5.5 9.5V20h13V9.5"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Ultra-Minimal Result Overlay -->
+    <section id="game-result-overlay" class="moyu-overlay" aria-label="成绩" data-en-aria-label="Result" data-ja-aria-label="リザルト" data-ko-aria-label="결과" hidden>
+      <div class="moyu-card">
+        <span id="tetris-record-badge" class="moyu-result-badge" hidden data-en="NEW BEST" data-ja="自己ベスト" data-ko="신기록">新纪录</span>
+        <div id="tetris-final-score" class="moyu-result-score">0</div>
+        <div class="moyu-result-meta">
+          <span>🏆 <b id="tetris-final-best">0</b></span>
+          <span>⚡ <b id="tetris-final-dodges">0</b></span>
+          <span>★ <b id="tetris-final-stars">0</b></span>
+        </div>
+        <div class="moyu-mini-board" aria-label="在线总榜" data-en-aria-label="Top 3" data-ja-aria-label="トップ3" data-ko-aria-label="TOP 3">
+          <ol id="tetris-leaderboard-entries" class="leaderboard-list" role="list"></ol>
+          <p id="tetris-leaderboard-status" role="status"></p>
+        </div>
+        <div class="moyu-actions-inline is-icon-row">
+          <button id="game-retry-btn" class="moyu-cta is-primary is-icon" type="button" aria-label="重玩一次" data-en-aria-label="Play Again" data-ja-aria-label="もう一回" data-ko-aria-label="다시 하기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+          <button id="game-share-btn" class="moyu-cta is-icon" type="button" data-share-mode="x" aria-label="分享到 X" data-en-aria-label="Share on X" data-ja-aria-label="Xでシェア" data-ko-aria-label="X에 공유">
+            <svg class="moyu-icon-main" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            <svg class="moyu-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 13l4 4L19 7"/>
+            </svg>
+          </button>
+          <a class="moyu-cta is-icon" href="../../" aria-label="退回主页面" data-en-aria-label="Home" data-ja-aria-label="ホームへ" data-ko-aria-label="홈으로">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5"/>
+              <path d="M5.5 9.5V20h13V9.5"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

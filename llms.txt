@@ -12,6 +12,7 @@
 - **Streaming & Sharing Policy**: All games are free to share on social media, clip for short-form video, or livestream (including monetized channels) without prior permission.
 
 ## Live Games
+- [Block & Run! (块跑)](https://moyutime.work/casual/tetris/): Retro pixel arcade twist on Tetris where you play as a boxy pixel avocado trapped inside the board, dodging falling blocks, headbutting ceilings, and surviving vanishing lines while grabbing stars.
 - [Fry Me! (薯于我)](https://moyutime.work/casual/fries/): Hop along the railing as a seagull, steal fries while the man watches the sea and dodge his grab.
 - [Ghost Draw (抽鬼牌)](https://moyutime.work/casual/ghost/): 3D vintage tabletop Old Maid card game featuring Avocado cards and freehand photo face-swap for the Evil Avocado Joker.
 - [Peck Peck (啄啄乐)](https://moyutime.work/casual/woodpecker/): 3D tree-pecking mini-game where you tap to pull out a bug—or upload and freehand-cutout your own photo to hide inside the tree and share the catch.

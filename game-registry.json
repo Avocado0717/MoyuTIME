@@ -1,5 +1,23 @@
 [
   {
+    "id": "tetris",
+    "category": "casual",
+    "href": "casual/tetris/",
+    "title": {
+      "zh": "块跑",
+      "en": "Block & Run!",
+      "ja": "ブロック逃げ！",
+      "ko": "블록 런!"
+    },
+    "description": {
+      "zh": "扮演被困在俄罗斯方块棋盘里的小牛油果！踩着方块往上爬、吃星星、躲避硬降与消行。",
+      "en": "Play as a pixel avocado trapped inside a live Tetris board! Jump, wall-kick, grab stars, and dodge falling blocks and vanishing lines.",
+      "ja": "テトリスの盤面に閉じ込められたアボカド！降ってくるブロックや消えるラインを避けて生き残れ！",
+      "ko": "테트리스 판 안에 갇힌 픽셀 아보카도! 떨어지는 블록과 사라지는 줄을 피해 최대한 오래 살아남아라!"
+    },
+    "art": "tetris"
+  },
+  {
     "id": "fries",
     "category": "casual",
     "href": "casual/fries/",
